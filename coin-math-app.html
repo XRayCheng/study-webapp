@@ -1,0 +1,1258 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>💰 金額の作り方 — 場合の数</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Kaisei+Decol:wght@400;700&family=M+PLUS+Rounded+1c:wght@400;500;700;800&display=swap');
+
+  :root {
+    --gold: #f5a623;
+    --gold-light: #fde8b0;
+    --gold-dark: #c47d0e;
+    --sky: #4fc3f7;
+    --sky-light: #e1f5fe;
+    --green: #66bb6a;
+    --green-light: #e8f5e9;
+    --red: #ef5350;
+    --red-light: #ffebee;
+    --navy: #1a2a4a;
+    --slate: #455a6e;
+    --bg: #fdfaf4;
+    --card: #ffffff;
+    --border: #e8dfc8;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'M PLUS Rounded 1c', sans-serif;
+    background: var(--bg);
+    color: var(--navy);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* ===== HEADER ===== */
+  .app-header {
+    background: linear-gradient(135deg, var(--navy) 0%, #2e4a7a 100%);
+    padding: 18px 20px 14px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .app-header::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: repeating-linear-gradient(45deg, transparent, transparent 20px, rgba(255,255,255,0.03) 20px, rgba(255,255,255,0.03) 40px);
+  }
+  .app-title {
+    font-family: 'Kaisei Decol', serif;
+    font-size: 1.6rem;
+    color: #fff;
+    font-weight: 700;
+    position: relative;
+    letter-spacing: 0.05em;
+  }
+  .app-subtitle {
+    color: var(--gold-light);
+    font-size: 0.8rem;
+    margin-top: 4px;
+    position: relative;
+    opacity: 0.85;
+  }
+  .coin-row {
+    display: flex; justify-content: center; gap: 10px; margin-top: 10px; position: relative;
+  }
+  .coin-deco {
+    width: 32px; height: 32px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 0.65rem; font-weight: 800; color: var(--navy);
+    box-shadow: 0 3px 8px rgba(0,0,0,0.4);
+    animation: coinBounce 2s ease-in-out infinite;
+  }
+  @keyframes coinBounce {
+    0%,100% { transform: translateY(0); }
+    50% { transform: translateY(-4px); }
+  }
+  .coin-deco:nth-child(2) { animation-delay: 0.15s; }
+  .coin-deco:nth-child(3) { animation-delay: 0.3s; }
+  .coin-deco:nth-child(4) { animation-delay: 0.45s; }
+  .coin-deco:nth-child(5) { animation-delay: 0.6s; }
+  .coin-deco:nth-child(6) { animation-delay: 0.75s; }
+
+  /* ===== PROGRESS BAR ===== */
+  .progress-bar {
+    background: #e0d9cc;
+    height: 6px;
+    border-radius: 3px;
+    margin: 12px 20px 0;
+    overflow: hidden;
+  }
+  .progress-fill {
+    height: 100%; background: linear-gradient(90deg, var(--gold), #ffcc02);
+    border-radius: 3px;
+    transition: width 0.5s ease;
+  }
+  .progress-label {
+    text-align: center; font-size: 0.72rem; color: var(--slate);
+    margin: 4px 0 0; padding-bottom: 8px;
+  }
+
+  /* ===== STEP TABS ===== */
+  .step-tabs {
+    display: flex; overflow-x: auto; gap: 6px;
+    padding: 12px 16px; background: #f5f0e6;
+    border-bottom: 2px solid var(--border);
+    scrollbar-width: none;
+  }
+  .step-tabs::-webkit-scrollbar { display: none; }
+  .step-tab {
+    flex-shrink: 0;
+    padding: 7px 14px; border-radius: 20px;
+    border: 2px solid var(--border);
+    background: #fff; color: var(--slate);
+    font-size: 0.75rem; font-weight: 700; cursor: pointer;
+    transition: all 0.2s; white-space: nowrap;
+    font-family: 'M PLUS Rounded 1c', sans-serif;
+  }
+  .step-tab.active {
+    background: var(--navy); color: #fff; border-color: var(--navy);
+  }
+  .step-tab.done {
+    background: var(--green-light); color: var(--green); border-color: var(--green);
+  }
+  .step-tab.done::before { content: '✓ '; }
+
+  /* ===== MAIN CONTENT ===== */
+  .main { padding: 16px; max-width: 600px; margin: 0 auto; }
+
+  .section { display: none; }
+  .section.active { display: block; animation: fadeUp 0.3s ease; }
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(12px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ===== CARDS ===== */
+  .card {
+    background: var(--card); border-radius: 16px;
+    border: 2px solid var(--border); padding: 18px;
+    margin-bottom: 14px; box-shadow: 0 2px 12px rgba(0,0,0,0.05);
+  }
+  .card-title {
+    font-size: 1rem; font-weight: 800; color: var(--navy);
+    margin-bottom: 10px; display: flex; align-items: center; gap: 8px;
+  }
+  .badge {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 26px; height: 26px; border-radius: 50%;
+    background: var(--gold); color: var(--navy);
+    font-size: 0.75rem; font-weight: 800; flex-shrink: 0;
+  }
+  .badge.blue { background: var(--sky); }
+  .badge.green { background: var(--green); color: #fff; }
+
+  /* ===== COIN VISUAL ===== */
+  .coin {
+    display: inline-flex; align-items: center; justify-content: center;
+    border-radius: 50%; font-weight: 800; flex-shrink: 0;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.25);
+    position: relative; overflow: hidden;
+    cursor: default; user-select: none;
+  }
+  .coin::after {
+    content: ''; position: absolute; inset: 0; border-radius: 50%;
+    background: linear-gradient(135deg, rgba(255,255,255,0.4) 0%, transparent 60%);
+  }
+  .coin-1 { width:28px; height:28px; font-size:0.55rem; background:linear-gradient(135deg,#c0c0c0,#909090); color:#333; }
+  .coin-5 { width:30px; height:30px; font-size:0.55rem; background:linear-gradient(135deg,#b87333,#8B5E3C); color:#fff; }
+  .coin-10 { width:32px; height:32px; font-size:0.6rem; background:linear-gradient(135deg,#d4a017,#a07010); color:#fff; }
+  .coin-50 { width:36px; height:36px; font-size:0.65rem; background:linear-gradient(135deg,#silver,#aaa); background:linear-gradient(135deg,#b8b8b8,#787878); color:#333; }
+  .coin-100 { width:40px; height:40px; font-size:0.65rem; background:linear-gradient(135deg,#ffd700,#e6a800); color:#6b4c00; }
+  .coin-500 { width:46px; height:46px; font-size:0.65rem; background:linear-gradient(135deg,#ffd700,#c8a000); color:#5a3e00; }
+
+  .coins-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 8px 0; }
+
+  /* ===== FORMULA BOX ===== */
+  .formula {
+    background: linear-gradient(135deg, #fff8e8, #fff3d0);
+    border: 2px dashed var(--gold); border-radius: 12px;
+    padding: 12px 16px; font-size: 1.1rem; font-weight: 800;
+    text-align: center; color: var(--navy); margin: 10px 0;
+  }
+
+  /* ===== SENSEI BOX ===== */
+  .sensei-box {
+    display: flex; gap: 10px; align-items: flex-start;
+    background: var(--sky-light); border-radius: 12px;
+    border-left: 4px solid var(--sky); padding: 12px;
+    margin: 10px 0; font-size: 0.82rem; line-height: 1.6;
+  }
+  .sensei-avatar {
+    font-size: 1.8rem; flex-shrink: 0; margin-top: -2px;
+  }
+  .tip-box {
+    background: var(--green-light); border-left-color: var(--green);
+  }
+  .warn-box {
+    background: #fff3e0; border-left-color: #ff9800;
+  }
+
+  /* ===== TABLE ===== */
+  .scroll-table { overflow-x: auto; margin: 10px 0; border-radius: 10px; }
+  table { width: 100%; border-collapse: collapse; font-size: 0.8rem; min-width: 320px; }
+  th {
+    background: var(--navy); color: #fff; padding: 8px 10px;
+    font-weight: 700; font-size: 0.75rem;
+  }
+  td {
+    padding: 8px 10px; border-bottom: 1px solid var(--border);
+    text-align: center;
+  }
+  tr:last-child td { border-bottom: none; }
+  tr:nth-child(even) td { background: #fafaf5; }
+  td.highlight { background: var(--gold-light) !important; font-weight: 700; color: var(--gold-dark); }
+  td.answer { background: var(--green-light) !important; font-weight: 700; color: #2e7d32; }
+
+  /* ===== INPUT / BUTTON ===== */
+  .input-row { display: flex; gap: 8px; align-items: center; margin: 10px 0; flex-wrap: wrap; }
+  .input-label { font-size: 0.85rem; font-weight: 700; flex-shrink: 0; }
+  input[type=number], select {
+    width: 80px; padding: 8px 10px; border-radius: 10px;
+    border: 2px solid var(--border); font-size: 0.9rem;
+    font-family: 'M PLUS Rounded 1c', sans-serif; font-weight: 700;
+    background: #fff; color: var(--navy);
+    outline: none; transition: border-color 0.2s;
+  }
+  input[type=number]:focus, select:focus { border-color: var(--sky); }
+  select { width: auto; }
+
+  .btn {
+    display: inline-flex; align-items: center; gap: 6px;
+    padding: 10px 20px; border-radius: 12px; border: none;
+    font-family: 'M PLUS Rounded 1c', sans-serif;
+    font-size: 0.9rem; font-weight: 800; cursor: pointer;
+    transition: all 0.2s; box-shadow: 0 3px 8px rgba(0,0,0,0.15);
+  }
+  .btn-primary {
+    background: linear-gradient(135deg, var(--navy), #2e4a7a);
+    color: #fff;
+  }
+  .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 5px 14px rgba(0,0,0,0.2); }
+  .btn-gold {
+    background: linear-gradient(135deg, var(--gold), #ffcc02);
+    color: var(--navy);
+  }
+  .btn-green { background: linear-gradient(135deg, var(--green), #43a047); color: #fff; }
+  .btn-red { background: linear-gradient(135deg, #ef9a9a, #e57373); color: #fff; }
+  .btn-sm { padding: 7px 14px; font-size: 0.8rem; }
+
+  /* ===== RESULT ===== */
+  .result-box {
+    border-radius: 12px; padding: 14px; margin: 10px 0;
+    font-size: 0.85rem; line-height: 1.7; display: none;
+  }
+  .result-box.show { display: block; animation: fadeUp 0.3s ease; }
+  .result-correct {
+    background: var(--green-light); border: 2px solid var(--green); color: #1b5e20;
+  }
+  .result-wrong {
+    background: var(--red-light); border: 2px solid var(--red); color: #b71c1c;
+  }
+  .result-info {
+    background: var(--sky-light); border: 2px solid var(--sky); color: #01579b;
+  }
+
+  /* ===== STEP CHECK ===== */
+  .step-check {
+    display: flex; align-items: center; gap: 8px;
+    padding: 6px 0; font-size: 0.85rem;
+  }
+  .check-circle {
+    width: 22px; height: 22px; border-radius: 50%;
+    background: #ddd; display: flex; align-items: center; justify-content: center;
+    font-size: 0.7rem; color: #999; flex-shrink: 0; transition: all 0.3s;
+  }
+  .check-circle.done { background: var(--green); color: #fff; }
+
+  /* ===== QUIZ CHOICE ===== */
+  .choices { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0; }
+  .choice-btn {
+    padding: 10px 16px; border-radius: 12px; border: 2px solid var(--border);
+    background: #fff; font-family: 'M PLUS Rounded 1c', sans-serif;
+    font-size: 0.9rem; font-weight: 700; cursor: pointer; transition: all 0.2s;
+    color: var(--navy);
+  }
+  .choice-btn:hover { border-color: var(--sky); background: var(--sky-light); }
+  .choice-btn.correct { background: var(--green-light); border-color: var(--green); color: #1b5e20; }
+  .choice-btn.wrong { background: var(--red-light); border-color: var(--red); color: #b71c1c; }
+
+  /* ===== STARS ===== */
+  .stars { font-size: 1.4rem; letter-spacing: 4px; }
+  .score-card {
+    text-align: center; padding: 20px;
+    background: linear-gradient(135deg, #fff8e8, #fff3d0);
+    border-radius: 16px; border: 2px solid var(--gold);
+  }
+  .score-big { font-size: 2.5rem; font-weight: 800; color: var(--gold-dark); }
+
+  /* ===== INTERACTIVE TABLE BUILDER ===== */
+  .table-cell-input {
+    width: 60px; padding: 4px 6px; border-radius: 6px;
+    border: 2px solid var(--border); font-size: 0.85rem; font-weight: 700;
+    text-align: center; font-family: 'M PLUS Rounded 1c', sans-serif;
+    background: #fffbf0;
+  }
+  .table-cell-input.correct-cell { background: var(--green-light); border-color: var(--green); }
+  .table-cell-input.wrong-cell { background: var(--red-light); border-color: var(--red); }
+
+  /* ===== NAV BUTTONS ===== */
+  .nav-row { display: flex; gap: 10px; justify-content: space-between; margin-top: 16px; flex-wrap: wrap; }
+
+  /* ===== COIN COUNTER WIDGET ===== */
+  .coin-counter {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 10px 0;
+  }
+  .coin-counter-item {
+    background: #f9f6ef; border: 2px solid var(--border); border-radius: 12px;
+    padding: 10px; text-align: center;
+  }
+  .coin-counter-item .coin { margin: 0 auto 6px; }
+  .coin-counter-item .count-display {
+    font-size: 1.2rem; font-weight: 800; color: var(--navy); margin: 4px 0;
+  }
+  .counter-btns { display: flex; justify-content: center; gap: 6px; }
+  .counter-btn {
+    width: 26px; height: 26px; border-radius: 50%; border: none;
+    font-size: 1rem; font-weight: 800; cursor: pointer; transition: all 0.15s;
+  }
+  .counter-btn.minus { background: #ffcdd2; color: #c62828; }
+  .counter-btn.plus { background: var(--green-light); color: #2e7d32; }
+  .counter-btn:hover { transform: scale(1.15); }
+
+  .total-display {
+    background: linear-gradient(135deg, var(--navy), #2e4a7a);
+    color: #fff; border-radius: 14px; padding: 14px;
+    text-align: center; margin: 10px 0;
+  }
+  .total-display .total-num { font-size: 2rem; font-weight: 800; color: var(--gold); }
+  .total-display .total-label { font-size: 0.8rem; opacity: 0.8; }
+
+  /* ===== SCROLLABLE STEPS ===== */
+  .steps-list { counter-reset: step; }
+  .step-item {
+    display: flex; gap: 10px; margin-bottom: 12px; align-items: flex-start;
+  }
+  .step-num {
+    width: 28px; height: 28px; border-radius: 50%;
+    background: var(--navy); color: #fff;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 0.75rem; font-weight: 800; flex-shrink: 0; margin-top: 1px;
+  }
+  .step-text { font-size: 0.85rem; line-height: 1.7; }
+
+  /* ===== FINAL CHALLENGE ===== */
+  .challenge-header {
+    background: linear-gradient(135deg, #1a2a4a, #2e4a7a);
+    color: #fff; border-radius: 14px; padding: 16px;
+    margin-bottom: 14px; text-align: center;
+  }
+  .challenge-header h2 { font-size: 1.2rem; font-weight: 800; margin-bottom: 4px; }
+  .challenge-header p { font-size: 0.8rem; opacity: 0.8; }
+
+  .problem-card {
+    background: #fff; border-radius: 14px; padding: 16px;
+    border: 2px solid var(--border); margin-bottom: 12px;
+  }
+  .problem-num {
+    display: inline-block; background: var(--navy); color: #fff;
+    border-radius: 8px; padding: 2px 10px; font-size: 0.75rem; font-weight: 800;
+    margin-bottom: 8px;
+  }
+  .problem-text { font-size: 0.9rem; line-height: 1.7; margin-bottom: 12px; }
+
+  .hint-btn {
+    background: #fff3e0; border: 2px solid #ff9800; color: #e65100;
+    border-radius: 10px; padding: 6px 14px; font-size: 0.78rem; font-weight: 700;
+    cursor: pointer; font-family: 'M PLUS Rounded 1c', sans-serif;
+    transition: all 0.2s; margin-bottom: 8px;
+  }
+  .hint-btn:hover { background: #ffe0b2; }
+  .hint-content { display: none; margin-top: 8px; }
+  .hint-content.show { display: block; animation: fadeUp 0.3s ease; }
+
+  .answer-input-row { display: flex; gap: 8px; align-items: center; margin-top: 10px; flex-wrap: wrap; }
+  .answer-input {
+    padding: 10px 14px; border-radius: 10px; border: 2px solid var(--border);
+    font-size: 1rem; font-weight: 700; width: 110px; text-align: center;
+    font-family: 'M PLUS Rounded 1c', sans-serif;
+    outline: none; transition: border-color 0.2s;
+  }
+  .answer-input:focus { border-color: var(--sky); }
+  .answer-unit { font-size: 0.9rem; font-weight: 700; color: var(--slate); }
+
+  /* ===== COMPLETION ===== */
+  .completion-screen {
+    text-align: center; padding: 30px 20px;
+    background: linear-gradient(135deg, #fff8e8, #fff3d0);
+    border-radius: 20px; border: 3px solid var(--gold);
+    margin: 20px 0; display: none;
+  }
+  .completion-screen.show { display: block; animation: popIn 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275); }
+  @keyframes popIn {
+    from { transform: scale(0.8); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
+  }
+  .completion-emoji { font-size: 3.5rem; margin-bottom: 10px; }
+  .completion-title { font-family: 'Kaisei Decol', serif; font-size: 1.6rem; color: var(--navy); margin-bottom: 8px; }
+  .completion-sub { font-size: 0.85rem; color: var(--slate); margin-bottom: 16px; }
+
+  /* scrollbar */
+  ::-webkit-scrollbar { width: 4px; height: 4px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 2px; }
+
+  @media (min-width: 480px) {
+    .coin-counter { grid-template-columns: repeat(3, 1fr); }
+    .app-title { font-size: 1.9rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<div class="app-header">
+  <div class="app-title">💰 金額の作り方</div>
+  <div class="app-subtitle">場合の数 ステップ学習 — 5年生</div>
+  <div class="coin-row">
+    <div class="coin-deco" style="background:linear-gradient(135deg,#c0c0c0,#909090)">1</div>
+    <div class="coin-deco" style="background:linear-gradient(135deg,#b87333,#7a4e2c);color:#fff">5</div>
+    <div class="coin-deco" style="background:linear-gradient(135deg,#d4a017,#a07010);color:#fff">10</div>
+    <div class="coin-deco" style="background:linear-gradient(135deg,#b8b8b8,#787878)">50</div>
+    <div class="coin-deco" style="background:linear-gradient(135deg,#ffd700,#e6a800);color:#6b4c00">100</div>
+    <div class="coin-deco" style="background:linear-gradient(135deg,#ffd700,#c8a000);color:#5a3e00">500</div>
+  </div>
+</div>
+
+<!-- PROGRESS -->
+<div style="padding: 0 16px; background: #f5f0e6; border-bottom: 1px solid var(--border);">
+  <div class="progress-bar"><div class="progress-fill" id="progressFill" style="width:0%"></div></div>
+  <div class="progress-label" id="progressLabel">ステップ 1 / 5 を学習中</div>
+</div>
+
+<!-- STEP TABS -->
+<div class="step-tabs" id="stepTabs">
+  <div class="step-tab active" onclick="goStep(0)">① コインを知ろう</div>
+  <div class="step-tab" onclick="goStep(1)">② 1枚ずつ使う</div>
+  <div class="step-tab" onclick="goStep(2)">③ 表に整理</div>
+  <div class="step-tab" onclick="goStep(3)">④ 使わなくていい場合</div>
+  <div class="step-tab" onclick="goStep(4)">⑤ 本番問題</div>
+</div>
+
+<!-- ==================== SECTION 0: コインを知ろう ==================== -->
+<div class="main">
+<div class="section active" id="section-0">
+
+  <div class="card">
+    <div class="card-title"><span class="badge">1</span> 日本のコイン（硬貨）</div>
+    <p style="font-size:0.85rem; margin-bottom:10px">6種類の硬貨を覚えよう！</p>
+    <div style="display:grid; grid-template-columns:repeat(3,1fr); gap:10px; text-align:center;">
+      <div style="padding:10px; background:#f9f6ef; border-radius:12px; border:2px solid var(--border);">
+        <div class="coin coin-1" style="margin:0 auto 8px">1円</div>
+        <div style="font-size:0.85rem; font-weight:800">1円玉</div>
+        <div style="font-size:0.7rem; color:var(--slate); margin-top:2px">アルミ製・軽い</div>
+      </div>
+      <div style="padding:10px; background:#f9f6ef; border-radius:12px; border:2px solid var(--border);">
+        <div class="coin coin-5" style="margin:0 auto 8px">5円</div>
+        <div style="font-size:0.85rem; font-weight:800">5円玉</div>
+        <div style="font-size:0.7rem; color:var(--slate); margin-top:2px">穴あき・黄銅</div>
+      </div>
+      <div style="padding:10px; background:#f9f6ef; border-radius:12px; border:2px solid var(--border);">
+        <div class="coin coin-10" style="margin:0 auto 8px">10円</div>
+        <div style="font-size:0.85rem; font-weight:800">10円玉</div>
+        <div style="font-size:0.7rem; color:var(--slate); margin-top:2px">赤銅色</div>
+      </div>
+      <div style="padding:10px; background:#f9f6ef; border-radius:12px; border:2px solid var(--border);">
+        <div class="coin coin-50" style="margin:0 auto 8px">50円</div>
+        <div style="font-size:0.85rem; font-weight:800">50円玉</div>
+        <div style="font-size:0.7rem; color:var(--slate); margin-top:2px">穴あき・白銀色</div>
+      </div>
+      <div style="padding:10px; background:#f9f6ef; border-radius:12px; border:2px solid var(--border);">
+        <div class="coin coin-100" style="margin:0 auto 8px">100円</div>
+        <div style="font-size:0.85rem; font-weight:800">100円玉</div>
+        <div style="font-size:0.7rem; color:var(--slate); margin-top:2px">白銀・刻み目</div>
+      </div>
+      <div style="padding:10px; background:#f9f6ef; border-radius:12px; border:2px solid var(--border);">
+        <div class="coin coin-500" style="margin:0 auto 8px">500円</div>
+        <div style="font-size:0.85rem; font-weight:800">500円玉</div>
+        <div style="font-size:0.7rem; color:var(--slate); margin-top:2px">金色・大きい</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title"><span class="badge blue">2</span> コインの合計を計算しよう</div>
+    <div class="sensei-box">
+      <div class="sensei-avatar">👩‍🏫</div>
+      <div>硬貨の枚数を変えて合計金額を確かめよう。＋と−ボタンで枚数を増やしたり減らしたりできるよ！</div>
+    </div>
+    <div class="coin-counter" id="coinCounter">
+      <div class="coin-counter-item">
+        <div class="coin coin-1" style="margin:0 auto">1</div>
+        <div style="font-size:0.7rem; color:var(--slate); margin-top:4px">1円玉</div>
+        <div class="count-display" id="cnt-1">0</div>
+        <div class="counter-btns">
+          <button class="counter-btn minus" onclick="changeCoin(1,-1)">−</button>
+          <button class="counter-btn plus" onclick="changeCoin(1,1)">＋</button>
+        </div>
+      </div>
+      <div class="coin-counter-item">
+        <div class="coin coin-5" style="margin:0 auto">5</div>
+        <div style="font-size:0.7rem; color:var(--slate); margin-top:4px">5円玉</div>
+        <div class="count-display" id="cnt-5">0</div>
+        <div class="counter-btns">
+          <button class="counter-btn minus" onclick="changeCoin(5,-1)">−</button>
+          <button class="counter-btn plus" onclick="changeCoin(5,1)">＋</button>
+        </div>
+      </div>
+      <div class="coin-counter-item">
+        <div class="coin coin-10" style="margin:0 auto">10</div>
+        <div style="font-size:0.7rem; color:var(--slate); margin-top:4px">10円玉</div>
+        <div class="count-display" id="cnt-10">0</div>
+        <div class="counter-btns">
+          <button class="counter-btn minus" onclick="changeCoin(10,-1)">−</button>
+          <button class="counter-btn plus" onclick="changeCoin(10,1)">＋</button>
+        </div>
+      </div>
+      <div class="coin-counter-item">
+        <div class="coin coin-50" style="margin:0 auto">50</div>
+        <div style="font-size:0.7rem; color:var(--slate); margin-top:4px">50円玉</div>
+        <div class="count-display" id="cnt-50">0</div>
+        <div class="counter-btns">
+          <button class="counter-btn minus" onclick="changeCoin(50,-1)">−</button>
+          <button class="counter-btn plus" onclick="changeCoin(50,1)">＋</button>
+        </div>
+      </div>
+      <div class="coin-counter-item">
+        <div class="coin coin-100" style="margin:0 auto">100</div>
+        <div style="font-size:0.7rem; color:var(--slate); margin-top:4px">100円玉</div>
+        <div class="count-display" id="cnt-100">0</div>
+        <div class="counter-btns">
+          <button class="counter-btn minus" onclick="changeCoin(100,-1)">−</button>
+          <button class="counter-btn plus" onclick="changeCoin(100,1)">＋</button>
+        </div>
+      </div>
+      <div class="coin-counter-item">
+        <div class="coin coin-500" style="margin:0 auto">500</div>
+        <div style="font-size:0.7rem; color:var(--slate); margin-top:4px">500円玉</div>
+        <div class="count-display" id="cnt-500">0</div>
+        <div class="counter-btns">
+          <button class="counter-btn minus" onclick="changeCoin(500,-1)">−</button>
+          <button class="counter-btn plus" onclick="changeCoin(500,1)">＋</button>
+        </div>
+      </div>
+    </div>
+    <div class="total-display">
+      <div class="total-label">合計金額</div>
+      <div class="total-num" id="totalDisplay">0 円</div>
+    </div>
+  </div>
+
+  <!-- Mini Quiz -->
+  <div class="card">
+    <div class="card-title"><span class="badge">3</span> 確認クイズ</div>
+    <p style="font-size:0.85rem; margin-bottom:10px">100円玉2枚 ＋ 50円玉1枚 ＋ 10円玉3枚 の合計は？</p>
+    <div class="choices" id="quiz0-choices">
+      <button class="choice-btn" onclick="checkChoice(this,'quiz0',260)">260円</button>
+      <button class="choice-btn" onclick="checkChoice(this,'quiz0',280)">280円</button>
+      <button class="choice-btn" onclick="checkChoice(this,'quiz0',230)">230円</button>
+      <button class="choice-btn" onclick="checkChoice(this,'quiz0',350)">350円</button>
+    </div>
+    <div class="result-box result-correct" id="quiz0-correct">⭕ せいかい！100×2＋50×1＋10×3＝200＋50＋30＝<strong>280円</strong>だね！</div>
+    <div class="result-box result-wrong" id="quiz0-wrong">❌ もう一度考えてみよう。100×2＋50×1＋10×3＝？</div>
+  </div>
+
+  <div class="nav-row">
+    <div></div>
+    <button class="btn btn-primary" onclick="goStep(1)">次へ → ②1枚ずつ使う</button>
+  </div>
+</div>
+
+<!-- ==================== SECTION 1: 1枚ずつ使う ==================== -->
+<div class="section" id="section-1">
+  <div class="card">
+    <div class="card-title"><span class="badge">📌</span> ポイント：全種類少なくとも1枚使う</div>
+    <div class="sensei-box">
+      <div class="sensei-avatar">👩‍🏫</div>
+      <div>「全種類少なくとも1枚は使う」という条件があるとき：<br><br>
+      まず全種類を<strong>1枚ずつ使ったと考えて</strong>、その合計を求める。<br>
+      その金額を目標金額からひいた「残りの金額」を、残りのコインで作る方法を考えるよ。</div>
+    </div>
+    <div class="formula">目標金額 − (全種類を1枚ずつ使った合計) ＝ 残りの金額</div>
+  </div>
+
+  <div class="card">
+    <div class="card-title"><span class="badge blue">例題</span> 例題1で練習しよう</div>
+    <p style="font-size:0.88rem; line-height:1.7; margin-bottom:10px">
+      50円玉・100円玉・500円玉の3種類の硬貨がたくさんある。<br>
+      全種類少なくとも1枚使って<strong>2300円</strong>をちょうど支払う方法は、全部で何通りあるか。
+    </p>
+    <div class="steps-list">
+      <div class="step-item">
+        <div class="step-num">1</div>
+        <div class="step-text"><strong>まず1枚ずつ使ったときの合計：</strong><br>
+        50＋100＋500＝<span style="color:var(--red);font-weight:800">650円</span></div>
+      </div>
+      <div class="step-item">
+        <div class="step-num">2</div>
+        <div class="step-text"><strong>残りの金額：</strong><br>
+        2300 − 650 ＝ <span style="color:var(--red);font-weight:800">1650円</span><br>
+        この1650円を残りのコインで作る方法を考える。</div>
+      </div>
+      <div class="step-item">
+        <div class="step-num">3</div>
+        <div class="step-text"><strong>金額の大きいコインから考える</strong>（500円玉から）</div>
+      </div>
+    </div>
+    <div class="scroll-table">
+      <table>
+        <tr>
+          <th>500円玉の枚数</th>
+          <th>残りの金額</th>
+          <th>100円玉の枚数</th>
+          <th>通りの数</th>
+        </tr>
+        <tr><td>0枚</td><td>1650円</td><td>0〜16枚</td><td class="answer">17通り</td></tr>
+        <tr><td>1枚</td><td>1150円</td><td>0〜11枚</td><td class="answer">12通り</td></tr>
+        <tr><td>2枚</td><td>650円</td><td>0〜6枚</td><td class="answer">7通り</td></tr>
+        <tr><td>3枚</td><td>150円</td><td>0〜1枚</td><td class="answer">2通り</td></tr>
+      </table>
+    </div>
+    <div class="sensei-box tip-box">
+      <div class="sensei-avatar">💡</div>
+      <div>100円玉で支払った後の残りは50の倍数なので、50円玉の枚数は自動的に決まる！<br>だから100円玉の枚数だけ数えればいいんだ。</div>
+    </div>
+    <div class="formula">17 ＋ 12 ＋ 7 ＋ 2 ＝ <strong style="color:var(--gold-dark);font-size:1.2em">38通り</strong></div>
+  </div>
+
+  <!-- 練習問題 -->
+  <div class="card">
+    <div class="card-title"><span class="badge">練習</span> 計算してみよう</div>
+    <p style="font-size:0.85rem; margin-bottom:10px">
+      5円玉・10円玉・50円玉の3種類。全種類少なくとも1枚使って<strong>300円</strong>を支払う。<br>
+      まず、3種類を1枚ずつ使った合計は何円？
+    </p>
+    <div class="input-row">
+      <span class="input-label">合計：</span>
+      <input type="number" id="s1q1" placeholder="?" style="width:90px">
+      <span class="answer-unit">円</span>
+      <button class="btn btn-gold btn-sm" onclick="checkS1Q1()">確認</button>
+    </div>
+    <div class="result-box" id="s1q1-result"></div>
+
+    <div id="s1q1-part2" style="display:none; margin-top:12px;">
+      <p style="font-size:0.85rem; margin-bottom:10px">では、残りの金額は？（300 − 合計）</p>
+      <div class="input-row">
+        <span class="input-label">残り：</span>
+        <input type="number" id="s1q2" placeholder="?" style="width:90px">
+        <span class="answer-unit">円</span>
+        <button class="btn btn-gold btn-sm" onclick="checkS1Q2()">確認</button>
+      </div>
+      <div class="result-box" id="s1q2-result"></div>
+    </div>
+  </div>
+
+  <div class="nav-row">
+    <button class="btn btn-sm" style="background:#eee;color:var(--navy);border:none;font-family:'M PLUS Rounded 1c',sans-serif;font-weight:700;cursor:pointer;" onclick="goStep(0)">← 前へ</button>
+    <button class="btn btn-primary" onclick="goStep(2)">次へ → ③表に整理</button>
+  </div>
+</div>
+
+<!-- ==================== SECTION 2: 表に整理 ==================== -->
+<div class="section" id="section-2">
+  <div class="card">
+    <div class="card-title"><span class="badge">📊</span> 表を使って整理する</div>
+    <div class="sensei-box">
+      <div class="sensei-avatar">👩‍🏫</div>
+      <div>表を使うと、もれなく・重なりなく数えられるよ！<br>
+      ① 金額の大きいコインから考える<br>
+      ② 残りの金額を求める<br>
+      ③ 残りのコインの使い方を数える</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title"><span class="badge blue">練習</span> 表を完成させよう！</div>
+    <p style="font-size:0.85rem; line-height:1.7; margin-bottom:10px">
+      5円玉・10円玉・50円玉の3種類。全種類少なくとも1枚使って<strong>300円</strong>を支払う。<br>
+      残りの金額は <strong style="color:var(--red)">235円</strong>（300−5−10−50=235円）。<br>
+      表の空欄を埋めよう。
+    </p>
+    <div class="scroll-table">
+      <table id="practiceTable">
+        <tr>
+          <th>50円玉<br>の枚数</th>
+          <th>残りの金額</th>
+          <th>10円玉は<br>最大何枚？</th>
+          <th>通りの数</th>
+        </tr>
+        <tr>
+          <td>0枚</td>
+          <td><input class="table-cell-input" id="t-r0" type="number" placeholder="?"></td>
+          <td>0〜<input class="table-cell-input" id="t-m0" type="number" placeholder="?" style="width:45px">枚</td>
+          <td><input class="table-cell-input" id="t-c0" type="number" placeholder="?">通り</td>
+        </tr>
+        <tr>
+          <td>1枚</td>
+          <td><input class="table-cell-input" id="t-r1" type="number" placeholder="?"></td>
+          <td>0〜<input class="table-cell-input" id="t-m1" type="number" placeholder="?" style="width:45px">枚</td>
+          <td><input class="table-cell-input" id="t-c1" type="number" placeholder="?">通り</td>
+        </tr>
+        <tr>
+          <td>2枚</td>
+          <td><input class="table-cell-input" id="t-r2" type="number" placeholder="?"></td>
+          <td>0〜<input class="table-cell-input" id="t-m2" type="number" placeholder="?" style="width:45px">枚</td>
+          <td><input class="table-cell-input" id="t-c2" type="number" placeholder="?">通り</td>
+        </tr>
+        <tr>
+          <td>3枚</td>
+          <td><input class="table-cell-input" id="t-r3" type="number" placeholder="?"></td>
+          <td>0〜<input class="table-cell-input" id="t-m3" type="number" placeholder="?" style="width:45px">枚</td>
+          <td><input class="table-cell-input" id="t-c3" type="number" placeholder="?">通り</td>
+        </tr>
+        <tr>
+          <td>4枚</td>
+          <td><input class="table-cell-input" id="t-r4" type="number" placeholder="?"></td>
+          <td>0〜<input class="table-cell-input" id="t-m4" type="number" placeholder="?" style="width:45px">枚</td>
+          <td><input class="table-cell-input" id="t-c4" type="number" placeholder="?">通り</td>
+        </tr>
+      </table>
+    </div>
+    <div style="display:flex; gap:8px; margin-top:10px; flex-wrap:wrap;">
+      <button class="btn btn-gold btn-sm" onclick="checkTable()">確認する</button>
+      <button class="btn btn-sm" style="background:#f0f0f0;color:var(--navy);border:none;font-family:'M PLUS Rounded 1c',sans-serif;font-weight:700;cursor:pointer;" onclick="showTableHint()">💡 ヒント</button>
+    </div>
+    <div class="result-box" id="table-result"></div>
+    <div id="table-hint" style="display:none; margin-top:8px;">
+      <div class="sensei-box warn-box">
+        <div class="sensei-avatar">💡</div>
+        <div><strong>ヒント：</strong>50円玉0枚のとき、残りは235円。<br>
+        10円玉は最大で 235÷10 = 23枚（端数は5円玉でカバー）まで使える。<br>
+        つまり0〜23枚の24通り！<br>
+        50円玉1枚のとき：残り = 235−50 = 185円 → 10円玉0〜18枚 → 19通り</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card" id="table-sum-card" style="display:none;">
+    <div class="card-title"><span class="badge green">✓</span> 合計を求めよう</div>
+    <p style="font-size:0.85rem; margin-bottom:10px">通りの数をすべて足すと…</p>
+    <div class="formula" id="table-sum-formula"></div>
+    <div class="input-row">
+      <span class="input-label">合計：</span>
+      <input type="number" id="table-total-input" placeholder="?">
+      <span class="answer-unit">通り</span>
+      <button class="btn btn-gold btn-sm" onclick="checkTableTotal()">確認</button>
+    </div>
+    <div class="result-box" id="table-total-result"></div>
+  </div>
+
+  <div class="nav-row">
+    <button class="btn btn-sm" style="background:#eee;color:var(--navy);border:none;font-family:'M PLUS Rounded 1c',sans-serif;font-weight:700;cursor:pointer;" onclick="goStep(1)">← 前へ</button>
+    <button class="btn btn-primary" onclick="goStep(3)">次へ → ④使わなくていい場合</button>
+  </div>
+</div>
+
+<!-- ==================== SECTION 3: 使わなくていい場合 ==================== -->
+<div class="section" id="section-3">
+  <div class="card">
+    <div class="card-title"><span class="badge">📌</span> ポイント：使わない硬貨があってもよい</div>
+    <div class="sensei-box">
+      <div class="sensei-avatar">👩‍🏫</div>
+      <div>「使わない硬貨があってもよい」場合は、各コインを「使う・使わない」の2通りずつ考えて、かけ算する！<br><br>
+      ただし「0円＝何も払わない」はだめなので最後にひく。</div>
+    </div>
+    <div class="formula">（全パターン数）＝ 2 × 2 × 2 × ⋯ ＝ 2ⁿ<br>
+    ちょうど支払える金額の数 ＝ 全パターン数 − 1（0円の場合）</div>
+  </div>
+
+  <div class="card">
+    <div class="card-title"><span class="badge blue">例題</span> 1円・5円・10円・100円玉が1枚ずつ</div>
+    <p style="font-size:0.85rem; line-height:1.7; margin-bottom:10px">
+      1円玉・5円玉・10円玉・100円玉が<strong>1枚ずつ</strong>ある。<br>
+      ちょうど支払える金額は全部で何通り？（使わない硬貨があってもよい）
+    </p>
+    <div class="steps-list">
+      <div class="step-item">
+        <div class="step-num">1</div>
+        <div class="step-text"><strong>各コインは「使う or 使わない」の2通りずつ：</strong><br>
+        2 × 2 × 2 × 2 ＝ <strong>16通り</strong>（0円も含む）</div>
+      </div>
+      <div class="step-item">
+        <div class="step-num">2</div>
+        <div class="step-text"><strong>0円（すべて使わない）の1通りを引く：</strong><br>
+        16 − 1 ＝ <strong style="color:var(--gold-dark)">15通り</strong></div>
+      </div>
+    </div>
+    <div class="sensei-box warn-box">
+      <div class="sensei-avatar">⚠️</div>
+      <div><strong>注意！</strong> 同じ金額を2通り以上で作れる場合がある！<br>
+      例：50円 ＝ 50円玉1枚 ＝ 10円玉5枚<br>
+      でも1枚ずつしかない場合は重複がないから大丈夫。<br>
+      複数枚ある場合は重複に注意しよう。</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title"><span class="badge blue">例題2</span> 100円玉1枚・50円玉4枚・10円玉2枚</div>
+    <p style="font-size:0.85rem; line-height:1.7; margin-bottom:10px">
+      「使わない硬貨があってもよい」場合、ちょうど支払える金額は何通り？
+    </p>
+    <div class="steps-list">
+      <div class="step-item">
+        <div class="step-num">1</div>
+        <div class="step-text"><strong>50円玉と100円玉で作れる金額を考える：</strong><br>
+        50円玉は0〜4枚、100円玉は0〜1枚 → 違う硬貨だから重複に注意。<br>
+        50円玉2枚＝100円玉1枚なので…<br>
+        実際に作れる金額を列挙：0, 50, 100, 150, 200, 250, 300円 → <strong>7通り</strong></div>
+      </div>
+      <div class="step-item">
+        <div class="step-num">2</div>
+        <div class="step-text"><strong>各金額に10円玉を0〜2枚加える：</strong><br>
+        7通り × 3通り ＝ 21通り（0円も含む）</div>
+      </div>
+      <div class="step-item">
+        <div class="step-num">3</div>
+        <div class="step-text"><strong>0円を引く：</strong><br>
+        21 − 1 ＝ <strong style="color:var(--gold-dark)">20通り</strong></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Quiz -->
+  <div class="card">
+    <div class="card-title"><span class="badge">クイズ</span> 確認しよう</div>
+    <p style="font-size:0.85rem; margin-bottom:8px">
+      1円・5円・10円・50円・100円・500円玉が<strong>1枚ずつ</strong>ある。<br>
+      ちょうど支払える金額は全部で何通り？
+    </p>
+    <div class="choices" id="quiz3-choices">
+      <button class="choice-btn" onclick="checkChoice(this,'quiz3',63)">63通り</button>
+      <button class="choice-btn" onclick="checkChoice(this,'quiz3',64)">64通り</button>
+      <button class="choice-btn" onclick="checkChoice(this,'quiz3',62)">62通り</button>
+      <button class="choice-btn" onclick="checkChoice(this,'quiz3',32)">32通り</button>
+    </div>
+    <div class="result-box result-correct" id="quiz3-correct">
+      ⭕ せいかい！2⁶ ＝ 64通り（0円含む）− 1 ＝ <strong>63通り</strong>！<br>
+      6種類のコインが1枚ずつだから重複なし。
+    </div>
+    <div class="result-box result-wrong" id="quiz3-wrong">
+      ❌ もう一度！6種類のコイン、それぞれ「使う・使わない」の2通り。<br>
+      2×2×2×2×2×2−1 ＝ ？
+    </div>
+  </div>
+
+  <div class="nav-row">
+    <button class="btn btn-sm" style="background:#eee;color:var(--navy);border:none;font-family:'M PLUS Rounded 1c',sans-serif;font-weight:700;cursor:pointer;" onclick="goStep(2)">← 前へ</button>
+    <button class="btn btn-primary" onclick="goStep(4)">次へ → ⑤本番問題</button>
+  </div>
+</div>
+
+<!-- ==================== SECTION 4: 本番問題 ==================== -->
+<div class="section" id="section-4">
+
+  <div class="challenge-header">
+    <h2>🏆 本番チャレンジ！</h2>
+    <p>教科書の問題に挑戦しよう。ヒントを使っても大丈夫！</p>
+  </div>
+
+  <!-- 問題6 -->
+  <div class="problem-card">
+    <div class="problem-num">問題 6</div>
+    <div class="problem-text">
+      240円を10円硬貨、50円硬貨、100円硬貨で支払うにはいろいろな方法があります。ただし、使わない硬貨があってもいいものとします。支払い方は全部で何通りあるでしょうか。
+    </div>
+    <button class="hint-btn" onclick="toggleHint('h6')">💡 ヒント</button>
+    <div class="hint-content" id="h6">
+      <div class="sensei-box">
+        <div class="sensei-avatar">💡</div>
+        <div>50円玉の枚数（0〜4枚）で場合分けしよう。<br>
+        50円玉0枚→残り240円（100円玉0〜2枚でさらに場合分け）→ 3通り<br>
+        50円玉1枚→残り190円（100円玉0〜1枚）→ 2通り<br>
+        50円玉2枚→残り140円（100円玉0〜1枚）→ 2通り<br>
+        50円玉3枚→残り90円（100円玉0枚のみ）→ 1通り<br>
+        50円玉4枚→残り40円（100円玉0枚のみ）→ 1通り</div>
+      </div>
+    </div>
+    <div class="answer-input-row">
+      <input type="number" class="answer-input" id="ans6" placeholder="?">
+      <span class="answer-unit">通り</span>
+      <button class="btn btn-primary btn-sm" onclick="checkAnswer(6, 9)">答え合わせ</button>
+    </div>
+    <div class="result-box" id="result6"></div>
+  </div>
+
+  <!-- 問題7 -->
+  <div class="problem-card">
+    <div class="problem-num">問題 7</div>
+    <div class="problem-text">
+      次の□にあてはまる数を求めなさい。<br>
+      10円、50円、100円硬貨を使って400円を支払える方法は□通りあります。ただし、使わない硬貨があってもいいものとします。
+    </div>
+    <button class="hint-btn" onclick="toggleHint('h7')">💡 ヒント</button>
+    <div class="hint-content" id="h7">
+      <div class="sensei-box">
+        <div class="sensei-avatar">💡</div>
+        <div>100円玉（0〜4枚）で場合分け。<br>
+        各ケースで残りを50円玉と10円玉で作る方法を数えよう。<br>
+        50円玉の枚数で更に場合分けするとよい。</div>
+      </div>
+    </div>
+    <div class="answer-input-row">
+      <input type="number" class="answer-input" id="ans7" placeholder="?">
+      <span class="answer-unit">通り</span>
+      <button class="btn btn-primary btn-sm" onclick="checkAnswer(7, 25)">答え合わせ</button>
+    </div>
+    <div class="result-box" id="result7"></div>
+  </div>
+
+  <!-- 問題8 -->
+  <div class="problem-card">
+    <div class="problem-num">問題 8</div>
+    <div class="problem-text">
+      10000円札・5000円札・1000円札の3種類のお札がたくさんあります。この3種類のお札をすべて1枚以上使うとき、次の問いに答えなさい。<br>
+      （1）35000円分のお札を用意することになりました。お札の組合せは何通りありますか。<br>
+      （2）6枚のお札を用意することになりました。合計金額は何通りありますか。
+    </div>
+    <button class="hint-btn" onclick="toggleHint('h8')">💡 ヒント</button>
+    <div class="hint-content" id="h8">
+      <div class="sensei-box">
+        <div class="sensei-avatar">💡</div>
+        <div>1枚ずつの合計：10000＋5000＋1000＝16000円<br>
+        残り：35000−16000＝19000円<br>
+        （1）追加1万円玉0枚→残り19000円、5000円玉0〜3枚 → 4通り<br>
+        　　 追加1万円玉1枚→残り9000円、5000円玉0〜1枚 → 2通り<br>
+        （2）a＋b＋c＝6（各≥1）→ a'＋b'＋c'＝3の非負整数解 → 10通り</div>
+      </div>
+    </div>
+    <div style="margin-bottom:6px; font-size:0.85rem; font-weight:700;">（1）組み合わせは何通り：</div>
+    <div class="answer-input-row">
+      <input type="number" class="answer-input" id="ans8a" placeholder="?">
+      <span class="answer-unit">通り</span>
+      <button class="btn btn-gold btn-sm" onclick="checkAnswer8a()">確認</button>
+    </div>
+    <div class="result-box" id="result8a"></div>
+    <div style="margin: 10px 0 6px; font-size:0.85rem; font-weight:700;">（2）合計金額は何通り：</div>
+    <div class="answer-input-row">
+      <input type="number" class="answer-input" id="ans8b" placeholder="?">
+      <span class="answer-unit">通り</span>
+      <button class="btn btn-primary btn-sm" onclick="checkAnswer(8, 10)">答え合わせ</button>
+    </div>
+    <div class="result-box" id="result8"></div>
+  </div>
+
+  <!-- 問題9 -->
+  <div class="problem-card">
+    <div class="problem-num">問題 9 ★難問</div>
+    <div class="problem-text">
+      4つの商品A、B、C、Dがあります。これらの商品の値段はそれぞれ60円、120円、240円、350円です。商品A、B、C、Dをいくつか買ったところ、代金の合計は1300円になりました。商品の個数の組み合わせは何通りありますか。ただし、買わない商品があってもよいものとします。
+    </div>
+    <button class="hint-btn" onclick="toggleHint('h9')">💡 ヒント</button>
+    <div class="hint-content" id="h9">
+      <div class="sensei-box">
+        <div class="sensei-avatar">💡</div>
+        <div>A=60円、B=120円、C=240円、D=350円<br>
+        Dの枚数で場合分けしよう。<br>
+        D=3枚：残り250円 → 60a+120b+240c=250 → 解なし<br>
+        D=2枚：残り600円 → 60a+120b+240c=600 → a+2b+4c=10<br>
+        　c=0: 6通り、c=1: 4通り、c=2: 2通り → 合計12通り<br>
+        D=1,0枚：残りが60の倍数にならず解なし<br>
+        合計：<strong>12通り</strong></div>
+      </div>
+    </div>
+    <div class="answer-input-row">
+      <input type="number" class="answer-input" id="ans9" placeholder="?">
+      <span class="answer-unit">通り</span>
+      <button class="btn btn-primary btn-sm" onclick="checkAnswer9()">答え合わせ</button>
+    </div>
+    <div class="result-box" id="result9"></div>
+  </div>
+
+  <!-- 最終スコア -->
+  <div class="completion-screen" id="completion">
+    <div class="completion-emoji">🎉</div>
+    <div class="completion-title">おつかれさまでした！</div>
+    <div class="stars" id="finalStars">★★★★★</div>
+    <div class="completion-sub" id="completionSub" style="margin-top:8px">全問チャレンジ完了！</div>
+    <div style="margin-top:12px; font-size:0.85rem; line-height:1.7; color:var(--slate);">
+      「場合の数（金額の作り方）」の学習おつかれさまでした。<br>
+      表に整理して、もれなく・重なりなく数えることが大切だったね！
+    </div>
+    <button class="btn btn-gold" style="margin-top:14px" onclick="resetAll()">最初からやり直す</button>
+  </div>
+
+  <div class="nav-row">
+    <button class="btn btn-sm" style="background:#eee;color:var(--navy);border:none;font-family:'M PLUS Rounded 1c',sans-serif;font-weight:700;cursor:pointer;" onclick="goStep(3)">← 前へ</button>
+  </div>
+</div>
+
+</div><!-- /main -->
+
+<script>
+// ============ STATE ============
+let coinCounts = {1:0, 5:0, 10:0, 50:0, 100:0, 500:0};
+let stepsDone = [false,false,false,false,false];
+let currentStep = 0;
+let challengeScore = 0;
+let challengeTotal = 0;
+
+// ============ COIN COUNTER ============
+function changeCoin(val, delta) {
+  coinCounts[val] = Math.max(0, (coinCounts[val]||0) + delta);
+  document.getElementById('cnt-'+val).textContent = coinCounts[val];
+  updateTotal();
+}
+function updateTotal() {
+  let total = 0;
+  for (let k in coinCounts) total += k * coinCounts[k];
+  document.getElementById('totalDisplay').textContent = total.toLocaleString() + ' 円';
+}
+
+// ============ NAVIGATION ============
+function goStep(n) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.getElementById('section-'+n).classList.add('active');
+  document.querySelectorAll('.step-tab').forEach((t,i) => {
+    t.classList.remove('active');
+    if (stepsDone[i] && i!==n) t.classList.add('done');
+    else t.classList.remove('done');
+  });
+  document.querySelectorAll('.step-tab')[n].classList.add('active');
+  currentStep = n;
+  updateProgress();
+  window.scrollTo({top:0, behavior:'smooth'});
+}
+function updateProgress() {
+  const done = stepsDone.filter(Boolean).length;
+  const pct = Math.round((done / 5) * 100);
+  document.getElementById('progressFill').style.width = pct + '%';
+  document.getElementById('progressLabel').textContent = 'ステップ ' + (currentStep+1) + ' / 5 を学習中（達成度 ' + pct + '%）';
+}
+function markDone(n) {
+  stepsDone[n] = true;
+  updateProgress();
+}
+
+// ============ QUIZ CHOICES ============
+function checkChoice(btn, quizId, correctAns) {
+  const val = parseInt(btn.textContent);
+  const choices = document.getElementById(quizId+'-choices');
+  choices.querySelectorAll('.choice-btn').forEach(b => b.disabled = true);
+  if (val === correctAns) {
+    btn.classList.add('correct');
+    showResult(quizId+'-correct', true);
+    markDone(parseInt(quizId.replace('quiz','')));
+  } else {
+    btn.classList.add('wrong');
+    showResult(quizId+'-wrong', true);
+  }
+}
+function showResult(id, show) {
+  const el = document.getElementById(id);
+  if (el) { el.classList.toggle('show', show); }
+}
+
+// ============ SECTION 1 CHECKS ============
+function checkS1Q1() {
+  const val = parseInt(document.getElementById('s1q1').value);
+  const res = document.getElementById('s1q1-result');
+  if (val === 65) {
+    res.className = 'result-box result-correct show';
+    res.innerHTML = '⭕ せいかい！5＋10＋50＝<strong>65円</strong>！';
+    document.getElementById('s1q1-part2').style.display = 'block';
+    markDone(1);
+  } else {
+    res.className = 'result-box result-wrong show';
+    res.innerHTML = '❌ 5円＋10円＋50円＝？もう一度計算してみよう。';
+  }
+}
+function checkS1Q2() {
+  const val = parseInt(document.getElementById('s1q2').value);
+  const res = document.getElementById('s1q2-result');
+  if (val === 235) {
+    res.className = 'result-box result-correct show';
+    res.innerHTML = '⭕ せいかい！300−65＝<strong>235円</strong>！この235円を残りのコインで作る方法を次の表で考えよう。';
+  } else {
+    res.className = 'result-box result-wrong show';
+    res.innerHTML = '❌ 300−65＝？';
+  }
+}
+
+// ============ TABLE CHECK ============
+// Correct answers: 50玉0→残235,最大23,24通り; 1→185,18,19; 2→135,13,14; 3→85,8,9; 4→35,3,4
+const tableAnswers = [
+  {r:235, m:23, c:24},
+  {r:185, m:18, c:19},
+  {r:135, m:13, c:14},
+  {r:85, m:8, c:9},
+  {r:35, m:3, c:4},
+];
+function checkTable() {
+  let allCorrect = true;
+  let msg = '';
+  for (let i=0; i<5; i++) {
+    const rEl = document.getElementById('t-r'+i);
+    const mEl = document.getElementById('t-m'+i);
+    const cEl = document.getElementById('t-c'+i);
+    const rVal = parseInt(rEl.value);
+    const mVal = parseInt(mEl.value);
+    const cVal = parseInt(cEl.value);
+    const ans = tableAnswers[i];
+    [rEl, mEl, cEl].forEach(el => {el.classList.remove('correct-cell','wrong-cell');});
+    if (rVal === ans.r) rEl.classList.add('correct-cell'); else { rEl.classList.add('wrong-cell'); allCorrect=false; }
+    if (mVal === ans.m) mEl.classList.add('correct-cell'); else { mEl.classList.add('wrong-cell'); allCorrect=false; }
+    if (cVal === ans.c) cEl.classList.add('correct-cell'); else { cEl.classList.add('wrong-cell'); allCorrect=false; }
+  }
+  const res = document.getElementById('table-result');
+  if (allCorrect) {
+    res.className = 'result-box result-correct show';
+    res.innerHTML = '⭕ 全部せいかい！すばらしい！次は合計を求めよう。';
+    markDone(2);
+    const sumCard = document.getElementById('table-sum-card');
+    sumCard.style.display = 'block';
+    document.getElementById('table-sum-formula').innerHTML = '24 ＋ 19 ＋ 14 ＋ 9 ＋ 4 ＝ ？';
+  } else {
+    res.className = 'result-box result-wrong show';
+    res.innerHTML = '❌ まちがいがあるよ。赤いマスを確認して直そう。ヒントも使ってみてね。';
+  }
+}
+function showTableHint() {
+  const h = document.getElementById('table-hint');
+  h.style.display = h.style.display === 'none' ? 'block' : 'none';
+}
+function checkTableTotal() {
+  const val = parseInt(document.getElementById('table-total-input').value);
+  const res = document.getElementById('table-total-result');
+  if (val === 70) {
+    res.className = 'result-box result-correct show';
+    res.innerHTML = '⭕ せいかい！24＋19＋14＋9＋4＝<strong>70通り</strong>！';
+  } else {
+    res.className = 'result-box result-wrong show';
+    res.innerHTML = '❌ 24＋19＋14＋9＋4 をもう一度計算してみよう。';
+  }
+}
+
+// ============ HINT TOGGLE ============
+function toggleHint(id) {
+  const el = document.getElementById(id);
+  el.classList.toggle('show');
+}
+
+// ============ FINAL ANSWERS ============
+const finalAnswers = {
+  6: 9,   // 240円を10・50・100円で
+  7: 25,  // 400円を10・50・100円で
+  8: 10,  // 6枚のお札、合計金額の種類
+};
+
+function checkAnswer(prob, correctAns) {
+  const inputId = prob === 8 ? 'ans8b' : 'ans'+prob;
+  const resultId = 'result'+prob;
+  const val = parseInt(document.getElementById(inputId).value);
+  const res = document.getElementById(resultId);
+  challengeTotal++;
+  if (val === correctAns) {
+    challengeScore++;
+    res.className = 'result-box result-correct show';
+    res.innerHTML = '⭕ せいかい！答えは<strong>' + correctAns + '通り</strong>！よくできました！';
+  } else {
+    res.className = 'result-box result-wrong show';
+    let hint = getHintText(prob);
+    res.innerHTML = '❌ もう一度考えてみよう。<br><small>' + hint + '</small>';
+  }
+  checkCompletion();
+}
+
+function getHintText(prob) {
+  const hints = {
+    6: '50円玉の枚数（0〜4枚）で場合分けして、残りを100円・10円で作る方法を数えよう。合計3+2+2+1+1=9通り。',
+    7: '100円玉の枚数（0〜4枚）で場合分け。枚数ごとの通りは1,3,5,7,9通り。合計25通り。',
+    8: 'a+b+c=6（各≥1）。a\'=a-1などとおくとa\'+b\'+c\'=3の非負整数解。(3+2)C2=10通り。',
+    9: 'D=2枚のとき残り600円。60a+120b+240c=600をc=0,1,2で場合分け。それ以外は解なし。合計12通り。'
+  };
+  return hints[prob] || '';
+}
+
+function checkAnswer8a() {
+  const val = parseInt(document.getElementById('ans8a').value);
+  const res = document.getElementById('result8a');
+  if (val === 6) {
+    challengeScore++;
+    challengeTotal++;
+    res.className = 'result-box result-correct show';
+    res.innerHTML = '⭕ せいかい！追加1万0枚→4通り、追加1万1枚→2通り、合計<strong>6通り</strong>！';
+  } else {
+    challengeTotal++;
+    res.className = 'result-box result-wrong show';
+    res.innerHTML = '❌ 1枚ずつ合計16000円。残り19000円。1万円玉の追加枚数（0か1枚）で場合分けしよう。';
+  }
+}
+
+function checkAnswer9() {
+  const val = parseInt(document.getElementById('ans9').value);
+  const res = document.getElementById('result9');
+  challengeTotal++;
+  if (val === 12) {
+    challengeScore++;
+    res.className = 'result-box result-correct show';
+    res.innerHTML = '⭕ せいかい！D=2枚のとき残り600円。60a+120b+240c=600で合計<strong>12通り</strong>！';
+  } else {
+    res.className = 'result-box result-wrong show';
+    res.innerHTML = '❌ D(350円)の枚数で場合分けしよう。D=2枚のとき残り600円 → 60a+120b+240c=600。ヒントを参考に！';
+  }
+  checkCompletion();
+}
+
+function checkCompletion() {
+  const answered = ['result6','result7','result8','result9'].filter(id => {
+    const el = document.getElementById(id);
+    return el && el.classList.contains('show');
+  }).length;
+  if (answered >= 3) {
+    markDone(4);
+    setTimeout(() => {
+      document.getElementById('completion').classList.add('show');
+      const pct = Math.round(challengeScore/Math.max(challengeTotal,1)*100);
+      const stars = pct >= 80 ? '★★★★★' : pct >= 60 ? '★★★★☆' : pct >= 40 ? '★★★☆☆' : '★★☆☆☆';
+      document.getElementById('finalStars').textContent = stars;
+      document.getElementById('completionSub').textContent = 
+        challengeScore + '問正解！よくがんばりました！';
+    }, 500);
+  }
+}
+
+function resetAll() {
+  stepsDone = [false,false,false,false,false];
+  challengeScore = 0;
+  challengeTotal = 0;
+  document.getElementById('completion').classList.remove('show');
+  // Reset all results
+  document.querySelectorAll('.result-box').forEach(el => {
+    el.className = 'result-box';
+    el.innerHTML = '';
+  });
+  document.querySelectorAll('.choice-btn').forEach(b => {
+    b.classList.remove('correct','wrong');
+    b.disabled = false;
+  });
+  goStep(0);
+}
+
+// init
+updateTotal();
+updateProgress();
+</script>
+</body>
+</html>

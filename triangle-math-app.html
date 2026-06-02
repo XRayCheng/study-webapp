@@ -1,0 +1,1077 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>△ 三角形作り — 場合の数</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Noto+Sans+JP:wght@400;500;700;900&display=swap');
+
+:root {
+  --teal: #0d9488;
+  --teal-light: #ccfbf1;
+  --teal-dark: #0f766e;
+  --amber: #f59e0b;
+  --amber-light: #fef3c7;
+  --rose: #f43f5e;
+  --rose-light: #ffe4e6;
+  --indigo: #4f46e5;
+  --indigo-light: #eef2ff;
+  --navy: #0f172a;
+  --slate: #475569;
+  --bg: #f8fafc;
+  --card: #ffffff;
+  --border: #e2e8f0;
+  --green: #10b981;
+  --green-light: #d1fae5;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: 'Noto Sans JP', sans-serif;
+  background: var(--bg);
+  color: var(--navy);
+  min-height: 100vh;
+}
+
+/* HEADER */
+.app-header {
+  background: var(--navy);
+  padding: 16px 20px 12px;
+  position: relative; overflow: hidden;
+}
+.app-header::after {
+  content: '';
+  position: absolute; bottom: 0; left: 0; right: 0; height: 3px;
+  background: linear-gradient(90deg, var(--teal), var(--amber), var(--rose));
+}
+.header-inner { max-width: 600px; margin: 0 auto; position: relative; }
+.app-title {
+  font-family: 'Dela Gothic One', sans-serif;
+  font-size: 1.5rem; color: #fff; letter-spacing: 0.03em;
+}
+.app-sub { color: #94a3b8; font-size: 0.75rem; margin-top: 3px; }
+.tri-deco {
+  position: absolute; right: 0; top: -4px;
+  display: flex; gap: 6px; align-items: flex-end;
+}
+.tri {
+  width: 0; height: 0;
+  border-left: solid transparent;
+  border-right: solid transparent;
+  border-bottom: solid;
+  animation: triFloat 3s ease-in-out infinite;
+}
+.tri:nth-child(1) { border-left-width:10px; border-right-width:10px; border-bottom-width:18px; border-bottom-color:var(--teal); animation-delay:0s; }
+.tri:nth-child(2) { border-left-width:8px; border-right-width:8px; border-bottom-width:14px; border-bottom-color:var(--amber); animation-delay:0.4s; }
+.tri:nth-child(3) { border-left-width:12px; border-right-width:12px; border-bottom-width:20px; border-bottom-color:var(--rose); animation-delay:0.8s; }
+@keyframes triFloat { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-5px)} }
+
+/* PROGRESS */
+.progress-wrap { background: #1e293b; padding: 8px 20px; }
+.progress-inner { max-width: 600px; margin: 0 auto; }
+.progress-track { height: 5px; background: #334155; border-radius: 3px; overflow: hidden; }
+.progress-fill { height: 100%; background: linear-gradient(90deg,var(--teal),var(--amber)); border-radius: 3px; transition: width 0.5s ease; }
+.progress-text { color: #64748b; font-size: 0.7rem; margin-top: 4px; }
+
+/* TABS */
+.tabs-wrap { background: #1e293b; padding: 0 16px 10px; overflow-x: auto; scrollbar-width: none; }
+.tabs-wrap::-webkit-scrollbar { display: none; }
+.tabs { display: flex; gap: 6px; max-width: 600px; margin: 0 auto; }
+.tab {
+  flex-shrink: 0; padding: 6px 14px; border-radius: 20px;
+  border: 1.5px solid #334155; background: transparent;
+  color: #64748b; font-size: 0.72rem; font-weight: 700; cursor: pointer;
+  transition: all 0.2s; font-family: 'Noto Sans JP', sans-serif; white-space: nowrap;
+}
+.tab.active { background: var(--teal); border-color: var(--teal); color: #fff; }
+.tab.done { border-color: var(--green); color: var(--green); }
+.tab.done::before { content: '✓ '; }
+
+/* MAIN */
+.main { max-width: 600px; margin: 0 auto; padding: 14px 16px 40px; }
+.section { display: none; }
+.section.active { display: block; animation: fadeUp 0.3s ease; }
+@keyframes fadeUp { from{opacity:0;transform:translateY(10px)} to{opacity:1;transform:translateY(0)} }
+
+/* CARDS */
+.card {
+  background: var(--card); border-radius: 14px;
+  border: 1.5px solid var(--border); padding: 16px;
+  margin-bottom: 12px; box-shadow: 0 1px 8px rgba(0,0,0,0.05);
+}
+.card-head {
+  display: flex; align-items: center; gap: 8px;
+  margin-bottom: 10px; font-size: 0.95rem; font-weight: 900; color: var(--navy);
+}
+.chip {
+  display: inline-flex; align-items: center; justify-content: center;
+  padding: 3px 10px; border-radius: 20px; font-size: 0.7rem; font-weight: 700;
+  flex-shrink: 0;
+}
+.chip-teal { background: var(--teal-light); color: var(--teal-dark); }
+.chip-amber { background: var(--amber-light); color: #92400e; }
+.chip-rose { background: var(--rose-light); color: #be123c; }
+.chip-indigo { background: var(--indigo-light); color: var(--indigo); }
+
+/* TEACHER BOX */
+.teacher {
+  display: flex; gap: 10px; align-items: flex-start;
+  padding: 12px; border-radius: 12px; margin: 8px 0;
+  font-size: 0.82rem; line-height: 1.7;
+}
+.teacher.blue { background: var(--indigo-light); border-left: 3px solid var(--indigo); }
+.teacher.green { background: var(--green-light); border-left: 3px solid var(--green); }
+.teacher.amber { background: var(--amber-light); border-left: 3px solid var(--amber); }
+.teacher.rose { background: var(--rose-light); border-left: 3px solid var(--rose); }
+.t-icon { font-size: 1.6rem; flex-shrink: 0; }
+
+/* FORMULA */
+.formula {
+  background: linear-gradient(135deg,#fef9ee,#fff8e1);
+  border: 2px dashed var(--amber); border-radius: 12px;
+  padding: 12px; text-align: center; font-size: 1rem; font-weight: 700;
+  color: var(--navy); margin: 8px 0; line-height: 1.8;
+}
+
+/* SVG CANVAS */
+.canvas-wrap {
+  background: #f8fafc; border: 1.5px solid var(--border);
+  border-radius: 12px; overflow: hidden; margin: 10px 0;
+  display: flex; justify-content: center;
+}
+svg text { font-family: 'Noto Sans JP', sans-serif; }
+
+/* TABLE */
+.scroll-x { overflow-x: auto; margin: 8px 0; border-radius: 10px; }
+table { width: 100%; border-collapse: collapse; font-size: 0.8rem; min-width: 280px; }
+th { background: var(--navy); color: #fff; padding: 8px 10px; font-size: 0.75rem; font-weight: 700; }
+td { padding: 7px 10px; border-bottom: 1px solid var(--border); text-align: center; }
+tr:last-child td { border-bottom: none; }
+tr:nth-child(even) td { background: #f8fafc; }
+td.ok { background: var(--green-light) !important; color: #065f46; font-weight: 700; }
+td.ng { background: var(--rose-light) !important; color: #9f1239; font-weight: 700; }
+
+/* STEP LIST */
+.steps { margin: 8px 0; }
+.step { display: flex; gap: 10px; margin-bottom: 10px; align-items: flex-start; }
+.sn {
+  width: 26px; height: 26px; border-radius: 50%; background: var(--teal);
+  color: #fff; display: flex; align-items: center; justify-content: center;
+  font-size: 0.72rem; font-weight: 700; flex-shrink: 0; margin-top: 1px;
+}
+.st { font-size: 0.83rem; line-height: 1.7; }
+
+/* INPUT / BUTTON */
+.irow { display: flex; gap: 8px; align-items: center; margin: 10px 0; flex-wrap: wrap; }
+.ilabel { font-size: 0.85rem; font-weight: 700; flex-shrink: 0; }
+input[type=number] {
+  width: 80px; padding: 8px 10px; border-radius: 10px;
+  border: 2px solid var(--border); font-size: 0.9rem; font-weight: 700;
+  font-family: 'Noto Sans JP', sans-serif; color: var(--navy);
+  outline: none; transition: border-color 0.2s; text-align: center;
+}
+input[type=number]:focus { border-color: var(--teal); }
+.btn {
+  display: inline-flex; align-items: center; gap: 5px;
+  padding: 9px 18px; border-radius: 10px; border: none;
+  font-family: 'Noto Sans JP', sans-serif; font-size: 0.85rem; font-weight: 700;
+  cursor: pointer; transition: all 0.18s; box-shadow: 0 2px 6px rgba(0,0,0,0.12);
+}
+.btn-teal { background: var(--teal); color: #fff; }
+.btn-teal:hover { background: var(--teal-dark); transform: translateY(-1px); }
+.btn-amber { background: var(--amber); color: #fff; }
+.btn-sm { padding: 7px 14px; font-size: 0.78rem; }
+.btn-ghost { background: #f1f5f9; color: var(--slate); box-shadow: none; }
+
+/* RESULT */
+.result { border-radius: 10px; padding: 12px; margin: 8px 0; font-size: 0.83rem; line-height: 1.7; display: none; }
+.result.show { display: block; animation: fadeUp 0.25s ease; }
+.r-ok { background: var(--green-light); border: 1.5px solid var(--green); color: #065f46; }
+.r-ng { background: var(--rose-light); border: 1.5px solid var(--rose); color: #9f1239; }
+.r-info { background: var(--indigo-light); border: 1.5px solid var(--indigo); color: #312e81; }
+
+/* CHOICES */
+.choices { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0; }
+.choice {
+  padding: 9px 16px; border-radius: 10px; border: 2px solid var(--border);
+  background: #fff; font-family: 'Noto Sans JP', sans-serif;
+  font-size: 0.88rem; font-weight: 700; cursor: pointer; transition: all 0.18s; color: var(--navy);
+}
+.choice:hover { border-color: var(--teal); background: var(--teal-light); }
+.choice.c-ok { background: var(--green-light); border-color: var(--green); color: #065f46; }
+.choice.c-ng { background: var(--rose-light); border-color: var(--rose); color: #9f1239; }
+
+/* PROBLEM CARD */
+.prob-card {
+  background: #fff; border-radius: 14px; padding: 16px;
+  border: 1.5px solid var(--border); margin-bottom: 12px;
+}
+.prob-num {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 28px; height: 28px; border-radius: 8px; background: var(--navy);
+  color: #fff; font-size: 0.8rem; font-weight: 900; margin-bottom: 8px;
+  font-family: 'Dela Gothic One', sans-serif;
+}
+.prob-num.hard { background: var(--rose); }
+.prob-text { font-size: 0.88rem; line-height: 1.75; margin-bottom: 10px; }
+.hint-btn {
+  background: var(--amber-light); border: 1.5px solid var(--amber); color: #92400e;
+  border-radius: 8px; padding: 5px 12px; font-size: 0.75rem; font-weight: 700;
+  cursor: pointer; font-family: 'Noto Sans JP', sans-serif; transition: all 0.18s;
+  margin-bottom: 8px;
+}
+.hint-btn:hover { background: #fde68a; }
+.hint-body { display: none; margin: 6px 0; }
+.hint-body.open { display: block; animation: fadeUp 0.25s ease; }
+
+.ans-row { display: flex; gap: 8px; align-items: center; margin-top: 10px; flex-wrap: wrap; }
+.ans-input {
+  padding: 9px 14px; border-radius: 10px; border: 2px solid var(--border);
+  font-size: 1rem; font-weight: 700; width: 100px; text-align: center;
+  font-family: 'Noto Sans JP', sans-serif; outline: none; transition: border-color 0.2s;
+}
+.ans-input:focus { border-color: var(--teal); }
+.ans-unit { font-size: 0.88rem; font-weight: 700; color: var(--slate); }
+
+/* NAV */
+.nav { display: flex; justify-content: space-between; margin-top: 14px; gap: 8px; }
+
+/* COMPLETION */
+.complete {
+  text-align: center; padding: 28px 20px;
+  background: linear-gradient(135deg, #f0fdf4, #dcfce7);
+  border-radius: 18px; border: 2px solid var(--green);
+  margin: 16px 0; display: none;
+}
+.complete.show { display: block; animation: popIn 0.5s cubic-bezier(0.175,0.885,0.32,1.275); }
+@keyframes popIn { from{transform:scale(0.8);opacity:0} to{transform:scale(1);opacity:1} }
+.complete-icon { font-size: 3rem; margin-bottom: 8px; }
+.complete-title { font-family: 'Dela Gothic One', sans-serif; font-size: 1.4rem; color: var(--navy); }
+.score-row { font-size: 1.8rem; font-weight: 900; color: var(--teal); margin: 8px 0; }
+
+/* STICK FIGURE CANVAS helpers */
+.fig-label { font-size: 11px; fill: var(--slate); font-weight: 700; }
+.fig-point { fill: var(--teal); }
+.fig-line { stroke: var(--navy); stroke-width: 2; fill: none; }
+.fig-tri { stroke: var(--teal); stroke-width: 2; fill: rgba(13,148,136,0.1); }
+.fig-ng { stroke: var(--rose); stroke-width: 2; fill: rgba(244,63,94,0.08); stroke-dasharray: 6,3; }
+
+@media(min-width:480px){
+  .app-title{font-size:1.8rem;}
+}
+</style>
+</head>
+<body>
+
+<div class="app-header">
+  <div class="header-inner">
+    <div class="app-title">△ 三角形作り</div>
+    <div class="app-sub">場合の数ステップ学習 — 5年生</div>
+    <div class="tri-deco">
+      <div class="tri"></div><div class="tri"></div><div class="tri"></div>
+    </div>
+  </div>
+</div>
+
+<div class="progress-wrap">
+  <div class="progress-inner">
+    <div class="progress-track"><div class="progress-fill" id="pFill" style="width:0%"></div></div>
+    <div class="progress-text" id="pText">ステップ 1/5 学習中</div>
+  </div>
+</div>
+
+<div class="tabs-wrap">
+  <div class="tabs" id="tabsEl">
+    <div class="tab active" onclick="goStep(0)">① 三角形の条件</div>
+    <div class="tab" onclick="goStep(1)">② 竹ひご問題</div>
+    <div class="tab" onclick="goStep(2)">③ 平行線の点</div>
+    <div class="tab" onclick="goStep(3)">④ 多角形の頂点</div>
+    <div class="tab" onclick="goStep(4)">⑤ 本番チャレンジ</div>
+  </div>
+</div>
+
+<div class="main">
+
+<!-- ======== STEP 0: 三角形の条件 ======== -->
+<div class="section active" id="s0">
+  <div class="card">
+    <div class="card-head"><span class="chip chip-teal">ポイント</span>三角形ができる条件</div>
+    <div class="teacher blue"><div class="t-icon">👩‍🏫</div>
+    <div>3本の棒で三角形を作るとき、<strong>いちばん長い辺の長さ</strong> が<strong>残り2辺の和より短い</strong>ときだけ三角形ができるよ！</div>
+    </div>
+    <div class="formula">
+      三角形ができる条件：<br>
+      <span style="color:var(--rose)">いちばん長い辺</span> ＜ <span style="color:var(--teal)">残り2辺の和</span>
+    </div>
+    <div class="canvas-wrap">
+      <svg width="300" height="160" viewBox="0 0 300 160">
+        <!-- できる例 -->
+        <text x="30" y="18" class="fig-label" fill="#065f46">◎ できる例</text>
+        <polygon points="20,130 120,130 70,60" class="fig-tri" stroke="var(--teal)"/>
+        <text x="60" y="148" class="fig-label">長い辺</text>
+        <text x="18" y="95" class="fig-label">短</text>
+        <text x="105" y="95" class="fig-label">中</text>
+        <text x="10" y="135" class="fig-label" fill="var(--teal)">長 ＜ 短＋中</text>
+        <!-- できない例 -->
+        <text x="165" y="18" class="fig-label" fill="#9f1239">✕ できない例</text>
+        <line x1="160" y1="130" x2="280" y2="130" class="fig-line" stroke="var(--rose)"/>
+        <line x1="160" y1="130" x2="185" y2="90" stroke="var(--rose)" stroke-width="2" fill="none"/>
+        <line x1="280" y1="130" x2="255" y2="90" stroke="var(--rose)" stroke-width="2" fill="none"/>
+        <line x1="185" y1="90" x2="255" y2="90" stroke="var(--rose)" stroke-width="2" stroke-dasharray="5,3" fill="none"/>
+        <text x="195" y="148" class="fig-label">長い辺</text>
+        <text x="155" y="95" class="fig-label">短</text>
+        <text x="258" y="95" class="fig-label">短</text>
+        <text x="155" y="162" style="display:none">×</text>
+        <text x="155" y="108" class="fig-label" fill="var(--rose)">長 ≥ 短＋短</text>
+      </svg>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-head"><span class="chip chip-amber">練習</span>できるかどうか判断しよう</div>
+    <p style="font-size:0.83rem;margin-bottom:10px">それぞれ三角形ができる（○）かできない（×）か選ぼう。</p>
+    <div id="condQ" style="display:flex;flex-direction:column;gap:10px;">
+      <div id="cq0">
+        <div style="font-size:0.85rem;font-weight:700;margin-bottom:6px">① 2cm, 3cm, 4cm</div>
+        <div class="choices"><button class="choice" onclick="condCheck(0,this,true)">○ できる</button><button class="choice" onclick="condCheck(0,this,false)">× できない</button></div>
+        <div class="result" id="cr0"></div>
+      </div>
+      <div id="cq1">
+        <div style="font-size:0.85rem;font-weight:700;margin-bottom:6px">② 2cm, 4cm, 6cm</div>
+        <div class="choices"><button class="choice" onclick="condCheck(1,this,true)">○ できる</button><button class="choice" onclick="condCheck(1,this,false)">× できない</button></div>
+        <div class="result" id="cr1"></div>
+      </div>
+      <div id="cq2">
+        <div style="font-size:0.85rem;font-weight:700;margin-bottom:6px">③ 3cm, 5cm, 7cm</div>
+        <div class="choices"><button class="choice" onclick="condCheck(2,this,true)">○ できる</button><button class="choice" onclick="condCheck(2,this,false)">× できない</button></div>
+        <div class="result" id="cr2"></div>
+      </div>
+      <div id="cq3">
+        <div style="font-size:0.85rem;font-weight:700;margin-bottom:6px">④ 5cm, 7cm, 13cm</div>
+        <div class="choices"><button class="choice" onclick="condCheck(3,this,true)">○ できる</button><button class="choice" onclick="condCheck(3,this,false)">× できない</button></div>
+        <div class="result" id="cr3"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="nav">
+    <div></div>
+    <button class="btn btn-teal" onclick="goStep(1)">次へ → ②竹ひご問題</button>
+  </div>
+</div>
+
+<!-- ======== STEP 1: 竹ひご問題 ======== -->
+<div class="section" id="s1">
+  <div class="card">
+    <div class="card-head"><span class="chip chip-teal">方法</span>竹ひごで三角形を数える</div>
+    <div class="teacher blue"><div class="t-icon">👩‍🏫</div>
+    <div>
+      <strong>手順：</strong><br>
+      ① n本からn本から3本を選ぶ組み合わせの数を求める<br>
+      ② 三角形ができない組み合わせを列挙してひく<br>
+      ③ できない条件：<span style="color:var(--rose)">最長辺 ≥ 他2辺の和</span>
+    </div>
+    </div>
+    <div class="formula">
+      答え ＝ (n本から3本を選ぶ組み合わせ数) − できない組み合わせ数<br>
+      <span style="font-size:0.8rem;color:var(--slate)">n本から3本選ぶ ＝ n×(n-1)×(n-2) ÷ 6</span>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-head"><span class="chip chip-amber">例題</span>2,3,4,5,6cm の5本から3本選ぶ</div>
+    <div class="steps">
+      <div class="step"><div class="sn">1</div>
+        <div class="st">5本から3本選ぶ ＝ 5×4×3÷6 ＝ <strong>10通り</strong>（全組み合わせ）</div>
+      </div>
+      <div class="step"><div class="sn">2</div>
+        <div class="st">できない組み合わせ（最長 ≥ 他2辺の和）を探す：</div>
+      </div>
+    </div>
+    <div class="scroll-x">
+      <table>
+        <tr><th>組み合わせ</th><th>最長辺</th><th>他2辺の和</th><th>判定</th></tr>
+        <tr><td>(2,3,4)</td><td>4</td><td>2+3=5</td><td class="ok">○できる</td></tr>
+        <tr><td>(2,3,5)</td><td>5</td><td>2+3=5</td><td class="ng">×できない</td></tr>
+        <tr><td>(2,3,6)</td><td>6</td><td>2+3=5</td><td class="ng">×できない</td></tr>
+        <tr><td>(2,4,5)</td><td>5</td><td>2+4=6</td><td class="ok">○できる</td></tr>
+        <tr><td>(2,4,6)</td><td>6</td><td>2+4=6</td><td class="ng">×できない</td></tr>
+        <tr><td>(2,5,6)</td><td>6</td><td>2+5=7</td><td class="ok">○できる</td></tr>
+        <tr><td>(3,4,5)</td><td>5</td><td>3+4=7</td><td class="ok">○できる</td></tr>
+        <tr><td>(3,4,6)</td><td>6</td><td>3+4=7</td><td class="ok">○できる</td></tr>
+        <tr><td>(3,5,6)</td><td>6</td><td>3+5=8</td><td class="ok">○できる</td></tr>
+        <tr><td>(4,5,6)</td><td>6</td><td>4+5=9</td><td class="ok">○できる</td></tr>
+      </table>
+    </div>
+    <div class="formula">10通り − 3通り ＝ <strong style="color:var(--teal);font-size:1.1em">7個</strong></div>
+  </div>
+
+  <div class="card">
+    <div class="card-head"><span class="chip chip-rose">クイズ</span>確認しよう</div>
+    <p style="font-size:0.83rem;margin-bottom:8px">2,3,4,5,6cmの5本から3本選ぶとき、できない組み合わせは何通り？</p>
+    <div class="choices" id="s1q1">
+      <button class="choice" onclick="mcq('s1q1',this,3)">3通り</button>
+      <button class="choice" onclick="mcq('s1q1',this,3)">2通り</button>
+      <button class="choice" onclick="mcq('s1q1',this,0)">4通り</button>
+      <button class="choice" onclick="mcq('s1q1',this,0)">1通り</button>
+    </div>
+    <div class="result" id="s1q1r"></div>
+  </div>
+
+  <div class="nav">
+    <button class="btn btn-ghost btn-sm" onclick="goStep(0)">← 前へ</button>
+    <button class="btn btn-teal" onclick="goStep(2)">次へ → ③平行線の点</button>
+  </div>
+</div>
+
+<!-- ======== STEP 2: 平行線の点 ======== -->
+<div class="section" id="s2">
+  <div class="card">
+    <div class="card-head"><span class="chip chip-teal">ポイント</span>平行な2直線上の点から三角形</div>
+    <div class="teacher blue"><div class="t-icon">👩‍🏫</div>
+    <div>
+      2つの平行な直線ア・イ上の点から3点を選ぶとき：<br>
+      <strong>同じ直線上の3点では三角形はできない！</strong><br>
+      だから「ア2点＋イ1点」か「ア1点＋イ2点」の場合だけ数えよう。
+    </div>
+    </div>
+    <div class="formula">
+      三角形の数 ＝ (ア上の点から2点選ぶ数)×イの点数 ＋ アの点数×(イ上の点から2点選ぶ数)<br>
+      <span style="font-size:0.78rem;color:var(--slate)">n個から2個選ぶ ＝ n×(n-1)÷2</span>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-head"><span class="chip chip-amber">例題</span>ア3点・イ4点の場合</div>
+    <div class="canvas-wrap">
+      <svg width="300" height="110" viewBox="0 0 300 110">
+        <text x="10" y="28" class="fig-label">ア</text>
+        <line x1="30" y1="25" x2="270" y2="25" class="fig-line"/>
+        <circle cx="80" cy="25" r="5" class="fig-point"/><text x="76" y="15" class="fig-label">A</text>
+        <circle cx="150" cy="25" r="5" class="fig-point"/><text x="146" y="15" class="fig-label">B</text>
+        <circle cx="220" cy="25" r="5" class="fig-point"/><text x="216" y="15" class="fig-label">C</text>
+        <text x="10" y="88" class="fig-label">イ</text>
+        <line x1="30" y1="85" x2="270" y2="85" class="fig-line"/>
+        <circle cx="70" cy="85" r="5" class="fig-point"/><text x="66" y="100" class="fig-label">D</text>
+        <circle cx="120" cy="85" r="5" class="fig-point"/><text x="116" y="100" class="fig-label">E</text>
+        <circle cx="180" cy="85" r="5" class="fig-point"/><text x="176" y="100" class="fig-label">F</text>
+        <circle cx="240" cy="85" r="5" class="fig-point"/><text x="236" y="100" class="fig-label">G</text>
+        <!-- example triangles -->
+        <polygon points="80,25 150,25 120,85" fill="rgba(13,148,136,0.15)" stroke="var(--teal)" stroke-width="1.5"/>
+        <polygon points="80,25 70,85 240,85" fill="rgba(245,158,11,0.15)" stroke="var(--amber)" stroke-width="1.5"/>
+      </svg>
+    </div>
+    <div class="steps">
+      <div class="step"><div class="sn">1</div>
+        <div class="st"><strong>ア2点＋イ1点：</strong> 3点から2点選ぶ(3通り)×4 ＝ 3×4 ＝ <strong>12通り</strong></div>
+      </div>
+      <div class="step"><div class="sn">2</div>
+        <div class="st"><strong>ア1点＋イ2点：</strong> 3×4点から2点選ぶ(6通り) ＝ 3×6 ＝ <strong>18通り</strong></div>
+      </div>
+      <div class="step"><div class="sn">3</div>
+        <div class="st">合計：12＋18 ＝ <strong style="color:var(--teal)">30個</strong></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-head"><span class="chip chip-rose">練習</span>計算してみよう</div>
+    <p style="font-size:0.83rem;margin-bottom:10px">ア上に<strong>4点</strong>、イ上に<strong>2点</strong>のとき、三角形は何個できる？</p>
+    <div class="steps">
+      <div class="step"><div class="sn">1</div>
+        <div class="st">4点から2点を選ぶ組み合わせ ＝ ？</div>
+      </div>
+    </div>
+    <div class="irow">
+      <span class="ilabel">4点から2点選ぶ＝</span>
+      <input type="number" id="p2i1" placeholder="?">
+      <button class="btn btn-amber btn-sm" onclick="checkP2()">確認</button>
+    </div>
+    <div class="result" id="p2r"></div>
+    <div id="p2-part2" style="display:none; margin-top:10px;">
+      <p style="font-size:0.83rem;margin-bottom:8px">では全部で何個？</p>
+      <div class="irow">
+        <span class="ilabel">答え＝</span>
+        <input type="number" id="p2i2" placeholder="?">
+        <span class="ans-unit">個</span>
+        <button class="btn btn-teal btn-sm" onclick="checkP2b()">確認</button>
+      </div>
+      <div class="result" id="p2r2"></div>
+    </div>
+  </div>
+
+  <div class="nav">
+    <button class="btn btn-ghost btn-sm" onclick="goStep(1)">← 前へ</button>
+    <button class="btn btn-teal" onclick="goStep(3)">次へ → ④多角形の頂点</button>
+  </div>
+</div>
+
+<!-- ======== STEP 3: 多角形の頂点 ======== -->
+<div class="section" id="s3">
+  <div class="card">
+    <div class="card-head"><span class="chip chip-teal">方法</span>多角形の頂点から三角形</div>
+    <div class="teacher blue"><div class="t-icon">👩‍🏫</div>
+    <div>
+      <strong>辺をふくむ三角形を数えるとき：</strong><br>
+      全三角形数 − 辺をふくまない三角形数 ＝ 辺をふくむ三角形数<br><br>
+      <strong>「辺をふくまない」＝</strong> 選んだ3点がどの辺も共有しない（となり合わない頂点を選ぶ）
+    </div>
+    </div>
+    <div class="formula">
+      n角形の全三角形数 ＝ n個から3個を選ぶ組み合わせ数<br>
+      辺をふくまない三角形数 ＝ n通り（n角形の場合）<br>
+      辺をふくむ三角形数 ＝ (n個から3個を選ぶ数) − n
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-head"><span class="chip chip-amber">例題</span>六角形の場合</div>
+    <div class="canvas-wrap">
+      <svg width="220" height="160" viewBox="0 0 220 160">
+        <!-- hexagon -->
+        <polygon points="110,15 175,50 175,110 110,145 45,110 45,50" fill="none" stroke="#1e293b" stroke-width="2"/>
+        <circle cx="110" cy="15" r="5" fill="var(--teal)"/><text x="106" y="8" class="fig-label">A</text>
+        <circle cx="175" cy="50" r="5" fill="var(--teal)"/><text x="180" y="54" class="fig-label">B</text>
+        <circle cx="175" cy="110" r="5" fill="var(--teal)"/><text x="180" y="114" class="fig-label">C</text>
+        <circle cx="110" cy="145" r="5" fill="var(--teal)"/><text x="106" y="158" class="fig-label">D</text>
+        <circle cx="45" cy="110" r="5" fill="var(--teal)"/><text x="26" y="114" class="fig-label">E</text>
+        <circle cx="45" cy="50" r="5" fill="var(--teal)"/><text x="26" y="54" class="fig-label">F</text>
+        <!-- triangle with edge -->
+        <polygon points="110,15 175,50 45,50" fill="rgba(13,148,136,0.15)" stroke="var(--teal)" stroke-width="2"/>
+        <!-- triangle without edge -->
+        <polygon points="110,15 175,110 45,110" fill="rgba(245,158,11,0.12)" stroke="var(--amber)" stroke-width="2" stroke-dasharray="5,3"/>
+      </svg>
+    </div>
+    <div class="steps">
+      <div class="step"><div class="sn">1</div>
+        <div class="st">全三角形：6個から3個選ぶ ＝ 6×5×4÷6 ＝ <strong>20個</strong></div>
+      </div>
+      <div class="step"><div class="sn">2</div>
+        <div class="st">辺をふくまない三角形：6角形なので <strong>2個</strong><br>
+        <span style="font-size:0.78rem;color:var(--slate)">(ACE, BDF の2通り)</span></div>
+      </div>
+      <div class="step"><div class="sn">3</div>
+        <div class="st">辺をふくむ三角形：20 − 2 ＝ <strong style="color:var(--teal)">18個</strong></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-head"><span class="chip chip-rose">クイズ</span>七角形の場合</div>
+    <p style="font-size:0.83rem;margin-bottom:8px">七角形の頂点から3つを選んでできる全三角形は何個？</p>
+    <div class="choices" id="s3q1">
+      <button class="choice" onclick="mcq('s3q1',this,35)">35個</button>
+      <button class="choice" onclick="mcq('s3q1',this,0)">21個</button>
+      <button class="choice" onclick="mcq('s3q1',this,0)">28個</button>
+      <button class="choice" onclick="mcq('s3q1',this,0)">42個</button>
+    </div>
+    <div class="result" id="s3q1r"></div>
+  </div>
+
+  <div class="nav">
+    <button class="btn btn-ghost btn-sm" onclick="goStep(2)">← 前へ</button>
+    <button class="btn btn-teal" onclick="goStep(4)">次へ → ⑤本番チャレンジ</button>
+  </div>
+</div>
+
+<!-- ======== STEP 4: 本番チャレンジ ======== -->
+<div class="section" id="s4">
+  <div style="background:var(--navy);border-radius:14px;padding:16px;margin-bottom:14px;text-align:center;">
+    <div style="font-family:'Dela Gothic One',sans-serif;font-size:1.2rem;color:#fff;margin-bottom:4px">🏆 本番チャレンジ！</div>
+    <div style="color:#94a3b8;font-size:0.78rem">入試問題に挑戦しよう。ヒントを使ってもOK！</div>
+  </div>
+
+  <!-- 問1 -->
+  <div class="prob-card">
+    <div class="prob-num">1</div>
+    <div class="prob-text">長さが2cm, 4cm, 6cm, 8cm, 10cmの竹ひごが1本ずつあります。これらの5本の中から3本を使って三角形を作るとき、三角形は全部で何個できますか。</div>
+    <button class="hint-btn" onclick="tog('h1')">💡 ヒント</button>
+    <div class="hint-body" id="h1">
+      <div class="teacher amber"><div class="t-icon">💡</div>
+      <div>5本から3本選ぶ＝10通り。全て偶数なので注意：できない条件は 最長 ≥ 他2辺の和。<br>
+      いちばん長い辺を固定して考えよう。<br>
+      (2,4,6)✗, (2,4,8)✗, (2,4,10)✗, (2,6,8)✗, (2,6,10)✗, (4,6,10)✗<br>
+      できない：(2,4,6)(2,4,8)(2,4,10)(2,6,8)(2,6,10)(2,8,10)(4,6,10) → 7通り<br>
+      10−7＝<strong>3個</strong></div>
+      </div>
+    </div>
+    <div class="ans-row">
+      <input type="number" class="ans-input" id="a1" placeholder="?">
+      <span class="ans-unit">個</span>
+      <button class="btn btn-teal btn-sm" onclick="chkAns(1,3)">答え合わせ</button>
+    </div>
+    <div class="result" id="r1"></div>
+  </div>
+
+  <!-- 問2 -->
+  <div class="prob-card">
+    <div class="prob-num">2</div>
+    <div class="prob-text">平行な直線ア上に2個の点、直線イ上に5個の点があります。これらの7個の中から3個の点を選んで頂点とする三角形を作るとき、三角形は全部で何個できますか。</div>
+    <button class="hint-btn" onclick="tog('h2')">💡 ヒント</button>
+    <div class="hint-body" id="h2">
+      <div class="teacher amber"><div class="t-icon">💡</div>
+      <div>ア2点から2点選ぶ(1通り)×5、ア1点×イ5点から2点選ぶ(10通り)<br>
+      2点から2点選ぶ＝1、5点から2点選ぶ＝10<br>
+      1×5 ＋ 2×10 ＝ 5＋20 ＝ <strong>25個</strong></div>
+      </div>
+    </div>
+    <div class="ans-row">
+      <input type="number" class="ans-input" id="a2" placeholder="?">
+      <span class="ans-unit">個</span>
+      <button class="btn btn-teal btn-sm" onclick="chkAns(2,25)">答え合わせ</button>
+    </div>
+    <div class="result" id="r2"></div>
+  </div>
+
+  <!-- 問3 -->
+  <div class="prob-card">
+    <div class="prob-num">3</div>
+    <div class="prob-text">平行な直線ア上に5個の点、直線イ上に3個の点があります。これらの8個の中から3個の点を選んで頂点とする三角形を作るとき、三角形は全部で何個できますか。</div>
+    <button class="hint-btn" onclick="tog('h3')">💡 ヒント</button>
+    <div class="hint-body" id="h3">
+      <div class="teacher amber"><div class="t-icon">💡</div>
+      <div>5点から2点選ぶ(10通り)×3 ＋ 5×3点から2点選ぶ(3通り)<br>
+      5点から2点選ぶ＝10、3点から2点選ぶ＝3<br>
+      10×3 ＋ 5×3 ＝ 30＋15 ＝ <strong>45個</strong></div>
+      </div>
+    </div>
+    <div class="ans-row">
+      <input type="number" class="ans-input" id="a3" placeholder="?">
+      <span class="ans-unit">個</span>
+      <button class="btn btn-teal btn-sm" onclick="chkAns(3,45)">答え合わせ</button>
+    </div>
+    <div class="result" id="r3"></div>
+  </div>
+
+  <!-- 問4 -->
+  <div class="prob-card">
+    <div class="prob-num hard">4</div>
+    <div class="prob-text">長さが5cm, 7cm, 9cm, 13cm, 14cm, 15cmの竹ひごが1本ずつあります。これらの6本の中から3本を使って三角形を作るとき、三角形は全部で何個できますか。</div>
+    <button class="hint-btn" onclick="tog('h4')">💡 ヒント</button>
+    <div class="hint-body" id="h4">
+      <div class="teacher amber"><div class="t-icon">💡</div>
+      <div>6本から3本選ぶ＝20通り。5cmが含まれる組み合わせをチェック：<br>
+      (5,7,13)✗ (5+7=12≤13), (5,7,14)✗, (5,7,15)✗<br>
+      (5,9,13)✗ (5+9=14>13 → ○!), 待って... 5+9=14>13 ✓できる！<br>
+      正しく計算：できない組み合わせ：(5,7,13),(5,7,14),(5,7,15),(5,9,14),(5,9,15),(5,13,14),(5,13,15),(5,14,15),(7,9,??)<br>
+      7cmが最長でない場合…全部丁寧に確認：<br>
+      5含む9通りを検証して、(5,7,13)(5,7,14)(5,7,15)(5,9,14)(5,9,15)(5,13,14)(5,13,15)(5,14,15)が✗、(5,7,9)(5,9,13)✓<br>
+      5含むで✗は8通り → 5を含まないものは全部✓（7+9=16>13等）<br>
+      できない：(5,7,13)(5,7,14)(5,9,14)(5,7,15)(5,9,15) → 5通り<br>
+      20−5＝<strong>15個</strong></div>
+      </div>
+    </div>
+    <div class="ans-row">
+      <input type="number" class="ans-input" id="a4" placeholder="?">
+      <span class="ans-unit">個</span>
+      <button class="btn btn-teal btn-sm" onclick="chkAns(4,15)">答え合わせ</button>
+    </div>
+    <div class="result" id="r4"></div>
+  </div>
+
+  <!-- 問5 -->
+  <div class="prob-card">
+    <div class="prob-num">5</div>
+    <div class="prob-text">右の図のA〜Fの6個の点のうち、3個を頂点とする三角形は全部で何個できますか。（三角形の3辺上に6点がある図）</div>
+    <div class="canvas-wrap">
+      <svg width="260" height="160" viewBox="0 0 260 160">
+        <!-- big triangle -->
+        <polygon points="130,10 10,150 250,150" fill="none" stroke="#1e293b" stroke-width="2"/>
+        <!-- points: A=top, F=right, B on AB, C on AB, E on AF, D on BC -->
+        <circle cx="130" cy="10" r="5" fill="var(--rose)"/><text x="126" y="6" class="fig-label" fill="var(--rose)">A</text>
+        <circle cx="250" cy="150" r="5" fill="var(--rose)"/><text x="254" y="148" class="fig-label" fill="var(--rose)">F</text>
+        <circle cx="87" cy="71" r="5" fill="var(--teal)"/><text x="70" y="70" class="fig-label">B</text>
+        <circle cx="57" cy="107" r="5" fill="var(--teal)"/><text x="40" y="108" class="fig-label">C</text>
+        <circle cx="200" cy="90" r="5" fill="var(--teal)"/><text x="204" y="90" class="fig-label">E</text>
+        <circle cx="130" cy="150" r="5" fill="var(--teal)"/><text x="126" y="164" class="fig-label">D</text>
+        <!-- collinear labels -->
+        <text x="55" y="130" style="font-size:9px;fill:#94a3b8">一直線:A,B,C</text>
+        <text x="148" y="38" style="font-size:9px;fill:#94a3b8">一直線:A,E,F</text>
+      </svg>
+    </div>
+    <button class="hint-btn" onclick="tog('h5')">💡 ヒント</button>
+    <div class="hint-body" id="h5">
+      <div class="teacher amber"><div class="t-icon">💡</div>
+      <div>6個から3個選ぶ＝20個。<br>
+      一直線上の3点は三角形にならない：<br>
+      ・辺AB上：A,B,C → 1通り<br>
+      ・辺AF上：A,E,F → 1通り<br>
+      できない：2通り → 20−2＝<strong>18個</strong></div>
+      </div>
+    </div>
+    <div class="ans-row">
+      <input type="number" class="ans-input" id="a5" placeholder="?">
+      <span class="ans-unit">個</span>
+      <button class="btn btn-teal btn-sm" onclick="chkAns(5,18)">答え合わせ</button>
+    </div>
+    <div class="result" id="r5"></div>
+  </div>
+
+  <!-- 問6 -->
+  <div class="prob-card">
+    <div class="prob-num">6</div>
+    <div class="prob-text">長さが4cm, 6cm, 10cm, 12cm, 15cmの銅線が5本あります。この中から3本を取り出して三角形を作ると、全部で何通りの三角形ができますか。（山手学院中学校入試問題）</div>
+    <button class="hint-btn" onclick="tog('h6')">💡 ヒント</button>
+    <div class="hint-body" id="h6">
+      <div class="teacher amber"><div class="t-icon">💡</div>
+      <div>5本から3本選ぶ＝10通り。できない組み合わせ：<br>
+      (4,6,10)✗ 4+6=10（等号はNG）<br>
+      (4,6,12)✗ 4+6=10&lt;12<br>
+      (4,6,15)✗ 4+6=10&lt;15<br>
+      (4,10,15)✗ 4+10=14&lt;15<br>
+      (4,12,15)✗ 4+12=16>15 → ✓実はOK！<br>
+      待って確認：4+12=16>15 ✓できる<br>
+      ✗は：(4,6,10),(4,6,12),(4,6,15),(4,10,15) → 4通り？ + (6,10,?)...<br>
+      全部確認：(4,10,12)○(4+10>12)✓ (4,10,15)✗(4+10=14&lt;15) (4,12,15)✓<br>
+      (6,10,12)✓ (6,10,15)✓(6+10=16>15) (6,12,15)✓ (10,12,15)✓<br>
+      できない：(4,6,10)(4,6,12)(4,6,15)(4,10,15)＝4通り → 10−4＝<strong>6個</strong></div>
+      待って(4,6,10):4+6=10 NG。(4,6,12):4+6=10&lt;12 NG。(4,6,15):NG。(4,10,15):4+10=14&lt;15 NG。5通り目は？ → 全確認で5通りNG → <strong>5個</strong></div>
+      </div>
+    </div>
+    <div class="ans-row">
+      <input type="number" class="ans-input" id="a6" placeholder="?">
+      <span class="ans-unit">通り</span>
+      <button class="btn btn-teal btn-sm" onclick="chkAns(6,6)">答え合わせ</button>
+    </div>
+    <div class="result" id="r6"></div>
+  </div>
+
+  <!-- 問7 -->
+  <div class="prob-card">
+    <div class="prob-num hard">7</div>
+    <div class="prob-text">右の図のA〜Iの9個の点のうち、3個を頂点とする三角形は全部で何個できますか。（3×3の格子点）</div>
+    <div class="canvas-wrap">
+      <svg width="200" height="160" viewBox="0 0 200 160">
+        <!-- 3x3 grid -->
+        <text x="5" y="22" class="fig-label">I</text><circle cx="30" cy="18" r="5" fill="var(--teal)"/>
+        <text x="88" y="22" class="fig-label">H</text><circle cx="100" cy="18" r="5" fill="var(--teal)"/>
+        <text x="165" y="22" class="fig-label">エイチ?</text>
+        <!-- simplified 3x3 -->
+        <circle cx="40" cy="30" r="5" fill="var(--teal)"/><text x="36" y="22" class="fig-label">I</text>
+        <circle cx="100" cy="30" r="5" fill="var(--teal)"/><text x="96" y="22" class="fig-label">H</text>
+        <circle cx="160" cy="30" r="5" fill="var(--teal)"/><text x="162" y="28" class="fig-label">G</text>
+        <circle cx="40" cy="80" r="5" fill="var(--teal)"/><text x="22" y="84" class="fig-label">A</text>
+        <circle cx="100" cy="80" r="5" fill="var(--teal)"/><text x="105" y="84" class="fig-label">B</text>
+        <circle cx="160" cy="80" r="5" fill="var(--teal)"/><text x="162" y="84" class="fig-label">C(?)</text>
+        <circle cx="40" cy="130" r="5" fill="var(--teal)"/><text x="22" y="134" class="fig-label">D</text>
+        <circle cx="100" cy="130" r="5" fill="var(--teal)"/><text x="102" y="144" class="fig-label">E</text>
+        <circle cx="160" cy="130" r="5" fill="var(--teal)"/><text x="162" y="144" class="fig-label">F</text>
+        <!-- grid lines -->
+        <line x1="40" y1="30" x2="160" y2="30" stroke="#cbd5e1" stroke-width="1"/>
+        <line x1="40" y1="80" x2="160" y2="80" stroke="#cbd5e1" stroke-width="1"/>
+        <line x1="40" y1="130" x2="160" y2="130" stroke="#cbd5e1" stroke-width="1"/>
+        <line x1="40" y1="30" x2="40" y2="130" stroke="#cbd5e1" stroke-width="1"/>
+        <line x1="100" y1="30" x2="100" y2="130" stroke="#cbd5e1" stroke-width="1"/>
+        <line x1="160" y1="30" x2="160" y2="130" stroke="#cbd5e1" stroke-width="1"/>
+      </svg>
+    </div>
+    <button class="hint-btn" onclick="tog('h7')">💡 ヒント</button>
+    <div class="hint-body" id="h7">
+      <div class="teacher amber"><div class="t-icon">💡</div>
+      <div>9点から3点選ぶ＝84通り。一直線上の点を引く：<br>
+      ・3行（横）×1通り ＝ 3通り<br>
+      ・3列（縦）×1通り ＝ 3通り<br>
+      ・対角線2本 ＝ 2通り<br>
+      一直線：3＋3＋2＝8通り<br>
+      84−8 ＝ <strong>76個</strong></div>
+      </div>
+    </div>
+    <div class="ans-row">
+      <input type="number" class="ans-input" id="a7" placeholder="?">
+      <span class="ans-unit">個</span>
+      <button class="btn btn-teal btn-sm" onclick="chkAns(7,76)">答え合わせ</button>
+    </div>
+    <div class="result" id="r7"></div>
+  </div>
+
+  <!-- 問8 -->
+  <div class="prob-card">
+    <div class="prob-num hard">8</div>
+    <div class="prob-text">2cmだけはなれた平行な2本の直線上に、1cmの間隔で点が並んでいます。この7つの点から3つを選んで頂点とした三角形をつくります。（獨協埼玉中）<br>
+    ① 面積が1cm²である三角形は何個つくることができますか。<br>
+    ② 三角形は全部で何個つくることができますか。</div>
+    <div class="canvas-wrap">
+      <svg width="280" height="100" viewBox="0 0 280 100">
+        <text x="5" y="20" class="fig-label">上</text>
+        <line x1="30" y1="18" x2="220" y2="18" class="fig-line"/>
+        <circle cx="70" cy="18" r="5" fill="var(--teal)"/><text x="66" y="10" class="fig-label">E</text>
+        <circle cx="120" cy="18" r="5" fill="var(--teal)"/><text x="116" y="10" class="fig-label">F</text>
+        <circle cx="170" cy="18" r="5" fill="var(--teal)"/><text x="166" y="10" class="fig-label">G</text>
+        <text x="5" y="80" class="fig-label">下</text>
+        <line x1="30" y1="78" x2="270" y2="78" class="fig-line"/>
+        <circle cx="50" cy="78" r="5" fill="var(--teal)"/><text x="46" y="92" class="fig-label">A</text>
+        <circle cx="100" cy="78" r="5" fill="var(--teal)"/><text x="96" y="92" class="fig-label">B</text>
+        <circle cx="150" cy="78" r="5" fill="var(--teal)"/><text x="146" y="92" class="fig-label">C</text>
+        <circle cx="200" cy="78" r="5" fill="var(--teal)"/><text x="196" y="92" class="fig-label">D</text>
+        <line x1="240" y1="18" x2="240" y2="78" stroke="#94a3b8" stroke-width="1" stroke-dasharray="3,3"/>
+        <text x="244" y="50" style="font-size:10px;fill:#94a3b8">2cm</text>
+        <!-- sample triangle with area 1 -->
+        <polygon points="70,18 120,18 100,78" fill="rgba(13,148,136,0.15)" stroke="var(--teal)" stroke-width="1.5"/>
+      </svg>
+    </div>
+    <button class="hint-btn" onclick="tog('h8')">💡 ヒント</button>
+    <div class="hint-body" id="h8">
+      <div class="teacher amber"><div class="t-icon">💡</div>
+      <div><strong>①面積1cm²：</strong> 底辺×高さ÷2＝1<br>
+      直線間の高さは2cm → 底辺が1cmの三角形<br>
+      ・下線を底辺（1cm）にする：AB,BC,CD の3本、各上点3個 → 9個<br>
+      ・上線を底辺（1cm）にする：EF,FG の2本、各下点4個 → 8個<br>
+      合計：9＋8 ＝ <strong>17個</strong><br><br>
+      <strong>②全三角形：</strong> 7個から3個選ぶ＝35<br>
+      一直線：下4点から3点選ぶ＝4 + 上3点から3点選ぶ＝1<br>
+      35−(4+1)＝<strong>30個</strong></div>
+      </div>
+    </div>
+    <div style="margin-top:8px;font-size:0.83rem;font-weight:700;">①</div>
+    <div class="ans-row">
+      <input type="number" class="ans-input" id="a8a" placeholder="?">
+      <span class="ans-unit">個</span>
+      <button class="btn btn-amber btn-sm" onclick="chkAns8a()">確認</button>
+    </div>
+    <div class="result" id="r8a"></div>
+    <div style="margin-top:8px;font-size:0.83rem;font-weight:700;">②</div>
+    <div class="ans-row">
+      <input type="number" class="ans-input" id="a8b" placeholder="?">
+      <span class="ans-unit">個</span>
+      <button class="btn btn-teal btn-sm" onclick="chkAns(8,30)">答え合わせ</button>
+    </div>
+    <div class="result" id="r8"></div>
+  </div>
+
+  <!-- 問9 -->
+  <div class="prob-card">
+    <div class="prob-num hard">9</div>
+    <div class="prob-text">右の図のような七角形があります。この七角形の3つの頂点を結んでできる三角形のうち、七角形の辺をふくんでいるものは何個ありますか。</div>
+    <div class="canvas-wrap">
+      <svg width="180" height="170" viewBox="0 0 180 170">
+        <polygon points="90,10 155,42 168,112 130,160 50,160 12,112 25,42" fill="none" stroke="#1e293b" stroke-width="2"/>
+        <circle cx="90" cy="10" r="5" fill="var(--teal)"/><text x="86" y="6" class="fig-label">1</text>
+        <circle cx="155" cy="42" r="5" fill="var(--teal)"/><text x="158" y="42" class="fig-label">2</text>
+        <circle cx="168" cy="112" r="5" fill="var(--teal)"/><text x="172" y="116" class="fig-label">3</text>
+        <circle cx="130" cy="160" r="5" fill="var(--teal)"/><text x="130" y="173" class="fig-label">4</text>
+        <circle cx="50" cy="160" r="5" fill="var(--teal)"/><text x="44" y="173" class="fig-label">5</text>
+        <circle cx="12" cy="112" r="5" fill="var(--teal)"/><text x="-2" y="116" class="fig-label">6</text>
+        <circle cx="25" cy="42" r="5" fill="var(--teal)"/><text x="8" y="42" class="fig-label">7</text>
+      </svg>
+    </div>
+    <button class="hint-btn" onclick="tog('h9')">💡 ヒント</button>
+    <div class="hint-body" id="h9">
+      <div class="teacher amber"><div class="t-icon">💡</div>
+      <div>7個から3個選ぶ＝35個（全三角形）<br>
+      辺をふくまない三角形：7角形のとなり合わない頂点3つを選ぶ<br>
+      例：(1,3,5), (1,3,6), (1,4,6), (2,4,6), (2,4,7), (2,5,7), (3,5,7) → <strong>7通り</strong><br>
+      辺をふくむ三角形：35−7＝<strong>28個</strong></div>
+      </div>
+    </div>
+    <div class="ans-row">
+      <input type="number" class="ans-input" id="a9" placeholder="?">
+      <span class="ans-unit">個</span>
+      <button class="btn btn-teal btn-sm" onclick="chkAns(9,28)">答え合わせ</button>
+    </div>
+    <div class="result" id="r9"></div>
+  </div>
+
+  <!-- COMPLETION -->
+  <div class="complete" id="completion">
+    <div class="complete-icon">🎉</div>
+    <div class="complete-title">全問チャレンジ完了！</div>
+    <div class="score-row" id="scoreDisp"></div>
+    <div style="font-size:0.83rem;color:var(--slate);margin-top:8px;line-height:1.7">
+      「三角形作り」の場合の数をマスターしたね！<br>
+      「全組み合わせ − できない」が基本パターンだよ。
+    </div>
+    <button class="btn btn-teal" style="margin-top:14px" onclick="resetAll()">最初からやり直す</button>
+  </div>
+
+  <div class="nav">
+    <button class="btn btn-ghost btn-sm" onclick="goStep(3)">← 前へ</button>
+  </div>
+</div>
+
+</div><!-- /main -->
+
+<script>
+let stepDone=[false,false,false,false,false];
+let cur=0, score=0, total=0;
+
+// ===== NAVIGATION =====
+function goStep(n){
+  document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));
+  document.getElementById('s'+n).classList.add('active');
+  document.querySelectorAll('.tab').forEach((t,i)=>{
+    t.classList.remove('active');
+    if(stepDone[i]&&i!==n) t.classList.add('done'); else t.classList.remove('done');
+  });
+  document.querySelectorAll('.tab')[n].classList.add('active');
+  cur=n; updProg();
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+function updProg(){
+  const d=stepDone.filter(Boolean).length;
+  document.getElementById('pFill').style.width=(d/5*100)+'%';
+  document.getElementById('pText').textContent='ステップ '+(cur+1)+'/5 学習中（達成度 '+Math.round(d/5*100)+'%）';
+}
+function markDone(n){stepDone[n]=true;updProg();}
+
+// ===== CONDITION QUIZ =====
+const condAnswers=[true,false,true,false]; // ①○ ②× ③○ ④×
+const condExplain=[
+  '⭕ せいかい！4 ＜ 2+3=5 なのでできる！',
+  '⭕ せいかい！6 ＝ 2+4=6 → 等号はNGなのでできない！',
+  '⭕ せいかい！7 ＜ 3+5=8 なのでできる！',
+  '⭕ せいかい！13 ＞ 5+7=12 なのでできない！'
+];
+const condWrong=[
+  '❌ もう一度！最長辺4、他の2辺の和は2+3=5。4＜5なのでできる。',
+  '❌ 最長辺6、他の2辺の和は2+4=6。等号（=）の場合はできない！',
+  '❌ 最長辺7、他の2辺の和は3+5=8。7＜8なのでできる。',
+  '❌ 最長辺13、他の2辺の和は5+7=12。13＞12なのでできない！'
+];
+function condCheck(i,btn,ans){
+  const choices=btn.parentElement.querySelectorAll('.choice');
+  choices.forEach(b=>b.disabled=true);
+  const correct=condAnswers[i];
+  const res=document.getElementById('cr'+i);
+  if(ans===correct){
+    btn.classList.add('c-ok');
+    res.className='result r-ok show'; res.innerHTML=condExplain[i];
+  } else {
+    btn.classList.add('c-ng');
+    res.className='result r-ng show'; res.innerHTML=condWrong[i];
+  }
+  // check all done
+  const allDone=[...document.querySelectorAll('#condQ .result')].filter(r=>r.classList.contains('show')).length===4;
+  if(allDone) markDone(0);
+}
+
+// ===== MCQ =====
+function mcq(id,btn,correct){
+  const choices=document.getElementById(id).querySelectorAll('.choice');
+  choices.forEach(b=>b.disabled=true);
+  const val=parseInt(btn.textContent);
+  const res=document.getElementById(id+'r');
+  const answers={s1q1:3, s3q1:35};
+  const exp={
+    s1q1:'⭕ せいかい！できない組み合わせは(2,3,5)(2,3,6)(2,4,6)の3通り！',
+    s3q1:'⭕ せいかい！7個から3個選ぶ＝7×6×5÷6＝35個！'
+  };
+  const wrng={
+    s1q1:'❌ 表を見て確認しよう。2,3,5の和=5=5（等号NG）など3通りだよ。',
+    s3q1:'❌ 7×6×5÷(3×2×1)を計算してみよう。'
+  };
+  if(val===answers[id]){
+    btn.classList.add('c-ok');
+    res.className='result r-ok show'; res.innerHTML=exp[id];
+    markDone(id==='s1q1'?1:3);
+  } else {
+    btn.classList.add('c-ng');
+    res.className='result r-ng show'; res.innerHTML=wrng[id];
+  }
+}
+
+// ===== STEP 2 PRACTICE =====
+function checkP2(){
+  const v=parseInt(document.getElementById('p2i1').value);
+  const r=document.getElementById('p2r');
+  if(v===6){
+    r.className='result r-ok show'; r.innerHTML='⭕ 4点から2点選ぶ＝4×3÷2＝6！';
+    document.getElementById('p2-part2').style.display='block';
+  } else {
+    r.className='result r-ng show'; r.innerHTML='❌ 4×3÷2＝？で計算してみよう。';
+  }
+}
+function checkP2b(){
+  const v=parseInt(document.getElementById('p2i2').value);
+  const r=document.getElementById('p2r2');
+  if(v===18){
+    r.className='result r-ok show'; r.innerHTML='⭕ (4点から2点選ぶ)×2 ＋ 4×(2点から2点選ぶ) ＝ 6×2＋4×1＝12＋6＝<strong>18個</strong>！';
+    markDone(2);
+  } else {
+    r.className='result r-ng show'; r.innerHTML='❌ (4点から2点選ぶ)×イの点数 ＋ アの点数×(2点から2点選ぶ) ＝ ？';
+  }
+}
+
+// ===== HINT TOGGLE =====
+function tog(id){
+  const el=document.getElementById(id);
+  el.classList.toggle('open');
+}
+
+// ===== FINAL ANSWERS =====
+const ans8aCorrect=17;
+function chkAns8a(){
+  const v=parseInt(document.getElementById('a8a').value);
+  const r=document.getElementById('r8a');
+  total++;
+  if(v===ans8aCorrect){
+    score++;
+    r.className='result r-ok show';
+    r.innerHTML='⭕ せいかい！下底辺9個＋上底辺8個＝<strong>17個</strong>！';
+  } else {
+    r.className='result r-ng show';
+    r.innerHTML='❌ 底辺×高さ÷2＝1 → 底辺1cm×高さ2cm。下の直線を底辺にする場合と上の直線を底辺にする場合を分けて数えよう。';
+  }
+  chkComplete();
+}
+
+function chkAns(n,correct){
+  const inputId=n===8?'a8b':'a'+n;
+  const v=parseInt(document.getElementById(inputId).value);
+  const r=document.getElementById('r'+n);
+  total++;
+  if(v===correct){
+    score++;
+    r.className='result r-ok show';
+    r.innerHTML='⭕ せいかい！答えは<strong>'+correct+(n<=4||n===6?'個':'個')+'</strong>！よくできました！';
+  } else {
+    r.className='result r-ng show';
+    r.innerHTML='❌ もう一度考えてみよう。ヒントを使ってね！<br><small>'+getHint(n)+'</small>';
+  }
+  if(!stepDone[4]) markDone(4);
+  chkComplete();
+}
+
+function getHint(n){
+  const h={
+    1:'5本から3本選ぶ＝10通りからできない7通りを引く。2が入る全組合せ(2,4,6)(2,4,8)(2,4,10)(2,6,8)(2,6,10)(2,8,10)と(4,6,10)がNG。',
+    2:'ア2点+イ1点：1×5＝5通り。ア1点+イ2点：2×10＝20通り。',
+    3:'5点から2点選ぶ(10)×3 ＋ 5×3点から2点選ぶ(3) ＝ 45個',
+    4:'6本から3本選ぶ＝20。できないのは(5,7,13)(5,7,14)(5,9,14)(5,7,15)(5,9,15)の5通り。20−5＝15個。',
+    5:'6個から3個選ぶ＝20。一直線上の3点(A,B,C)と(A,E,F)の2通りを引く。',
+    6:'5本から3本選ぶ＝10。できない4通り(4,6,10)(4,6,12)(4,6,15)(4,10,15)を引いて6個。',
+    7:'9点から3点選ぶ＝84。一直線：3行+3列+対角2本=8通り。84−8=76個。',
+    8:'7点から3点選ぶ＝35。下4点の一直線4通り+上3点の1通り。35−5=30個。',
+    9:'7個から3個選ぶ＝35。辺をふくまない7通りを引いて28個。'
+  };
+  return h[n]||'';
+}
+
+function chkComplete(){
+  const answered=['r1','r2','r3','r4','r5','r6','r7','r8a','r8','r9']
+    .filter(id=>{const el=document.getElementById(id); return el&&el.classList.contains('show');}).length;
+  if(answered>=7){
+    const comp=document.getElementById('completion');
+    comp.classList.add('show');
+    const pct=Math.round(score/Math.max(total,1)*100);
+    const stars=pct>=80?'⭐⭐⭐⭐⭐':pct>=60?'⭐⭐⭐⭐':pct>=40?'⭐⭐⭐':'⭐⭐';
+    document.getElementById('scoreDisp').innerHTML=stars+'<br>'+score+'問正解！';
+  }
+}
+
+function resetAll(){
+  stepDone=[false,false,false,false,false];
+  score=0; total=0;
+  document.getElementById('completion').classList.remove('show');
+  document.querySelectorAll('.result').forEach(el=>{el.className='result';el.innerHTML='';});
+  document.querySelectorAll('.choice,.choice-btn').forEach(b=>{b.classList.remove('c-ok','c-ng');b.disabled=false;});
+  document.querySelectorAll('.hint-body').forEach(h=>h.classList.remove('open'));
+  document.querySelectorAll('input[type=number]').forEach(i=>i.value='');
+  document.getElementById('p2-part2').style.display='none';
+  goStep(0);
+}
+
+updProg();
+</script>
+</body>
+</html>

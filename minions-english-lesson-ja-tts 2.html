@@ -1,0 +1,1375 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ミニオン英語教室 🍌</title>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Nunito:wght@400;600;700;800&family=Noto+Sans+JP:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --yellow: #FFD700;
+    --banana: #FFE135;
+    --blue: #4A90D9;
+    --dark-blue: #1B3A6B;
+    --orange: #FF8C00;
+    --green: #4CAF50;
+    --red: #E53935;
+    --bg: #FFFBEA;
+    --card: #FFFFFF;
+    --text: #2C2C2C;
+    --light: #FFF8DC;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Noto Sans JP', 'Nunito', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    background-image: radial-gradient(circle at 20% 20%, #FFE13520 0%, transparent 50%),
+                      radial-gradient(circle at 80% 80%, #4A90D920 0%, transparent 50%);
+    min-height: 100vh;
+  }
+
+  /* HEADER */
+  header {
+    background: linear-gradient(135deg, var(--dark-blue) 0%, var(--blue) 100%);
+    padding: 30px 20px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  header::before {
+    content: '🍌🍌🍌🍌🍌🍌🍌🍌🍌🍌🍌🍌🍌🍌🍌🍌🍌🍌🍌🍌';
+    position: absolute; top: 8px; left: 0; right: 0;
+    font-size: 18px; opacity: 0.4; letter-spacing: 2px;
+    white-space: nowrap;
+  }
+  header::after {
+    content: '🍌🍌🍌🍌🍌🍌🍌🍌🍌🍌🍌🍌🍌🍌🍌🍌🍌🍌🍌🍌';
+    position: absolute; bottom: 8px; left: 0; right: 0;
+    font-size: 18px; opacity: 0.4; letter-spacing: 2px;
+    white-space: nowrap;
+  }
+  .header-badge {
+    display: inline-block;
+    background: var(--yellow);
+    color: var(--dark-blue);
+    font-family: 'Fredoka One', cursive;
+    font-size: 13px;
+    padding: 4px 16px;
+    border-radius: 20px;
+    margin-bottom: 10px;
+    letter-spacing: 1px;
+  }
+  header h1 {
+    font-family: 'Noto Sans JP', sans-serif;
+    font-weight: 900;
+    font-size: clamp(24px, 5vw, 46px);
+    color: var(--yellow);
+    line-height: 1.2;
+    text-shadow: 3px 3px 0 rgba(0,0,0,0.3);
+  }
+  header p {
+    color: #B3D4F5;
+    font-size: 14px;
+    margin-top: 8px;
+    font-weight: 700;
+  }
+  .minion-emoji {
+    font-size: clamp(40px, 8vw, 72px);
+    display: block;
+    margin-bottom: 8px;
+    animation: bounce 2s infinite;
+  }
+  @keyframes bounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+  }
+
+  /* TABS */
+  .tabs {
+    display: flex;
+    overflow-x: auto;
+    background: var(--dark-blue);
+    padding: 0 16px;
+    gap: 4px;
+    -webkit-overflow-scrolling: touch;
+  }
+  .tabs::-webkit-scrollbar { display: none; }
+  .tab-btn {
+    flex-shrink: 0;
+    background: transparent;
+    border: none;
+    color: #7FB3E0;
+    font-family: 'Noto Sans JP', sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    padding: 14px 16px;
+    cursor: pointer;
+    border-bottom: 3px solid transparent;
+    transition: all 0.2s;
+    white-space: nowrap;
+  }
+  .tab-btn:hover { color: var(--yellow); }
+  .tab-btn.active {
+    color: var(--yellow);
+    border-bottom-color: var(--yellow);
+  }
+
+  /* MAIN */
+  main { max-width: 860px; margin: 0 auto; padding: 24px 16px 60px; }
+
+  .section { display: none; }
+  .section.active { display: block; animation: fadeIn 0.3s ease; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+
+  .section-title {
+    font-family: 'Noto Sans JP', sans-serif;
+    font-weight: 900;
+    font-size: 22px;
+    color: var(--dark-blue);
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .section-title span { font-size: 26px; }
+
+  /* CARDS */
+  .card {
+    background: var(--card);
+    border-radius: 20px;
+    padding: 22px;
+    margin-bottom: 18px;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.08);
+    border: 2px solid #F0F0F0;
+  }
+  .card:hover { border-color: var(--yellow); box-shadow: 0 6px 20px rgba(255,215,0,0.2); transition: all 0.2s; }
+
+  /* VOCABULARY */
+  .vocab-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 16px;
+  }
+  .vocab-card {
+    background: linear-gradient(135deg, var(--light) 0%, #FFF 100%);
+    border-radius: 16px;
+    padding: 18px;
+    border-left: 5px solid var(--yellow);
+    box-shadow: 0 3px 12px rgba(0,0,0,0.07);
+    transition: transform 0.2s;
+  }
+  .vocab-card:hover { transform: translateY(-3px); }
+  .vocab-word {
+    font-family: 'Fredoka One', cursive;
+    font-size: 22px;
+    color: var(--dark-blue);
+  }
+  .vocab-phonetic {
+    color: var(--orange);
+    font-size: 13px;
+    font-weight: 600;
+    margin: 2px 0 6px;
+  }
+  .vocab-pos {
+    display: inline-block;
+    background: var(--blue);
+    color: white;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 8px;
+    margin-bottom: 6px;
+    text-transform: uppercase;
+  }
+  .vocab-ja { font-size: 16px; font-weight: 700; color: var(--dark-blue); margin: 4px 0; }
+  .vocab-en { font-size: 13px; color: #666; font-style: italic; }
+  .vocab-example {
+    margin-top: 10px;
+    background: #F0F7FF;
+    border-radius: 10px;
+    padding: 10px 12px;
+    font-size: 13px;
+  }
+  .vocab-example .en { color: var(--dark-blue); font-weight: 600; }
+  .vocab-example .ja { color: #888; margin-top: 2px; }
+
+  /* GRAMMAR */
+  .grammar-box {
+    background: linear-gradient(135deg, #E8F4FD, #FFF);
+    border-radius: 16px;
+    padding: 20px;
+    margin-bottom: 16px;
+    border-left: 5px solid var(--blue);
+  }
+  .grammar-title {
+    font-family: 'Noto Sans JP', sans-serif;
+    font-weight: 900;
+    font-size: 17px;
+    color: var(--blue);
+    margin-bottom: 10px;
+  }
+  .grammar-rule {
+    background: var(--dark-blue);
+    color: var(--yellow);
+    border-radius: 10px;
+    padding: 12px 16px;
+    font-size: 14px;
+    font-weight: 700;
+    margin-bottom: 12px;
+    letter-spacing: 0.3px;
+  }
+  .grammar-example {
+    background: white;
+    border-radius: 10px;
+    padding: 12px;
+    margin-bottom: 8px;
+    border: 1.5px solid #E0EEFF;
+  }
+  .grammar-example .original {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--dark-blue);
+    margin-bottom: 4px;
+  }
+  .highlight { background: #FFE135; padding: 1px 4px; border-radius: 4px; }
+  .highlight-red { background: #FFD0D0; padding: 1px 4px; border-radius: 4px; }
+  .highlight-green { background: #D0FFD8; padding: 1px 4px; border-radius: 4px; }
+  .grammar-example .analysis {
+    font-size: 13px;
+    color: #888;
+    margin-bottom: 4px;
+  }
+  .grammar-example .translation { font-size: 13px; color: var(--dark-blue); font-weight: 600; }
+
+  /* SENTENCES */
+  .sentence-prompt {
+    background: linear-gradient(135deg, var(--dark-blue), var(--blue));
+    color: white;
+    border-radius: 16px;
+    padding: 20px;
+    margin-bottom: 20px;
+    text-align: center;
+  }
+  .sentence-prompt .prompt-word {
+    font-family: 'Fredoka One', cursive;
+    font-size: 32px;
+    color: var(--yellow);
+  }
+  .sentence-examples {
+    display: grid;
+    gap: 12px;
+  }
+  .sentence-item {
+    background: white;
+    border-radius: 14px;
+    padding: 16px;
+    border: 2px solid #F0F0F0;
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+  }
+  .sentence-num {
+    flex-shrink: 0;
+    width: 32px; height: 32px;
+    background: var(--yellow);
+    color: var(--dark-blue);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Fredoka One', cursive;
+    font-size: 16px;
+  }
+  .sentence-content .en {
+    font-weight: 700;
+    color: var(--dark-blue);
+    font-size: 15px;
+    margin-bottom: 4px;
+  }
+  .sentence-content .ja { font-size: 13px; color: #888; }
+  .sentence-content .tip {
+    display: inline-block;
+    background: #F0F7FF;
+    color: var(--blue);
+    font-size: 12px;
+    padding: 2px 8px;
+    border-radius: 6px;
+    margin-top: 4px;
+    font-weight: 600;
+  }
+
+  /* READING */
+  .story-box {
+    background: white;
+    border-radius: 16px;
+    padding: 24px;
+    border: 2px solid var(--yellow);
+    margin-bottom: 20px;
+    line-height: 2.0;
+    font-size: 15px;
+  }
+  .story-box p { margin-bottom: 12px; }
+  .story-box strong { color: var(--dark-blue); }
+
+  .question-list { display: grid; gap: 16px; }
+  .question-item {
+    background: white;
+    border-radius: 14px;
+    padding: 18px;
+    border: 2px solid #EEE;
+  }
+  .question-item .q {
+    font-weight: 800;
+    color: var(--dark-blue);
+    font-size: 15px;
+    margin-bottom: 12px;
+  }
+  .options { display: grid; gap: 8px; }
+  .option {
+    background: var(--light);
+    border: 2px solid #FFE88A;
+    border-radius: 10px;
+    padding: 10px 14px;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 600;
+    transition: all 0.15s;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .option:hover { background: var(--yellow); border-color: var(--orange); }
+  .option.correct { background: #D4F8DA !important; border-color: var(--green) !important; color: #1B6B28; }
+  .option.wrong { background: #FFD4D4 !important; border-color: var(--red) !important; color: #8B0000; }
+  .option-letter {
+    flex-shrink: 0;
+    width: 26px; height: 26px;
+    background: var(--dark-blue);
+    color: white;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Fredoka One', cursive;
+    font-size: 14px;
+  }
+  .answer-feedback {
+    display: none;
+    margin-top: 10px;
+    padding: 10px 14px;
+    border-radius: 10px;
+    font-size: 13px;
+    font-weight: 700;
+  }
+  .answer-feedback.show { display: block; }
+  .answer-feedback.correct { background: #D4F8DA; color: #1B6B28; }
+  .answer-feedback.wrong { background: #FFD4D4; color: #8B0000; }
+
+  /* SCORE */
+  .score-bar {
+    background: #EEE;
+    border-radius: 20px;
+    height: 12px;
+    margin-top: 6px;
+    overflow: hidden;
+  }
+  .score-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--green), #8BC34A);
+    border-radius: 20px;
+    transition: width 0.5s ease;
+  }
+  .score-display {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-weight: 700;
+    font-size: 14px;
+    color: var(--dark-blue);
+    margin-bottom: 4px;
+  }
+
+  /* QUIZ SECTION */
+  #quiz-score {
+    background: linear-gradient(135deg, var(--dark-blue), var(--blue));
+    color: white;
+    border-radius: 16px;
+    padding: 16px 20px;
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  #quiz-score .label { font-size: 13px; color: #B3D4F5; }
+  #quiz-score .number {
+    font-family: 'Fredoka One', cursive;
+    font-size: 36px;
+    color: var(--yellow);
+  }
+
+  /* FUN FACTS */
+  .fun-fact {
+    background: linear-gradient(135deg, #FFF9E6, #FFFDF5);
+    border-radius: 16px;
+    padding: 18px;
+    margin-bottom: 14px;
+    border: 2px dashed var(--yellow);
+    display: flex;
+    gap: 14px;
+    align-items: flex-start;
+  }
+  .fun-fact .icon { font-size: 28px; flex-shrink: 0; }
+  .fun-fact .content { flex: 1; }
+  .fun-fact .content .title { font-weight: 800; color: var(--dark-blue); font-size: 15px; }
+  .fun-fact .content p { font-size: 14px; color: #555; margin-top: 4px; line-height: 1.8; }
+
+  /* RESPONSIVE */
+  @media (max-width: 480px) {
+    .vocab-grid { grid-template-columns: 1fr; }
+    .tab-btn { font-size: 12px; padding: 12px 12px; }
+  }
+
+  /* ===== TTS / SPEAK STYLES ===== */
+  .speak {
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    border-radius: 8px;
+    padding: 1px 4px;
+    transition: background 0.15s, transform 0.1s;
+    position: relative;
+  }
+  .speak:hover {
+    background: rgba(255, 215, 0, 0.25);
+  }
+  .speak:active { transform: scale(0.95); }
+  .speak.speaking {
+    background: rgba(74, 144, 217, 0.18);
+    animation: speakPulse 0.6s infinite alternate;
+  }
+  @keyframes speakPulse {
+    from { background: rgba(74,144,217,0.12); }
+    to   { background: rgba(74,144,217,0.30); }
+  }
+  .speak::after {
+    content: '🔊';
+    font-size: 13px;
+    opacity: 0;
+    transition: opacity 0.15s;
+    pointer-events: none;
+  }
+  .speak:hover::after,
+  .speak.speaking::after { opacity: 1; }
+
+  /* speak button for standalone sentences */
+  .speak-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    background: var(--yellow);
+    color: var(--dark-blue);
+    border: none;
+    border-radius: 20px;
+    padding: 4px 12px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    font-family: 'Noto Sans JP', sans-serif;
+    transition: all 0.15s;
+    margin-top: 6px;
+  }
+  .speak-btn:hover { background: var(--orange); color: white; }
+  .speak-btn.speaking {
+    background: var(--blue);
+    color: white;
+    animation: speakPulse 0.6s infinite alternate;
+  }
+
+  /* TTS toast notification */
+  #tts-toast {
+    position: fixed;
+    bottom: 24px;
+    left: 50%;
+    transform: translateX(-50%) translateY(80px);
+    background: var(--dark-blue);
+    color: white;
+    padding: 10px 20px;
+    border-radius: 30px;
+    font-size: 13px;
+    font-weight: 700;
+    opacity: 0;
+    transition: all 0.3s;
+    z-index: 9999;
+    pointer-events: none;
+    white-space: nowrap;
+  }
+  #tts-toast.show {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+  }
+
+  /* TTS tip banner */
+  .tts-tip {
+    background: linear-gradient(135deg, #1B3A6B, #2d5a9e);
+    color: white;
+    border-radius: 14px;
+    padding: 12px 16px;
+    margin-bottom: 20px;
+    font-size: 13px;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <span class="minion-emoji">🟡</span>
+  <div class="header-badge">🍌 MINIONS ENGLISH CLASS 🍌</div>
+  <h1>ミニオンと英語大冒険！</h1>
+  <p>「ミニオンズ フィーバー」× 英語学習教材</p>
+</header>
+
+<nav class="tabs">
+  <button class="tab-btn active" onclick="showSection('vocab', this)">📚 単語</button>
+  <button class="tab-btn" onclick="showSection('grammar', this)">📝 文法</button>
+  <button class="tab-btn" onclick="showSection('sentences', this)">✏️ 作文</button>
+  <button class="tab-btn" onclick="showSection('reading', this)">📖 読解</button>
+  <button class="tab-btn" onclick="showSection('quiz', this)">🎯 クイズ</button>
+  <button class="tab-btn" onclick="showSection('facts', this)">🌟 豆知識</button>
+</nav>
+
+<main>
+
+<!-- ===== VOCABULARY ===== -->
+<section class="section active" id="vocab">
+  <div class="section-title"><span>📚</span> 映画の単語リスト</div>
+
+  <div class="tts-tip">🔊 <span>英語の単語・例文をタップすると発音が聞けるよ！</span></div>
+
+  <div class="card" style="background: linear-gradient(135deg,#1B3A6B,#4A90D9); color:white; margin-bottom:24px;">
+    <div style="font-size:14px; opacity:0.8; margin-bottom:4px;">今回の学習目標</div>
+    <div style="font-size:16px; font-weight:800;">映画に登場する重要な英単語を <span style="color:#FFD700; font-size:22px;">12</span> 個マスターしよう！</div>
+  </div>
+
+  <div class="vocab-grid">
+
+    <div class="vocab-card">
+      <div class="vocab-word"><span class="speak" onclick="speak(this)">villain</span></div>
+      <div class="vocab-phonetic">/ ˈvɪlən /</div>
+      <div><span class="vocab-pos">noun</span></div>
+      <div class="vocab-ja">悪役・悪人</div>
+      <div class="vocab-en">a wicked or evil person</div>
+      <div class="vocab-example">
+        <div class="en"><span class="speak" onclick="speak(this)">"Gru wants to be a <strong>villain</strong>."</span></div>
+        <div class="ja">グルーは悪役になりたい。</div>
+      </div>
+    </div>
+
+    <div class="vocab-card">
+      <div class="vocab-word"><span class="speak" onclick="speak(this)">despicable</span></div>
+      <div class="vocab-phonetic">/ dɪˈspɪkəbl /</div>
+      <div><span class="vocab-pos">adjective</span></div>
+      <div class="vocab-ja">卑劣な・ひどい</div>
+      <div class="vocab-en">deserving strong dislike</div>
+      <div class="vocab-example">
+        <div class="en"><span class="speak" onclick="speak(this)">"I'm pretty <strong>despicable</strong>!"</span></div>
+        <div class="ja">僕はかなり卑劣だぞ！（グルーのセリフ）</div>
+      </div>
+    </div>
+
+    <div class="vocab-card">
+      <div class="vocab-word"><span class="speak" onclick="speak(this)">legendary</span></div>
+      <div class="vocab-phonetic">/ ˈledʒənderi /</div>
+      <div><span class="vocab-pos">adjective</span></div>
+      <div class="vocab-ja">伝説的な</div>
+      <div class="vocab-en">very famous and admired</div>
+      <div class="vocab-example">
+        <div class="en"><span class="speak" onclick="speak(this)">"The <strong>legendary</strong> Zodiac Stone."</span></div>
+        <div class="ja">伝説のゾディアック・ストーン。</div>
+      </div>
+    </div>
+
+    <div class="vocab-card">
+      <div class="vocab-word"><span class="speak" onclick="speak(this)">loyalty</span></div>
+      <div class="vocab-phonetic">/ ˈlɔɪəlti /</div>
+      <div><span class="vocab-pos">noun</span></div>
+      <div class="vocab-ja">忠誠・誠実さ</div>
+      <div class="vocab-en">the quality of being loyal and faithful</div>
+      <div class="vocab-example">
+        <div class="en"><span class="speak" onclick="speak(this)">"Where's your <strong>loyalty</strong>?"</span></div>
+        <div class="ja">あなたの忠誠心はどこにあるの？（映画のセリフ）</div>
+      </div>
+    </div>
+
+    <div class="vocab-card">
+      <div class="vocab-word"><span class="speak" onclick="speak(this)">powerful</span></div>
+      <div class="vocab-phonetic">/ ˈpaʊərfl /</div>
+      <div><span class="vocab-pos">adjective</span></div>
+      <div class="vocab-ja">強力な・力強い</div>
+      <div class="vocab-en">having great power or strength</div>
+      <div class="vocab-example">
+        <div class="en"><span class="speak" onclick="speak(this)">"We will be the most <strong>powerful</strong> villains."</span></div>
+        <div class="ja">僕たちは最も強力な悪役になる。</div>
+      </div>
+    </div>
+
+    <div class="vocab-card">
+      <div class="vocab-word"><span class="speak" onclick="speak(this)">distract</span></div>
+      <div class="vocab-phonetic">/ dɪˈstrækt /</div>
+      <div><span class="vocab-pos">verb</span></div>
+      <div class="vocab-ja">注意をそらす</div>
+      <div class="vocab-en">to take attention away from something</div>
+      <div class="vocab-example">
+        <div class="en"><span class="speak" onclick="speak(this)">"I'll <strong>distract</strong> them."</span></div>
+        <div class="ja">僕が彼らの気をそらす。</div>
+      </div>
+    </div>
+
+    <div class="vocab-card">
+      <div class="vocab-word"><span class="speak" onclick="speak(this)">freeze</span></div>
+      <div class="vocab-phonetic">/ friːz /</div>
+      <div><span class="vocab-pos">verb</span></div>
+      <div class="vocab-ja">凍る・動くな！</div>
+      <div class="vocab-en">to stop moving; to become very cold</div>
+      <div class="vocab-example">
+        <div class="en"><span class="speak" onclick="speak(this)">"<strong>Freeze</strong>! Don't move!"</span></div>
+        <div class="ja">動くな！（警察でよく使う表現）</div>
+      </div>
+    </div>
+
+    <div class="vocab-card">
+      <div class="vocab-word"><span class="speak" onclick="speak(this)">generation</span></div>
+      <div class="vocab-phonetic">/ ˌdʒenəˈreɪʃn /</div>
+      <div><span class="vocab-pos">noun</span></div>
+      <div class="vocab-ja">世代・一世代</div>
+      <div class="vocab-en">all people born around the same time</div>
+      <div class="vocab-example">
+        <div class="en"><span class="speak" onclick="speak(this)">"Time for the next <strong>generation</strong>!"</span></div>
+        <div class="ja">次の世代の出番だ！</div>
+      </div>
+    </div>
+
+    <div class="vocab-card">
+      <div class="vocab-word"><span class="speak" onclick="speak(this)">guidance</span></div>
+      <div class="vocab-phonetic">/ ˈɡaɪdns /</div>
+      <div><span class="vocab-pos">noun</span></div>
+      <div class="vocab-ja">指導・アドバイス</div>
+      <div class="vocab-en">help and advice given to someone</div>
+      <div class="vocab-example">
+        <div class="en"><span class="speak" onclick="speak(this)">"Gru turns to Wild Knuckles for <strong>guidance</strong>."</span></div>
+        <div class="ja">グルーはワイルド・ナックルズに指導を求める。</div>
+      </div>
+    </div>
+
+    <div class="vocab-card">
+      <div class="vocab-word"><span class="speak" onclick="speak(this)">loyal</span></div>
+      <div class="vocab-phonetic">/ ˈlɔɪəl /</div>
+      <div><span class="vocab-pos">adjective</span></div>
+      <div class="vocab-ja">忠実な・誠実な</div>
+      <div class="vocab-en">always supporting and faithful</div>
+      <div class="vocab-example">
+        <div class="en"><span class="speak" onclick="speak(this)">"The Minions are <strong>loyal</strong> followers."</span></div>
+        <div class="ja">ミニオンたちは忠実な仲間だ。</div>
+      </div>
+    </div>
+
+    <div class="vocab-card">
+      <div class="vocab-word"><span class="speak" onclick="speak(this)">mortal</span></div>
+      <div class="vocab-phonetic">/ ˈmɔːrtl /</div>
+      <div><span class="vocab-pos">adjective</span></div>
+      <div class="vocab-ja">致命的な・天敵の</div>
+      <div class="vocab-en">causing death; very serious</div>
+      <div class="vocab-example">
+        <div class="en"><span class="speak" onclick="speak(this)">"Gru becomes their <strong>mortal</strong> enemy."</span></div>
+        <div class="ja">グルーは彼らの天敵になってしまう。</div>
+      </div>
+    </div>
+
+    <div class="vocab-card">
+      <div class="vocab-word"><span class="speak" onclick="speak(this)">interview</span></div>
+      <div class="vocab-phonetic">/ ˈɪntərvjuː /</div>
+      <div><span class="vocab-pos">verb / noun</span></div>
+      <div class="vocab-ja">面接する・インタビュー</div>
+      <div class="vocab-en">a formal meeting to assess someone</div>
+      <div class="vocab-example">
+        <div class="en"><span class="speak" onclick="speak(this)">"Gru <strong>interviews</strong> to join the team."</span></div>
+        <div class="ja">グルーはチームに入るために面接を受ける。</div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ===== GRAMMAR ===== -->
+<section class="section" id="grammar">
+  <div class="section-title"><span>📝</span> 文法ポイント</div>
+  <div class="tts-tip">🔊 <span>黄色くハイライトされた英文・フレーズをタップして発音を確認しよう！</span></div>
+
+  <!-- Grammar 1 -->
+  <div class="grammar-box">
+    <div class="grammar-title">🔵 文法①：want to + 動詞の原形（〜したい）</div>
+    <div class="grammar-rule">主語 + want(s) to + 動詞の原形 + その他</div>
+    <div class="grammar-example">
+      <div class="original"><span class="speak" onclick="speak(this)" data-text="Gru wants to become evil enough to join them.">
+        "Gru <span class="highlight">wants to</span> <span class="highlight-green">become</span> evil enough <span class="highlight-green">to join</span> them."
+      </span></div>
+      <div class="analysis">🔍 wants to = したい；become = なる（動詞の原形）；to join = 加入するために（目的を表す不定詞）</div>
+      <div class="translation">📌 グルーは彼らに加われるくらい悪くなりたいと思っている。</div>
+    </div>
+    <div class="grammar-example">
+      <div class="original"><span class="speak" onclick="speak(this)" data-text="I want to be a villain!">
+        "I <span class="highlight">want to</span> <span class="highlight-green">be</span> a villain!"
+      </span></div>
+      <div class="analysis">🔍 I = 主語；want to be = 〜になりたい</div>
+      <div class="translation">📌 僕は悪役になりたい！</div>
+    </div>
+  </div>
+
+  <!-- Grammar 2 -->
+  <div class="grammar-box">
+    <div class="grammar-title">🟡 文法②：will + 動詞の原形（未来形）</div>
+    <div class="grammar-rule">主語 + will + 動詞の原形（これから起こることを表す）</div>
+    <div class="grammar-example">
+      <div class="original"><span class="speak" onclick="speak(this)" data-text="We will become the most powerful villains in the world.">
+        "We <span class="highlight">will become</span> the most powerful villains in the world."
+      </span></div>
+      <div class="analysis">🔍 will become = 〜になるだろう（未来形）</div>
+      <div class="translation">📌 僕たちは世界最強の悪役になる。</div>
+    </div>
+    <div class="grammar-example">
+      <div class="original"><span class="speak" onclick="speak(this)" data-text="I will distract them.">
+        "I <span class="highlight">will distract</span> them."
+      </span></div>
+      <div class="analysis">🔍 will distract = 気をそらすつもりだ</div>
+      <div class="translation">📌 僕が彼らの気をそらす。</div>
+    </div>
+  </div>
+
+  <!-- Grammar 3 -->
+  <div class="grammar-box">
+    <div class="grammar-title">🟢 文法③：there's no such thing（そんなものはない）</div>
+    <div class="grammar-rule">There is / There are + no + 名詞（〜はない）</div>
+    <div class="grammar-example">
+      <div class="original"><span class="speak" onclick="speak(this)" data-text="We're villains. There's no such thing as loyalty.">
+        "We're villains. <span class="highlight">There's no such thing</span> as loyalty."
+      </span></div>
+      <div class="analysis">🔍 There's = There is；no such thing = そんなものはない</div>
+      <div class="translation">📌 僕たちは悪人だ。忠誠心なんてものはない。（映画の名セリフ）</div>
+    </div>
+  </div>
+
+  <!-- Grammar 4 -->
+  <div class="grammar-box">
+    <div class="grammar-title">🔴 文法④：even +主語（〜でさえも）</div>
+    <div class="grammar-rule">even + 主語 + 動詞（意外なことを強調する）</div>
+    <div class="grammar-example">
+      <div class="original"><span class="speak" onclick="speak(this)" data-text="Even bad guys need a little help from their friends.">
+        "<span class="highlight">Even</span> bad guys need a little help from their friends."
+      </span></div>
+      <div class="analysis">🔍 even = 〜でさえも；bad guys = 悪い人たち</div>
+      <div class="translation">📌 悪人でさえも、友達の助けが必要だ。（映画のテーマ）</div>
+    </div>
+  </div>
+
+  <!-- Grammar 5 -->
+  <div class="grammar-box">
+    <div class="grammar-title">🟠 文法⑤：最上級 the most + 形容詞</div>
+    <div class="grammar-rule">the most + 形容詞（最も〜）；形容詞 + -est（短い形容詞）</div>
+    <div class="grammar-example">
+      <div class="original"><span class="speak" onclick="speak(this)" data-text="We will become the most powerful villains.">
+        "We will become <span class="highlight">the most powerful</span> villains."
+      </span></div>
+      <div class="analysis">🔍 most powerful = powerful の最上級；長い形容詞には most をつける</div>
+      <div class="translation">📌 僕たちは最も強力な悪役になる。</div>
+    </div>
+  </div>
+
+</section>
+
+<!-- ===== SENTENCES ===== -->
+<section class="section" id="sentences">
+  <div class="section-title"><span>✏️</span> 英作文練習</div>
+  <div class="tts-tip">🔊 <span>英文の下の「🔊 発音を聞く」ボタンをタップしてみよう！</span></div>
+
+  <div class="card" style="background:linear-gradient(135deg,#FFF8DC,#FFF); margin-bottom:20px;">
+    <div style="font-weight:800; color:var(--dark-blue); margin-bottom:8px; font-size:16px;">📣 作文のコツは？</div>
+    <div style="font-size:14px; color:#555; line-height:1.9;">
+      それぞれの単語・文型に <strong>例文テンプレート</strong> を用意したよ！<br>
+      🌟 <strong>ポイント</strong>：太字の部分を自分の言葉に入れ替えてみよう！
+    </div>
+  </div>
+
+  <!-- want to -->
+  <div class="sentence-prompt">
+    <div style="font-size:14px; opacity:0.8; margin-bottom:4px;">単語 / 文型</div>
+    <div class="prompt-word">want to</div>
+    <div style="font-size:13px; opacity:0.8; margin-top:4px;">「〜したい」</div>
+  </div>
+  <div class="sentence-examples">
+    <div class="sentence-item">
+      <div class="sentence-num">1</div>
+      <div class="sentence-content">
+        <div class="en">Gru wants to <strong>join the Vicious 6</strong>.</div>
+        <button class="speak-btn" onclick="speakBtn(this, 'Gru wants to join the Vicious 6.')" >🔊 発音を聞く</button>
+        <div class="ja">グルーはヴィシャス・シックスに入りたい。</div>
+        <div class="tip">💡 真似してみよう：I want to ___（〜したい）</div>
+      </div>
+    </div>
+    <div class="sentence-item">
+      <div class="sentence-num">2</div>
+      <div class="sentence-content">
+        <div class="en">I want to <strong>learn English every day</strong>.</div>
+        <button class="speak-btn" onclick="speakBtn(this, 'I want to learn English every day.')" >🔊 発音を聞く</button>
+        <div class="ja">毎日英語を勉強したい。</div>
+        <div class="tip">✨ 試してみて：I want to eat a banana! 🍌</div>
+      </div>
+    </div>
+    <div class="sentence-item">
+      <div class="sentence-num">3</div>
+      <div class="sentence-content">
+        <div class="en">My friend wants to <strong>be a hero</strong>.</div>
+        <button class="speak-btn" onclick="speakBtn(this, 'My friend wants to be a hero.')" >🔊 発音を聞く</button>
+        <div class="ja">友達はヒーローになりたい。</div>
+        <div class="tip">⚠️ 注意：三人称単数は wants（s をつける）</div>
+      </div>
+    </div>
+  </div>
+
+  <br>
+
+  <!-- will -->
+  <div class="sentence-prompt">
+    <div style="font-size:14px; opacity:0.8; margin-bottom:4px;">単語 / 文型</div>
+    <div class="prompt-word">will</div>
+    <div style="font-size:13px; opacity:0.8; margin-top:4px;">「〜するつもりだ・〜だろう」</div>
+  </div>
+  <div class="sentence-examples">
+    <div class="sentence-item">
+      <div class="sentence-num">1</div>
+      <div class="sentence-content">
+        <div class="en">The Minions <strong>will help</strong> Gru escape.</div>
+        <button class="speak-btn" onclick="speakBtn(this, 'The Minions will help Gru escape.')" >🔊 発音を聞く</button>
+        <div class="ja">ミニオンたちはグルーが逃げるのを助けるだろう。</div>
+        <div class="tip">💡 真似してみよう：I will ___（〜するつもりだ）</div>
+      </div>
+    </div>
+    <div class="sentence-item">
+      <div class="sentence-num">2</div>
+      <div class="sentence-content">
+        <div class="en">Tomorrow, I <strong>will watch</strong> the Minions movie!</div>
+        <button class="speak-btn" onclick="speakBtn(this, 'Tomorrow, I will watch the Minions movie!')" >🔊 発音を聞く</button>
+        <div class="ja">明日、ミニオンの映画を見るぞ！</div>
+        <div class="tip">✨ tomorrow（明日）は will と一緒によく使われるよ</div>
+      </div>
+    </div>
+  </div>
+
+  <br>
+
+  <!-- even -->
+  <div class="sentence-prompt">
+    <div style="font-size:14px; opacity:0.8; margin-bottom:4px;">単語 / 文型</div>
+    <div class="prompt-word">even</div>
+    <div style="font-size:13px; opacity:0.8; margin-top:4px;">「〜でさえも」</div>
+  </div>
+  <div class="sentence-examples">
+    <div class="sentence-item">
+      <div class="sentence-num">1</div>
+      <div class="sentence-content">
+        <div class="en">Even bad guys <strong>need friends</strong>.</div>
+        <button class="speak-btn" onclick="speakBtn(this, 'Even bad guys need friends.')" >🔊 発音を聞く</button>
+        <div class="ja">悪人でさえも友達が必要だ。</div>
+        <div class="tip">💡 映画のテーマ文！とても使えるフレーズ</div>
+      </div>
+    </div>
+    <div class="sentence-item">
+      <div class="sentence-num">2</div>
+      <div class="sentence-content">
+        <div class="en">Even my little sister <strong>can speak English</strong>.</div>
+        <button class="speak-btn" onclick="speakBtn(this, 'Even my little sister can speak English.')" >🔊 発音を聞く</button>
+        <div class="ja">妹でさえも英語が話せる。</div>
+        <div class="tip">✨ even は「意外なこと」を強調するときに使うよ</div>
+      </div>
+    </div>
+  </div>
+
+</section>
+
+<!-- ===== READING ===== -->
+<section class="section" id="reading">
+  <div class="section-title"><span>📖</span> 読解問題</div>
+  <div class="tts-tip">🔊 <span>物語の英文をタップすると音読してくれるよ！ネイティブの発音を聞いて練習しよう。</span></div>
+
+  <div class="card" style="background:linear-gradient(135deg,#1B3A6B,#4A90D9); color:white; margin-bottom:20px;">
+    <div style="font-size:13px; opacity:0.8; margin-bottom:4px;">📖 読み物</div>
+    <div style="font-size:15px; font-weight:800;">まず物語を読んで、下の問題に答えよう！</div>
+  </div>
+
+  <div class="story-box">
+    <p class="speak" onclick="speak(this)" data-text="In the heart of the 1970s, a young boy named Gru is growing up in the suburbs. Gru is a big fan of a supervillain group called the Vicious 6. He really wants to join them and become a famous villain." title="タップして発音">In the heart of the <strong>1970s</strong>, a young boy named <strong>Gru</strong> is growing up in the suburbs. Gru is a big fan of a supervillain group called the <strong>Vicious 6</strong>. He really wants to join them and become a famous villain.</p>
+
+    <p class="speak" onclick="speak(this)" data-text="Gru has many small yellow friends called Minions. They are very loyal to Gru and always help him. Together, they build a lair, make weapons, and go on missions." title="タップして発音">Gru has many small yellow friends called <strong>Minions</strong>. They are very loyal to Gru and always help him. Together, they build a lair, make weapons, and go on missions.</p>
+
+    <p class="speak" onclick="speak(this)" data-text="One day, the Vicious 6 kicks out their leader, Wild Knuckles. Gru sees this as his chance! He goes to interview to become their new member. But it does not go well. In fact, Gru makes the Vicious 6 very angry, and now they are his mortal enemies!" title="タップして発音">One day, the Vicious 6 kicks out their leader, <strong>Wild Knuckles</strong>. Gru sees this as his chance! He goes to interview to become their new member. But it does not go well. In fact, Gru makes the Vicious 6 very angry, and now they are his <strong>mortal enemies</strong>!</p>
+
+    <p class="speak" onclick="speak(this)" data-text="Gru has to run away. He turns to the old villain, Wild Knuckles, for help and guidance. In the end, Gru learns an important lesson: "Even bad guys need a little help from their friends."" title="タップして発音">Gru has to run away. He turns to the old villain, Wild Knuckles, for help and <strong>guidance</strong>. In the end, Gru learns an important lesson: <em>"Even bad guys need a little help from their friends."</em></p>
+  </div>
+
+  <div class="section-title" style="font-size:20px; margin-top:10px;"><span>❓</span> 読解問題</div>
+
+  <div class="question-list">
+
+    <div class="question-item">
+      <div class="q">Q1. What does Gru want to do at the start of the story?</div>
+      <div class="options">
+        <div class="option" onclick="checkAnswer(this, false, 'A1')">
+          <div class="option-letter">A</div>
+          <div>He wants to become a police officer.</div>
+        </div>
+        <div class="option" onclick="checkAnswer(this, true, 'A1')">
+          <div class="option-letter">B</div>
+          <div>He wants to join a supervillain group.</div>
+        </div>
+        <div class="option" onclick="checkAnswer(this, false, 'A1')">
+          <div class="option-letter">C</div>
+          <div>He wants to go to school.</div>
+        </div>
+        <div class="option" onclick="checkAnswer(this, false, 'A1')">
+          <div class="option-letter">D</div>
+          <div onclick="speakBtn(this, 'He wants to eat bananas.') " style="cursor:pointer">He wants to eat bananas. <span style="opacity:0.5;font-size:11px">🔊</span></div>
+        </div>
+      </div>
+      <div class="answer-feedback" id="A1">✅ 正解！グルーは「ヴィシャス・シックス」というスーパー悪役グループに入りたいんだ。</div>
+    </div>
+
+    <div class="question-item">
+      <div class="q">Q2. What are the Minions like?</div>
+      <div class="options">
+        <div class="option" onclick="checkAnswer(this, false, 'A2')">
+          <div class="option-letter">A</div>
+          <div>They are mean and selfish.</div>
+        </div>
+        <div class="option" onclick="checkAnswer(this, false, 'A2')">
+          <div class="option-letter">B</div>
+          <div>They are big and scary.</div>
+        </div>
+        <div class="option" onclick="checkAnswer(this, true, 'A2')">
+          <div class="option-letter">C</div>
+          <div>They are loyal and helpful.</div>
+        </div>
+        <div class="option" onclick="checkAnswer(this, false, 'A2')">
+          <div class="option-letter">D</div>
+          <div onclick="speakBtn(this, 'They are sad and alone.') " style="cursor:pointer">They are sad and alone. <span style="opacity:0.5;font-size:11px">🔊</span></div>
+        </div>
+      </div>
+      <div class="answer-feedback" id="A2">✅ 正解！ミニオンたちはとても忠実（loyal）で頼りになる（helpful）仲間だよ！</div>
+    </div>
+
+    <div class="question-item">
+      <div class="q">Q3. Why does Gru go to see Wild Knuckles?</div>
+      <div class="options">
+        <div class="option" onclick="checkAnswer(this, false, 'A3')">
+          <div class="option-letter">A</div>
+          <div>Because Wild Knuckles is his dad.</div>
+        </div>
+        <div class="option" onclick="checkAnswer(this, true, 'A3')">
+          <div class="option-letter">B</div>
+          <div>Because he needs help and guidance.</div>
+        </div>
+        <div class="option" onclick="checkAnswer(this, false, 'A3')">
+          <div class="option-letter">C</div>
+          <div>Because Wild Knuckles has the Zodiac Stone.</div>
+        </div>
+        <div class="option" onclick="checkAnswer(this, false, 'A3')">
+          <div class="option-letter">D</div>
+          <div onclick="speakBtn(this, 'Because Gru wants to fight him.') " style="cursor:pointer">Because Gru wants to fight him. <span style="opacity:0.5;font-size:11px">🔊</span></div>
+        </div>
+      </div>
+      <div class="answer-feedback" id="A3">✅ 正解！逃げ場を失ったグルーはワイルド・ナックルズに助けと指導を求めたんだ。</div>
+    </div>
+
+    <div class="question-item">
+      <div class="q">Q4. What is the important lesson Gru learns at the end?</div>
+      <div class="options">
+        <div class="option" onclick="checkAnswer(this, false, 'A4')">
+          <div class="option-letter">A</div>
+          <div>Being evil is always good.</div>
+        </div>
+        <div class="option" onclick="checkAnswer(this, false, 'A4')">
+          <div class="option-letter">B</div>
+          <div>Minions are very funny.</div>
+        </div>
+        <div class="option" onclick="checkAnswer(this, true, 'A4')">
+          <div class="option-letter">C</div>
+          <div>Even bad guys need help from friends.</div>
+        </div>
+        <div class="option" onclick="checkAnswer(this, false, 'A4')">
+          <div class="option-letter">D</div>
+          <div onclick="speakBtn(this, 'Villains should never have friends.') " style="cursor:pointer">Villains should never have friends. <span style="opacity:0.5;font-size:11px">🔊</span></div>
+        </div>
+      </div>
+      <div class="answer-feedback" id="A4">✅ 正解！映画の温かいテーマ：悪人でさえも友達の助けが必要！💛</div>
+    </div>
+
+    <div class="question-item">
+      <div class="q">Q5. What happened when Gru interviewed to join the Vicious 6?</div>
+      <div class="options">
+        <div class="option" onclick="checkAnswer(this, false, 'A5')">
+          <div class="option-letter">A</div>
+          <div>He was accepted immediately.</div>
+        </div>
+        <div class="option" onclick="checkAnswer(this, false, 'A5')">
+          <div class="option-letter">B</div>
+          <div>He became the new leader.</div>
+        </div>
+        <div class="option" onclick="checkAnswer(this, true, 'A5')">
+          <div class="option-letter">C</div>
+          <div>It did not go well and they became enemies.</div>
+        </div>
+        <div class="option" onclick="checkAnswer(this, false, 'A5')">
+          <div class="option-letter">D</div>
+          <div onclick="speakBtn(this, 'He made new friends there.') " style="cursor:pointer">He made new friends there. <span style="opacity:0.5;font-size:11px">🔊</span></div>
+        </div>
+      </div>
+      <div class="answer-feedback" id="A5">✅ 正解！面接は大失敗で、ヴィシャス・シックスはグルーの天敵になってしまったんだ！</div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ===== QUIZ ===== -->
+<section class="section" id="quiz">
+  <div class="section-title"><span>🎯</span> 総合クイズ</div>
+  <div class="tts-tip">🔊 <span>英語の選択肢をタップすると発音が聞けるよ！答える前に聞いてみよう。</span></div>
+
+  <div id="quiz-score">
+    <div>
+      <div class="label">現在のスコア</div>
+      <div class="number" id="score-num">0 / 5</div>
+    </div>
+    <div style="text-align:right;">
+      <div class="label">正解数</div>
+      <div class="number" id="correct-num">0</div>
+    </div>
+  </div>
+  <div style="margin-bottom:24px;">
+    <div class="score-display">
+      <span>回答の進捗</span>
+      <span id="progress-pct">0%</span>
+    </div>
+    <div class="score-bar"><div class="score-fill" id="score-fill" style="width:0%"></div></div>
+  </div>
+
+  <div class="question-list" id="quiz-questions">
+
+    <div class="question-item">
+      <div class="q">Q1. 単語の意味：What does "villain" mean?</div>
+      <div class="options">
+        <div class="option" onclick="quizAnswer(this, false, 'Q1')"><div class="option-letter">A</div><div>ヒーロー / Hero</div></div>
+        <div class="option" onclick="quizAnswer(this, true, 'Q1')"><div class="option-letter">B</div><div>悪役・悪人 / Evil person</div></div>
+        <div class="option" onclick="quizAnswer(this, false, 'Q1')"><div class="option-letter">C</div><div>友達 / Friend</div></div>
+        <div class="option" onclick="quizAnswer(this, false, 'Q1')"><div class="option-letter">D</div><div onclick="speakBtn(this, 'Minion') " style="cursor:pointer">ミニオン / Minion <span style="opacity:0.5;font-size:11px">🔊</span></div></div>
+      </div>
+      <div class="answer-feedback" id="Q1"></div>
+    </div>
+
+    <div class="question-item">
+      <div class="q">Q2. 文法穴埋め：Gru ___ to be a famous villain.</div>
+      <div class="options">
+        <div class="option" onclick="quizAnswer(this, false, 'Q2')"><div class="option-letter">A</div><div>want</div></div>
+        <div class="option" onclick="quizAnswer(this, true, 'Q2')"><div class="option-letter">B</div><div>wants</div></div>
+        <div class="option" onclick="quizAnswer(this, false, 'Q2')"><div class="option-letter">C</div><div>wanting</div></div>
+        <div class="option" onclick="quizAnswer(this, false, 'Q2')"><div class="option-letter">D</div><div onclick="speakBtn(this, 'wanted to be') " style="cursor:pointer">wanted to be <span style="opacity:0.5;font-size:11px">🔊</span></div></div>
+      </div>
+      <div class="answer-feedback" id="Q2"></div>
+    </div>
+
+    <div class="question-item">
+      <div class="q">Q3. 正しい文はどれ？</div>
+      <div class="options">
+        <div class="option" onclick="quizAnswer(this, false, 'Q3')"><div class="option-letter">A</div><div>I will to eat a banana.</div></div>
+        <div class="option" onclick="quizAnswer(this, false, 'Q3')"><div class="option-letter">B</div><div>I will eating a banana.</div></div>
+        <div class="option" onclick="quizAnswer(this, true, 'Q3')"><div class="option-letter">C</div><div>I will eat a banana.</div></div>
+        <div class="option" onclick="quizAnswer(this, false, 'Q3')"><div class="option-letter">D</div><div onclick="speakBtn(this, 'I wills eat a banana.') " style="cursor:pointer">I wills eat a banana. <span style="opacity:0.5;font-size:11px">🔊</span></div></div>
+      </div>
+      <div class="answer-feedback" id="Q3"></div>
+    </div>
+
+    <div class="question-item">
+      <div class="q">Q4. 翻訳練習：「悪人でさえも友達が必要だ。」= ?</div>
+      <div class="options">
+        <div class="option" onclick="quizAnswer(this, false, 'Q4')"><div class="option-letter">A</div><div>Bad guys need no friends.</div></div>
+        <div class="option" onclick="quizAnswer(this, false, 'Q4')"><div class="option-letter">B</div><div>Only bad guys have friends.</div></div>
+        <div class="option" onclick="quizAnswer(this, true, 'Q4')"><div class="option-letter">C</div><div>Even bad guys need friends.</div></div>
+        <div class="option" onclick="quizAnswer(this, false, 'Q4')"><div class="option-letter">D</div><div onclick="speakBtn(this, 'Bad guys are friends.') " style="cursor:pointer">Bad guys are friends. <span style="opacity:0.5;font-size:11px">🔊</span></div></div>
+      </div>
+      <div class="answer-feedback" id="Q4"></div>
+    </div>
+
+    <div class="question-item">
+      <div class="q">Q5. 単語の意味：What does "loyal" mean?</div>
+      <div class="options">
+        <div class="option" onclick="quizAnswer(this, false, 'Q5')"><div class="option-letter">A</div><div>賢い / Smart</div></div>
+        <div class="option" onclick="quizAnswer(this, false, 'Q5')"><div class="option-letter">B</div><div>危険な / Dangerous</div></div>
+        <div class="option" onclick="quizAnswer(this, false, 'Q5')"><div class="option-letter">C</div><div>おもしろい / Funny</div></div>
+        <div class="option" onclick="quizAnswer(this, true, 'Q5')"><div class="option-letter">D</div><div onclick="speakBtn(this, 'Faithful') " style="cursor:pointer">忠実な / Faithful <span style="opacity:0.5;font-size:11px">🔊</span></div></div>
+      </div>
+      <div class="answer-feedback" id="Q5"></div>
+    </div>
+
+  </div>
+
+  <div id="result-banner" style="display:none; margin-top:24px; background: linear-gradient(135deg,var(--dark-blue),var(--blue)); color:white; border-radius:20px; padding:28px; text-align:center;">
+    <div style="font-size:48px; margin-bottom:8px;" id="result-emoji">🎉</div>
+    <div style="font-family:'Fredoka One',cursive; font-size:28px; color:var(--yellow);" id="result-title">すごい！</div>
+    <div style="font-size:15px; margin-top:8px;" id="result-msg">全問正解！</div>
+  </div>
+</section>
+
+<!-- ===== FUN FACTS ===== -->
+<section class="section" id="facts">
+  <div class="section-title"><span>🌟</span> 英語の豆知識</div>
+
+  <div class="fun-fact">
+    <div class="icon">🍌</div>
+    <div class="content">
+      <div class="title">なぜミニオンはバナナが大好き？</div>
+      <p>映画でミニオンたちはバナナ（banana）に夢中！英語には "go bananas" という表現があって「大はしゃぎする・熱狂する」という意味があるよ。つまり "The Minions go bananas for bananas!" は「ミニオンたちはバナナに大はしゃぎ！」というダジャレになっているんだ！</p>
+    </div>
+  </div>
+
+  <div class="fun-fact">
+    <div class="icon">🗣️</div>
+    <div class="content">
+      <div class="title">ミニオン語って何語？</div>
+      <p>ミニオンたちが話す <strong class="speak" onclick="speak(this)" data-text="Minionese（ミニオン語）" style="cursor:pointer" title="タップして発音">Minionese（ミニオン語）</strong> は映画のために作られた混合言語で、英語・スペイン語・フランス語・イタリア語・ヒンディー語などが混ざっているよ！中には本物の英語単語もあって、"banana"（バナナ）や "papagena"（パパ）なんかもそう。</p>
+    </div>
+  </div>
+
+  <div class="fun-fact">
+    <div class="icon">😈</div>
+    <div class="content">
+      <div class="title">villain と hero は反対の意味！</div>
+      <p><strong class="speak" onclick="speak(this)" data-text="villain" style="cursor:pointer" title="タップして発音">villain</strong>（悪役）の反対語は <strong class="speak" onclick="speak(this)" data-text="hero" style="cursor:pointer" title="タップして発音">hero</strong>（ヒーロー）。映画でグルーは villain になりたいけど、最終的にミニオンたちとの友情がグルーをまるで hero のようにしてしまう！これがこの映画の魅力だよ。</p>
+    </div>
+  </div>
+
+  <div class="fun-fact">
+    <div class="icon">🌏</div>
+    <div class="content">
+      <div class="title">Zodiac Stone = 十二支の石！</div>
+      <p>映画の謎の道具 <strong class="speak" onclick="speak(this)" data-text="Zodiac Stone" style="cursor:pointer" title="タップして発音">Zodiac Stone</strong> は干支（えと）・十二支のこと。Zodiac は西洋の星座や中国の十二支を指す言葉だよ。映画にはたくさんの中国文化要素が登場して、チャイナタウンでの大決戦もあるよ！Chinese New Year = 中国の春節🎆</p>
+    </div>
+  </div>
+
+  <div class="fun-fact">
+    <div class="icon">📅</div>
+    <div class="content">
+      <div class="title">映画の時代設定：1970s（1970年代）</div>
+      <p>この映画の舞台は <strong>1970s（1970年代）</strong>。英語で年代の言い方：the 1970s = the seventies（70年代）。他には：the 1980s = the eighties、the 1990s = the nineties！覚えておくと便利だよ。</p>
+    </div>
+  </div>
+
+  <div class="fun-fact">
+    <div class="icon">💬</div>
+    <div class="content">
+      <div class="title">映画で使える英語フレーズ！</div>
+      <p>
+        ✅ <strong class="speak" onclick="speak(this)" data-text=""Freeze!"" style="cursor:pointer" title="タップして発音">"Freeze!"</strong> = 動くな！（警察・アクション映画でよく出てくる）<br>
+        ✅ <strong class="speak" onclick="speak(this)" data-text=""Step on it!"" style="cursor:pointer" title="タップして発音">"Step on it!"</strong> = 急いで！アクセル踏んで！<br>
+        ✅ <strong class="speak" onclick="speak(this)" data-text=""I got this."" style="cursor:pointer" title="タップして発音">"I got this."</strong> = 任せて！やった！<br>
+        ✅ <strong class="speak" onclick="speak(this)" data-text=""Party's over!"" style="cursor:pointer" title="タップして発音">"Party's over!"</strong> = もう終わりだ！お楽しみは終わり！
+      </p>
+    </div>
+  </div>
+
+</section>
+
+</main>
+
+<div id="tts-toast"></div>
+
+<script>
+// ===== TAB NAVIGATION =====
+function showSection(id, btn) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  btn.classList.add('active');
+}
+
+// ===== TEXT-TO-SPEECH =====
+let currentUtterance = null;
+let currentSpeakEl = null;
+const synth = window.speechSynthesis;
+
+function getEnglishVoice() {
+  const voices = synth.getVoices();
+  // Prefer en-US, then en-GB, then any English
+  return voices.find(v => v.lang === 'en-US') ||
+         voices.find(v => v.lang === 'en-GB') ||
+         voices.find(v => v.lang.startsWith('en')) ||
+         null;
+}
+
+function speakText(text, triggerEl) {
+  if (!synth) {
+    showToast('⚠️ このブラウザは音声読み上げに対応していません');
+    return;
+  }
+
+  // If already speaking the same element, stop
+  if (currentSpeakEl === triggerEl && synth.speaking) {
+    synth.cancel();
+    return;
+  }
+
+  // Cancel any current speech
+  synth.cancel();
+
+  // Clean text: remove emojis and extra punctuation
+  const cleanText = text
+    .replace(/["""'']/g, '')
+    .replace(/[^\x00-\x7F\s]/g, ' ')  // remove non-ASCII (emojis etc)
+    .replace(/\s+/g, ' ')
+    .trim();
+
+  if (!cleanText) return;
+
+  const utter = new SpeechSynthesisUtterance(cleanText);
+  utter.lang = 'en-US';
+  utter.rate = 0.85;   // slightly slower for learners
+  utter.pitch = 1.0;
+
+  const voice = getEnglishVoice();
+  if (voice) utter.voice = voice;
+
+  // Visual feedback
+  if (currentSpeakEl) currentSpeakEl.classList.remove('speaking');
+  currentSpeakEl = triggerEl;
+  if (triggerEl) triggerEl.classList.add('speaking');
+
+  utter.onstart = () => {
+    currentUtterance = utter;
+  };
+  utter.onend = () => {
+    if (triggerEl) triggerEl.classList.remove('speaking');
+    currentSpeakEl = null;
+    currentUtterance = null;
+  };
+  utter.onerror = () => {
+    if (triggerEl) triggerEl.classList.remove('speaking');
+    currentSpeakEl = null;
+  };
+
+  synth.speak(utter);
+  showToast('🔊 ' + (cleanText.length > 30 ? cleanText.substring(0, 30) + '…' : cleanText));
+}
+
+// Called when clicking a .speak span/element
+function speak(el) {
+  // Prefer data-text attribute, else use innerText
+  const text = el.dataset.text || el.innerText || el.textContent;
+  speakText(text, el);
+}
+
+// Called when clicking a .speak-btn button
+function speakBtn(btn, text) {
+  speakText(text, btn);
+}
+
+// Toast notification
+function showToast(msg) {
+  let toast = document.getElementById('tts-toast');
+  if (!toast) return;
+  toast.textContent = msg;
+  toast.classList.add('show');
+  clearTimeout(toast._timer);
+  toast._timer = setTimeout(() => toast.classList.remove('show'), 2200);
+}
+
+// Voices may load asynchronously
+if (synth && synth.onvoiceschanged !== undefined) {
+  synth.onvoiceschanged = () => { /* voices loaded */ };
+}
+
+// ===== READING QUIZ =====
+function checkAnswer(el, correct, feedbackId) {
+  const parent = el.closest('.question-item');
+  if (parent.querySelector('.option.correct') || parent.querySelector('.option.wrong')) return;
+  el.classList.add(correct ? 'correct' : 'wrong');
+  const fb = document.getElementById(feedbackId);
+  if (fb) {
+    fb.textContent = correct
+      ? '✅ 正解！Great job! 🎉'
+      : '❌ もう一度考えてみよう！Try again next time! 💪';
+    fb.className = 'answer-feedback show ' + (correct ? 'correct' : 'wrong');
+  }
+}
+
+// ===== QUIZ =====
+let quizCorrect = 0;
+let quizAnswered = 0;
+const TOTAL = 5;
+const quizAnswers = {
+  Q1: '✅ 正解！villain = 悪役・悪人。映画タイトル「Despicable Me（怪盗グルーの月泥棒）」の核心概念だね！',
+  Q2: '✅ 正解！Gru は三人称単数だから want → wants（sをつける）！',
+  Q3: '✅ 正解！will の後は動詞の原形をそのまま使う。to も -ing も不要！',
+  Q4: '✅ 正解！even = 〜でさえも。映画の名言テーマ文だよ！',
+  Q5: '✅ 正解！loyal = 忠実な。ミニオンたちこそ loyal の代表選手！'
+};
+const quizWrong = {
+  Q1: '❌ もう一度！villain の意味は「悪役・悪人」だよ。ヒーローじゃないよ。',
+  Q2: '❌ 注意！Gru は三人称単数だから wants（sをつける）が正しいよ。',
+  Q3: '❌ 注意！will の後は動詞の原形をそのまま使うよ。to も -ing も不要！',
+  Q4: '❌ もう一度！「〜でさえも」は even を使って Even bad guys need friends.',
+  Q5: '❌ もう一度！loyal は「忠実な」という意味。ミニオンはグルーに loyal だね！'
+};
+
+function quizAnswer(el, correct, qid) {
+  const parent = el.closest('.question-item');
+  if (parent.dataset.answered) return;
+  parent.dataset.answered = '1';
+  el.classList.add(correct ? 'correct' : 'wrong');
+  const fb = document.getElementById(qid);
+  if (fb) {
+    fb.textContent = correct ? quizAnswers[qid] : quizWrong[qid];
+    fb.className = 'answer-feedback show ' + (correct ? 'correct' : 'wrong');
+  }
+  if (correct) quizCorrect++;
+  quizAnswered++;
+  const pct = Math.round(quizAnswered / TOTAL * 100);
+  document.getElementById('score-num').textContent = quizAnswered + ' / ' + TOTAL;
+  document.getElementById('correct-num').textContent = quizCorrect;
+  document.getElementById('progress-pct').textContent = pct + '%';
+  document.getElementById('score-fill').style.width = pct + '%';
+  if (quizAnswered === TOTAL) setTimeout(showResult, 600);
+}
+
+function showResult() {
+  const banner = document.getElementById('result-banner');
+  const emoji = document.getElementById('result-emoji');
+  const title = document.getElementById('result-title');
+  const msg = document.getElementById('result-msg');
+  banner.style.display = 'block';
+  if (quizCorrect === 5) {
+    emoji.textContent='🏆'; title.textContent='満点！パーフェクト！';
+    msg.textContent='ミニオン英語マスターだ！Bello! 🍌🍌🍌';
+  } else if (quizCorrect >= 4) {
+    emoji.textContent='🌟'; title.textContent='すごい！';
+    msg.textContent=quizCorrect+'/5 正解！引き続き頑張ろう！';
+  } else if (quizCorrect >= 3) {
+    emoji.textContent='😊'; title.textContent='いいね！';
+    msg.textContent=quizCorrect+'/5 正解！もう一度復習しよう！';
+  } else {
+    emoji.textContent='💪'; title.textContent='頑張れ！';
+    msg.textContent=quizCorrect+'/5 正解。単語と文法をもう一度見直してみよう！';
+  }
+  banner.scrollIntoView({ behavior: 'smooth', block: 'center' });
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,1054 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>👑 キング・ボブ英語教室</title>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Nunito:wght@400;600;700;800&family=Noto+Sans+JP:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --yellow:#FFD700; --gold:#FFA500; --blue:#4A90D9; --dark-blue:#1B3A6B;
+    --royal:#6A0DAD; --orange:#FF8C00; --green:#4CAF50; --red:#E53935;
+    --bg:#FFF9F0; --card:#FFFFFF; --text:#2C2C2C; --light:#FFF8DC;
+  }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body {
+    font-family:'Noto Sans JP','Nunito',sans-serif;
+    background:var(--bg); color:var(--text);
+    background-image:radial-gradient(circle at 20% 20%,#FFD70020 0%,transparent 50%),
+                     radial-gradient(circle at 80% 80%,#6A0DAD15 0%,transparent 50%);
+    min-height:100vh;
+  }
+
+  /* HEADER */
+  header {
+    background:linear-gradient(135deg,#1a0a3d 0%,#6A0DAD 60%,#4A90D9 100%);
+    padding:30px 20px; text-align:center; position:relative; overflow:hidden;
+  }
+  header::before {
+    content:'👑🍌👑🍌👑🍌👑🍌👑🍌👑🍌👑🍌👑🍌👑🍌👑🍌';
+    position:absolute; top:8px; left:0; right:0;
+    font-size:16px; opacity:0.35; letter-spacing:2px; white-space:nowrap;
+  }
+  header::after {
+    content:'👑🍌👑🍌👑🍌👑🍌👑🍌👑🍌👑🍌👑🍌👑🍌👑🍌';
+    position:absolute; bottom:8px; left:0; right:0;
+    font-size:16px; opacity:0.35; letter-spacing:2px; white-space:nowrap;
+  }
+  .header-badge {
+    display:inline-block; background:var(--yellow); color:var(--dark-blue);
+    font-family:'Fredoka One',cursive; font-size:13px;
+    padding:4px 16px; border-radius:20px; margin-bottom:10px; letter-spacing:1px;
+  }
+  header h1 {
+    font-family:'Noto Sans JP',sans-serif; font-weight:900;
+    font-size:clamp(22px,5vw,44px); color:var(--yellow);
+    line-height:1.2; text-shadow:3px 3px 0 rgba(0,0,0,0.4);
+  }
+  header p { color:#C9B8F0; font-size:14px; margin-top:8px; font-weight:700; }
+  .header-emoji {
+    font-size:clamp(40px,8vw,68px); display:block; margin-bottom:8px;
+    animation:bounce 2s infinite;
+  }
+  @keyframes bounce { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-10px)} }
+
+  /* TABS */
+  .tabs {
+    display:flex; overflow-x:auto; background:#1a0a3d;
+    padding:0 16px; gap:4px; -webkit-overflow-scrolling:touch;
+  }
+  .tabs::-webkit-scrollbar { display:none; }
+  .tab-btn {
+    flex-shrink:0; background:transparent; border:none; color:#A78BCC;
+    font-family:'Noto Sans JP',sans-serif; font-size:13px; font-weight:700;
+    padding:14px 16px; cursor:pointer; border-bottom:3px solid transparent;
+    transition:all 0.2s; white-space:nowrap;
+  }
+  .tab-btn:hover { color:var(--yellow); }
+  .tab-btn.active { color:var(--yellow); border-bottom-color:var(--yellow); }
+
+  main { max-width:860px; margin:0 auto; padding:24px 16px 60px; }
+  .section { display:none; }
+  .section.active { display:block; animation:fadeIn 0.3s ease; }
+  @keyframes fadeIn { from{opacity:0;transform:translateY(8px)} to{opacity:1;transform:translateY(0)} }
+
+  .section-title {
+    font-family:'Noto Sans JP',sans-serif; font-weight:900;
+    font-size:22px; color:var(--dark-blue);
+    margin-bottom:20px; display:flex; align-items:center; gap:10px;
+  }
+  .section-title span { font-size:26px; }
+
+  .card {
+    background:var(--card); border-radius:20px; padding:22px;
+    margin-bottom:18px; box-shadow:0 4px 16px rgba(0,0,0,0.08);
+    border:2px solid #F0F0F0; transition:all 0.2s;
+  }
+  .card:hover { border-color:var(--yellow); box-shadow:0 6px 20px rgba(255,215,0,0.2); }
+
+  /* TTS */
+  .speak {
+    cursor:pointer; display:inline-flex; align-items:center; gap:4px;
+    border-radius:6px; padding:1px 4px; transition:background 0.15s,transform 0.1s;
+  }
+  .speak:hover { background:rgba(255,215,0,0.28); }
+  .speak:active { transform:scale(0.95); }
+  .speak.speaking { background:rgba(106,13,173,0.15); animation:speakPulse 0.6s infinite alternate; }
+  @keyframes speakPulse {
+    from{background:rgba(106,13,173,0.10)} to{background:rgba(106,13,173,0.28)}
+  }
+  .speak::after { content:'🔊'; font-size:12px; opacity:0; transition:opacity 0.15s; pointer-events:none; }
+  .speak:hover::after,.speak.speaking::after { opacity:1; }
+  .speak-btn {
+    display:inline-flex; align-items:center; gap:5px;
+    background:var(--yellow); color:var(--dark-blue);
+    border:none; border-radius:20px; padding:4px 12px;
+    font-size:13px; font-weight:700; cursor:pointer;
+    font-family:'Noto Sans JP',sans-serif; transition:all 0.15s; margin-top:6px;
+  }
+  .speak-btn:hover { background:var(--gold); color:white; }
+  .speak-btn.speaking { background:var(--royal); color:white; animation:speakPulse 0.6s infinite alternate; }
+  .tts-tip {
+    background:linear-gradient(135deg,#1a0a3d,#6A0DAD);
+    color:white; border-radius:14px; padding:12px 16px;
+    margin-bottom:20px; font-size:13px; font-weight:600;
+    display:flex; align-items:center; gap:10px;
+  }
+  #tts-toast {
+    position:fixed; bottom:24px; left:50%;
+    transform:translateX(-50%) translateY(80px);
+    background:var(--dark-blue); color:white;
+    padding:10px 20px; border-radius:30px;
+    font-size:13px; font-weight:700; opacity:0;
+    transition:all 0.3s; z-index:9999;
+    pointer-events:none; white-space:nowrap;
+  }
+  #tts-toast.show { opacity:1; transform:translateX(-50%) translateY(0); }
+
+  /* VOCAB */
+  .vocab-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(260px,1fr)); gap:16px; }
+  .vocab-card {
+    background:linear-gradient(135deg,#FFF8DC,#FFF);
+    border-radius:16px; padding:18px;
+    border-left:5px solid var(--yellow);
+    box-shadow:0 3px 12px rgba(0,0,0,0.07); transition:transform 0.2s;
+  }
+  .vocab-card:hover { transform:translateY(-3px); }
+  .vocab-word { font-family:'Fredoka One',cursive; font-size:22px; color:var(--dark-blue); }
+  .vocab-phonetic { color:var(--orange); font-size:13px; font-weight:600; margin:2px 0 6px; }
+  .vocab-pos {
+    display:inline-block; background:var(--royal); color:white;
+    font-size:11px; font-weight:700; padding:2px 8px;
+    border-radius:8px; margin-bottom:6px; text-transform:uppercase;
+  }
+  .vocab-ja { font-size:16px; font-weight:700; color:var(--dark-blue); margin:4px 0; }
+  .vocab-en { font-size:13px; color:#666; font-style:italic; }
+  .vocab-example {
+    margin-top:10px; background:#F3EEFF; border-radius:10px; padding:10px 12px; font-size:13px;
+  }
+  .vocab-example .en { color:var(--dark-blue); font-weight:600; }
+  .vocab-example .ja { color:#888; margin-top:2px; }
+
+  /* GRAMMAR */
+  .grammar-box {
+    background:linear-gradient(135deg,#F0E8FF,#FFF);
+    border-radius:16px; padding:20px; margin-bottom:16px;
+    border-left:5px solid var(--royal);
+  }
+  .grammar-title { font-weight:900; font-size:17px; color:var(--royal); margin-bottom:10px; }
+  .grammar-rule {
+    background:var(--dark-blue); color:var(--yellow);
+    border-radius:10px; padding:12px 16px; font-size:14px;
+    font-weight:700; margin-bottom:12px;
+  }
+  .grammar-example {
+    background:white; border-radius:10px; padding:12px;
+    margin-bottom:8px; border:1.5px solid #DDD0FF;
+  }
+  .grammar-example .original { font-size:15px; font-weight:700; color:var(--dark-blue); margin-bottom:4px; line-height:1.6; }
+  .highlight { background:#FFE135; padding:1px 5px; border-radius:4px; }
+  .highlight-green { background:#D0FFD8; padding:1px 5px; border-radius:4px; }
+  .highlight-blue { background:#D0EEFF; padding:1px 5px; border-radius:4px; }
+  .grammar-example .analysis { font-size:13px; color:#888; margin-bottom:4px; }
+  .grammar-example .translation { font-size:13px; color:var(--dark-blue); font-weight:600; }
+
+  /* SENTENCES */
+  .sentence-prompt {
+    background:linear-gradient(135deg,#1a0a3d,#6A0DAD);
+    color:white; border-radius:16px; padding:20px; margin-bottom:20px; text-align:center;
+  }
+  .sentence-prompt .prompt-word { font-family:'Fredoka One',cursive; font-size:30px; color:var(--yellow); }
+  .sentence-examples { display:grid; gap:12px; }
+  .sentence-item {
+    background:white; border-radius:14px; padding:16px;
+    border:2px solid #F0F0F0; display:flex; gap:12px; align-items:flex-start;
+  }
+  .sentence-num {
+    flex-shrink:0; width:32px; height:32px; background:var(--yellow);
+    color:var(--dark-blue); border-radius:50%;
+    display:flex; align-items:center; justify-content:center;
+    font-family:'Fredoka One',cursive; font-size:16px;
+  }
+  .sentence-content .en { font-weight:700; color:var(--dark-blue); font-size:15px; margin-bottom:4px; }
+  .sentence-content .ja { font-size:13px; color:#888; }
+  .sentence-content .tip {
+    display:inline-block; background:#F0EEFF; color:var(--royal);
+    font-size:12px; padding:2px 8px; border-radius:6px; margin-top:4px; font-weight:600;
+  }
+
+  /* READING */
+  .story-box {
+    background:white; border-radius:16px; padding:20px 22px;
+    border:2px solid var(--yellow); margin-bottom:20px;
+  }
+  /* Each paragraph as a tap-to-read card */
+  .story-para {
+    cursor:pointer;
+    border-radius:12px;
+    padding:14px 16px;
+    margin-bottom:12px;
+    background:#FAFAFA;
+    border:2px solid #EEE;
+    font-size:15px;
+    line-height:1.9;
+    transition:all 0.15s;
+    position:relative;
+  }
+  .story-para:last-child { margin-bottom:0; }
+  .story-para:hover { border-color:var(--yellow); background:#FFFBEA; }
+  .story-para.speaking { border-color:var(--royal); background:#F3EEFF; animation:speakPulse 0.6s infinite alternate; }
+  .story-para .para-label {
+    font-size:11px; font-weight:700; color:var(--royal);
+    margin-bottom:6px; display:flex; align-items:center; gap:4px;
+  }
+  .story-key {
+    background:#FFE135; border-radius:4px;
+    padding:1px 5px; font-weight:700; color:var(--dark-blue);
+    font-size:14px;
+  }
+
+  .question-list { display:grid; gap:16px; }
+  .question-item { background:white; border-radius:14px; padding:18px; border:2px solid #EEE; }
+  .question-item .q { font-weight:800; color:var(--dark-blue); font-size:15px; margin-bottom:12px; }
+  .options { display:grid; gap:8px; }
+  .option {
+    background:#FFF8DC; border:2px solid #FFE88A; border-radius:10px;
+    padding:10px 14px; cursor:pointer; font-size:14px; font-weight:600;
+    transition:all 0.15s; display:flex; align-items:center; gap:10px;
+  }
+  .option:hover { background:var(--yellow); border-color:var(--gold); }
+  .option.correct { background:#D4F8DA!important; border-color:var(--green)!important; color:#1B6B28; }
+  .option.wrong   { background:#FFD4D4!important; border-color:var(--red)!important;   color:#8B0000; }
+  .option-letter {
+    flex-shrink:0; width:26px; height:26px; background:var(--dark-blue);
+    color:white; border-radius:50%; display:flex; align-items:center;
+    justify-content:center; font-family:'Fredoka One',cursive; font-size:14px;
+  }
+  .answer-feedback {
+    display:none; margin-top:10px; padding:10px 14px;
+    border-radius:10px; font-size:13px; font-weight:700;
+  }
+  .answer-feedback.show { display:block; }
+  .answer-feedback.correct { background:#D4F8DA; color:#1B6B28; }
+  .answer-feedback.wrong   { background:#FFD4D4; color:#8B0000; }
+
+  /* QUIZ */
+  #quiz-score {
+    background:linear-gradient(135deg,#1a0a3d,#6A0DAD);
+    color:white; border-radius:16px; padding:16px 20px;
+    margin-bottom:20px; display:flex; align-items:center; justify-content:space-between;
+  }
+  #quiz-score .label { font-size:13px; color:#C9B8F0; }
+  #quiz-score .number { font-family:'Fredoka One',cursive; font-size:36px; color:var(--yellow); }
+  .score-bar { background:#EEE; border-radius:20px; height:12px; margin-top:6px; overflow:hidden; }
+  .score-fill {
+    height:100%; background:linear-gradient(90deg,var(--green),#8BC34A);
+    border-radius:20px; transition:width 0.5s ease;
+  }
+  .score-display {
+    display:flex; justify-content:space-between; align-items:center;
+    font-weight:700; font-size:14px; color:var(--dark-blue); margin-bottom:4px;
+  }
+
+  /* FUN FACTS */
+  .fun-fact {
+    background:linear-gradient(135deg,#FFF9E6,#FFFDF5);
+    border-radius:16px; padding:18px; margin-bottom:14px;
+    border:2px dashed var(--yellow); display:flex; gap:14px; align-items:flex-start;
+  }
+  .fun-fact .icon { font-size:28px; flex-shrink:0; }
+  .fun-fact .content .title { font-weight:800; color:var(--dark-blue); font-size:15px; }
+  .fun-fact .content p { font-size:14px; color:#555; margin-top:4px; line-height:1.8; }
+
+  @media(max-width:480px) {
+    .vocab-grid { grid-template-columns:1fr; }
+    .tab-btn { font-size:12px; padding:12px 10px; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <span class="header-emoji">👑</span>
+  <div class="header-badge">🍌 KING BOB ENGLISH CLASS 👑</div>
+  <h1>キング・ボブの英語大冒険！</h1>
+  <p>「ミニオンズ（2015）」King Bob シーン × 英語学習教材</p>
+</header>
+
+<nav class="tabs">
+  <button class="tab-btn active" onclick="showSection('vocab',this)">📚 単語</button>
+  <button class="tab-btn" onclick="showSection('grammar',this)">📝 文法</button>
+  <button class="tab-btn" onclick="showSection('sentences',this)">✏️ 作文</button>
+  <button class="tab-btn" onclick="showSection('reading',this)">📖 読解</button>
+  <button class="tab-btn" onclick="showSection('quiz',this)">🎯 クイズ</button>
+  <button class="tab-btn" onclick="showSection('facts',this)">🌟 豆知識</button>
+</nav>
+
+<main>
+
+<!-- ===== VOCABULARY ===== -->
+<section class="section active" id="vocab">
+  <div class="section-title"><span>📚</span> 映画の単語リスト</div>
+  <div class="tts-tip">🔊 <span>英語の単語・例文をタップすると発音が聞けるよ！</span></div>
+
+  <div class="card" style="background:linear-gradient(135deg,#1a0a3d,#6A0DAD);color:white;margin-bottom:24px;">
+    <div style="font-size:14px;opacity:0.8;margin-bottom:4px;">今回の学習目標</div>
+    <div style="font-size:16px;font-weight:800;">King Bob シーンの重要英単語を <span style="color:#FFD700;font-size:22px;">12</span> 個マスターしよう！</div>
+  </div>
+
+  <div class="vocab-grid">
+
+    <div class="vocab-card">
+      <div class="vocab-word"><span class="speak" onclick="speak(this)">crown</span></div>
+      <div class="vocab-phonetic">/ kraʊn /</div>
+      <div><span class="vocab-pos">noun / verb</span></div>
+      <div class="vocab-ja">王冠・戴冠する</div>
+      <div class="vocab-en">a royal headpiece; to make someone king</div>
+      <div class="vocab-example">
+        <div class="en"><span class="speak" onclick="speak(this)">Bob was crowned the new king.</span></div>
+        <div class="ja">ボブは新しい王に戴冠された。</div>
+      </div>
+    </div>
+
+    <div class="vocab-card">
+      <div class="vocab-word"><span class="speak" onclick="speak(this)">king</span></div>
+      <div class="vocab-phonetic">/ kɪŋ /</div>
+      <div><span class="vocab-pos">noun</span></div>
+      <div class="vocab-ja">王様</div>
+      <div class="vocab-en">the male ruler of a country</div>
+      <div class="vocab-example">
+        <div class="en"><span class="speak" onclick="speak(this)">Bob is the new King of England!</span></div>
+        <div class="ja">ボブはイングランドの新しい王様だ！</div>
+      </div>
+    </div>
+
+    <div class="vocab-card">
+      <div class="vocab-word"><span class="speak" onclick="speak(this)">palace</span></div>
+      <div class="vocab-phonetic">/ ˈpæləs /</div>
+      <div><span class="vocab-pos">noun</span></div>
+      <div class="vocab-ja">宮殿</div>
+      <div class="vocab-en">the big home of a king or queen</div>
+      <div class="vocab-example">
+        <div class="en"><span class="speak" onclick="speak(this)">Bob lives in a big palace.</span></div>
+        <div class="ja">ボブは大きな宮殿に住んでいる。</div>
+      </div>
+    </div>
+
+    <div class="vocab-card">
+      <div class="vocab-word"><span class="speak" onclick="speak(this)">sword</span></div>
+      <div class="vocab-phonetic">/ sɔːrd /</div>
+      <div><span class="vocab-pos">noun</span></div>
+      <div class="vocab-ja">剣・刀</div>
+      <div class="vocab-en">a long sharp weapon used for fighting</div>
+      <div class="vocab-example">
+        <div class="en"><span class="speak" onclick="speak(this)">Bob pulled the sword from the stone.</span></div>
+        <div class="ja">ボブは石から剣を引き抜いた。</div>
+      </div>
+    </div>
+
+    <div class="vocab-card">
+      <div class="vocab-word"><span class="speak" onclick="speak(this)">stone</span></div>
+      <div class="vocab-phonetic">/ stoʊn /</div>
+      <div><span class="vocab-pos">noun</span></div>
+      <div class="vocab-ja">石</div>
+      <div class="vocab-en">a hard piece of rock</div>
+      <div class="vocab-example">
+        <div class="en"><span class="speak" onclick="speak(this)">The sword was stuck in a stone.</span></div>
+        <div class="ja">剣は石に刺さっていた。</div>
+      </div>
+    </div>
+
+    <div class="vocab-card">
+      <div class="vocab-word"><span class="speak" onclick="speak(this)">royal</span></div>
+      <div class="vocab-phonetic">/ ˈrɔɪəl /</div>
+      <div><span class="vocab-pos">adjective</span></div>
+      <div class="vocab-ja">王室の・王族の</div>
+      <div class="vocab-en">belonging to the king or queen</div>
+      <div class="vocab-example">
+        <div class="en"><span class="speak" onclick="speak(this)">Bob wore a royal costume.</span></div>
+        <div class="ja">ボブは王室の衣装を着た。</div>
+      </div>
+    </div>
+
+    <div class="vocab-card">
+      <div class="vocab-word"><span class="speak" onclick="speak(this)">guard</span></div>
+      <div class="vocab-phonetic">/ ɡɑːrd /</div>
+      <div><span class="vocab-pos">noun</span></div>
+      <div class="vocab-ja">衛兵・警備員</div>
+      <div class="vocab-en">a person who protects a place or person</div>
+      <div class="vocab-example">
+        <div class="en"><span class="speak" onclick="speak(this)">The guards wore Minion costumes.</span></div>
+        <div class="ja">衛兵たちはミニオンの衣装を着た。</div>
+      </div>
+    </div>
+
+    <div class="vocab-card">
+      <div class="vocab-word"><span class="speak" onclick="speak(this)">speech</span></div>
+      <div class="vocab-phonetic">/ spiːtʃ /</div>
+      <div><span class="vocab-pos">noun</span></div>
+      <div class="vocab-ja">演説・スピーチ</div>
+      <div class="vocab-en">a talk given in front of many people</div>
+      <div class="vocab-example">
+        <div class="en"><span class="speak" onclick="speak(this)">King Bob gave a speech on the balcony.</span></div>
+        <div class="ja">キング・ボブはバルコニーで演説した。</div>
+      </div>
+    </div>
+
+    <div class="vocab-card">
+      <div class="vocab-word"><span class="speak" onclick="speak(this)">legend</span></div>
+      <div class="vocab-phonetic">/ ˈledʒənd /</div>
+      <div><span class="vocab-pos">noun</span></div>
+      <div class="vocab-ja">伝説</div>
+      <div class="vocab-en">an old story that may or may not be true</div>
+      <div class="vocab-example">
+        <div class="en"><span class="speak" onclick="speak(this)">It is a famous legend about a sword.</span></div>
+        <div class="ja">それは剣についての有名な伝説だ。</div>
+      </div>
+    </div>
+
+    <div class="vocab-card">
+      <div class="vocab-word"><span class="speak" onclick="speak(this)">steal</span></div>
+      <div class="vocab-phonetic">/ stiːl /</div>
+      <div><span class="vocab-pos">verb</span></div>
+      <div class="vocab-ja">盗む</div>
+      <div class="vocab-en">to take something that is not yours</div>
+      <div class="vocab-example">
+        <div class="en"><span class="speak" onclick="speak(this)">Scarlet wanted to steal the crown.</span></div>
+        <div class="ja">スカーレットは王冠を盗もうとした。</div>
+      </div>
+    </div>
+
+    <div class="vocab-card">
+      <div class="vocab-word"><span class="speak" onclick="speak(this)">balcony</span></div>
+      <div class="vocab-phonetic">/ ˈbælkəni /</div>
+      <div><span class="vocab-pos">noun</span></div>
+      <div class="vocab-ja">バルコニー・ベランダ</div>
+      <div class="vocab-en">a platform on the outside of a building</div>
+      <div class="vocab-example">
+        <div class="en"><span class="speak" onclick="speak(this)">Bob stood on the balcony and waved.</span></div>
+        <div class="ja">ボブはバルコニーに立って手を振った。</div>
+      </div>
+    </div>
+
+    <div class="vocab-card">
+      <div class="vocab-word"><span class="speak" onclick="speak(this)">dream</span></div>
+      <div class="vocab-phonetic">/ driːm /</div>
+      <div><span class="vocab-pos">noun</span></div>
+      <div class="vocab-ja">夢・夢想</div>
+      <div class="vocab-en">something you really want to do or have</div>
+      <div class="vocab-example">
+        <div class="en"><span class="speak" onclick="speak(this)">Scarlet said, "You stole my dream!"</span></div>
+        <div class="ja">スカーレットは「夢を盗んだ！」と言った。</div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ===== GRAMMAR ===== -->
+<section class="section" id="grammar">
+  <div class="section-title"><span>📝</span> 文法ポイント</div>
+  <div class="tts-tip">🔊 <span>英文をタップして発音を確認しよう！</span></div>
+
+  <!-- Grammar 1 -->
+  <div class="grammar-box">
+    <div class="grammar-title">🟡 文法①：want to + 動詞（〜したい）</div>
+    <div class="grammar-rule">主語 + want(s) to + 動詞の原形</div>
+    <div class="grammar-example">
+      <div class="original">
+        <span class="speak" onclick="speak(this)" data-text="Scarlet wants to be Queen of England.">Scarlet <span class="highlight">wants to be</span> Queen of England.</span>
+      </div>
+      <div class="analysis">🔍 wants to be = 〜になりたい（三人称単数なのでwants）</div>
+      <div class="translation">📌 スカーレットはイングランドの女王になりたい。</div>
+    </div>
+    <div class="grammar-example">
+      <div class="original">
+        <span class="speak" onclick="speak(this)" data-text="Bob wants to hug all the guards.">Bob <span class="highlight">wants to hug</span> all the guards.</span>
+      </div>
+      <div class="analysis">🔍 wants to hug = 〜を抱きしめたい</div>
+      <div class="translation">📌 ボブはすべての衛兵を抱きしめたい。</div>
+    </div>
+  </div>
+
+  <!-- Grammar 2 -->
+  <div class="grammar-box">
+    <div class="grammar-title">🔵 文法②：can + 動詞（〜できる）</div>
+    <div class="grammar-rule">主語 + can + 動詞の原形（能力・可能性）</div>
+    <div class="grammar-example">
+      <div class="original">
+        <span class="speak" onclick="speak(this)" data-text="Bob can be the king of England!">Bob <span class="highlight">can be</span> the king of England!</span>
+      </div>
+      <div class="analysis">🔍 can be = 〜になれる；can の後は必ず動詞の原形</div>
+      <div class="translation">📌 ボブはイングランドの王になれる！</div>
+    </div>
+    <div class="grammar-example">
+      <div class="original">
+        <span class="speak" onclick="speak(this)" data-text="Minions can make anyone smile.">Minions <span class="highlight">can make</span> anyone smile.</span>
+      </div>
+      <div class="analysis">🔍 can make = 〜させることができる；make + 人 + 動詞原形</div>
+      <div class="translation">📌 ミニオンは誰でも笑顔にすることができる。</div>
+    </div>
+  </div>
+
+  <!-- Grammar 3 -->
+  <div class="grammar-box">
+    <div class="grammar-title">🟢 文法③：be going to + 動詞（〜するつもり・〜する予定）</div>
+    <div class="grammar-rule">主語 + is / am / are + going to + 動詞の原形</div>
+    <div class="grammar-example">
+      <div class="original">
+        <span class="speak" onclick="speak(this)" data-text="Scarlet is going to be crowned Queen of England.">Scarlet <span class="highlight">is going to be</span> crowned Queen of England.</span>
+      </div>
+      <div class="analysis">🔍 is going to be = 〜になる予定；will と同じ意味でよく使われる</div>
+      <div class="translation">📌 スカーレットはイングランドの女王に戴冠される予定だ。</div>
+    </div>
+    <div class="grammar-example">
+      <div class="original">
+        <span class="speak" onclick="speak(this)" data-text="I am going to watch the Minions movie tonight.">I <span class="highlight">am going to watch</span> the Minions movie tonight.</span>
+      </div>
+      <div class="analysis">🔍 am going to watch = 見る予定だ</div>
+      <div class="translation">📌 今夜ミニオンの映画を見る予定だ。</div>
+    </div>
+  </div>
+
+  <!-- Grammar 4 -->
+  <div class="grammar-box">
+    <div class="grammar-title">🔴 文法④：ask + 人 + to + 動詞（人に〜するようお願いする）</div>
+    <div class="grammar-rule">主語 + ask(s) + 人 + to + 動詞の原形</div>
+    <div class="grammar-example">
+      <div class="original">
+        <span class="speak" onclick="speak(this)" data-text="Bob asked the guards to wear Minion costumes.">Bob <span class="highlight">asked the guards to wear</span> Minion costumes.</span>
+      </div>
+      <div class="analysis">🔍 asked + 人(guards) + to wear = 着るようにお願いした</div>
+      <div class="translation">📌 ボブは衛兵たちにミニオンの衣装を着るようにお願いした。</div>
+    </div>
+    <div class="grammar-example">
+      <div class="original">
+        <span class="speak" onclick="speak(this)" data-text="My teacher asked me to read aloud.">My teacher <span class="highlight">asked me to read</span> aloud.</span>
+      </div>
+      <div class="analysis">🔍 asked + 人(me) + to read = 読むようにお願いした</div>
+      <div class="translation">📌 先生は私に声に出して読むよう頼んだ。</div>
+    </div>
+  </div>
+
+  <!-- Grammar 5 -->
+  <div class="grammar-box">
+    <div class="grammar-title">🟠 文法⑤：so + 形容詞 + that（とても〜なので…だ）</div>
+    <div class="grammar-rule">so + 形容詞 + that + 文（結果を表す）</div>
+    <div class="grammar-example">
+      <div class="original">
+        <span class="speak" onclick="speak(this)" data-text="The crowd was so happy that they cheered for Bob.">The crowd was <span class="highlight">so happy that</span> they cheered for Bob.</span>
+      </div>
+      <div class="analysis">🔍 so happy that = とても嬉しかったので；that 以下が結果</div>
+      <div class="translation">📌 群衆はとても嬉しかったのでボブに歓声を上げた。</div>
+    </div>
+    <div class="grammar-example">
+      <div class="original">
+        <span class="speak" onclick="speak(this)" data-text="Bob was so scared that he closed the door.">Bob was <span class="highlight">so scared that</span> he closed the door.</span>
+      </div>
+      <div class="analysis">🔍 so scared that = とても怖かったので（衛兵を見て）</div>
+      <div class="translation">📌 ボブはとても怖かったのでドアを閉めた。</div>
+    </div>
+  </div>
+
+</section>
+
+<!-- ===== SENTENCES ===== -->
+<section class="section" id="sentences">
+  <div class="section-title"><span>✏️</span> 英作文練習</div>
+  <div class="tts-tip">🔊 <span>「🔊 発音を聞く」ボタンをタップしよう！</span></div>
+
+  <div class="card" style="background:linear-gradient(135deg,#FFF8DC,#FFF);margin-bottom:20px;">
+    <div style="font-weight:800;color:var(--dark-blue);margin-bottom:8px;font-size:16px;">👑 作文のコツ</div>
+    <div style="font-size:14px;color:#555;line-height:1.9;">
+      太字の部分を自分の言葉に入れ替えてみよう！<br>
+      🌟 映画のセリフを真似して大きな声で言ってみよう！
+    </div>
+  </div>
+
+  <!-- want to -->
+  <div class="sentence-prompt">
+    <div style="font-size:14px;opacity:0.8;margin-bottom:4px;">文型</div>
+    <div class="prompt-word">want to</div>
+    <div style="font-size:13px;opacity:0.8;margin-top:4px;">「〜したい」</div>
+  </div>
+  <div class="sentence-examples">
+    <div class="sentence-item">
+      <div class="sentence-num">1</div>
+      <div class="sentence-content">
+        <div class="en">Bob <strong>wants to</strong> hug the guards.</div>
+        <div class="ja">ボブは衛兵を抱きしめたい。</div>
+        <button class="speak-btn" onclick="speakBtn(this,'Bob wants to hug the guards.')">🔊 発音を聞く</button>
+        <div class="tip">💡 I want to ___ で「私は〜したい」</div>
+      </div>
+    </div>
+    <div class="sentence-item">
+      <div class="sentence-num">2</div>
+      <div class="sentence-content">
+        <div class="en">I <strong>want to</strong> eat a banana.</div>
+        <div class="ja">私はバナナを食べたい。</div>
+        <button class="speak-btn" onclick="speakBtn(this,'I want to eat a banana.')">🔊 発音を聞く</button>
+        <div class="tip">✨ want to の後は動詞の原形！</div>
+      </div>
+    </div>
+    <div class="sentence-item">
+      <div class="sentence-num">3</div>
+      <div class="sentence-content">
+        <div class="en">Scarlet <strong>wants to</strong> be a queen.</div>
+        <div class="ja">スカーレットは女王になりたい。</div>
+        <button class="speak-btn" onclick="speakBtn(this,'Scarlet wants to be a queen.')">🔊 発音を聞く</button>
+        <div class="tip">⚠️ 三人称（he/she/it）は wants（sをつける）</div>
+      </div>
+    </div>
+  </div>
+
+  <br>
+
+  <!-- can -->
+  <div class="sentence-prompt">
+    <div style="font-size:14px;opacity:0.8;margin-bottom:4px;">文型</div>
+    <div class="prompt-word">can</div>
+    <div style="font-size:13px;opacity:0.8;margin-top:4px;">「〜できる」</div>
+  </div>
+  <div class="sentence-examples">
+    <div class="sentence-item">
+      <div class="sentence-num">1</div>
+      <div class="sentence-content">
+        <div class="en">Bob <strong>can</strong> pull the sword!</div>
+        <div class="ja">ボブは剣を引き抜ける！</div>
+        <button class="speak-btn" onclick="speakBtn(this,'Bob can pull the sword!')">🔊 発音を聞く</button>
+        <div class="tip">💡 can の後は必ず動詞の原形！</div>
+      </div>
+    </div>
+    <div class="sentence-item">
+      <div class="sentence-num">2</div>
+      <div class="sentence-content">
+        <div class="en">I <strong>can</strong> speak a little English.</div>
+        <div class="ja">私は少し英語が話せる。</div>
+        <button class="speak-btn" onclick="speakBtn(this,'I can speak a little English.')">🔊 発音を聞く</button>
+        <div class="tip">✨ can は主語が誰でも形が変わらないよ</div>
+      </div>
+    </div>
+  </div>
+
+  <br>
+
+  <!-- ask ... to -->
+  <div class="sentence-prompt">
+    <div style="font-size:14px;opacity:0.8;margin-bottom:4px;">文型</div>
+    <div class="prompt-word">ask ... to</div>
+    <div style="font-size:13px;opacity:0.8;margin-top:4px;">「〜するようにお願いする」</div>
+  </div>
+  <div class="sentence-examples">
+    <div class="sentence-item">
+      <div class="sentence-num">1</div>
+      <div class="sentence-content">
+        <div class="en">Bob <strong>asked</strong> the guards <strong>to</strong> wear Minion costumes.</div>
+        <div class="ja">ボブは衛兵にミニオンの衣装を着るようお願いした。</div>
+        <button class="speak-btn" onclick="speakBtn(this,'Bob asked the guards to wear Minion costumes.')">🔊 発音を聞く</button>
+        <div class="tip">💡 ask + 人 + to + 動詞原形</div>
+      </div>
+    </div>
+    <div class="sentence-item">
+      <div class="sentence-num">2</div>
+      <div class="sentence-content">
+        <div class="en">Mom <strong>asked</strong> me <strong>to</strong> clean my room.</div>
+        <div class="ja">お母さんは私に部屋をきれいにするよう頼んだ。</div>
+        <button class="speak-btn" onclick="speakBtn(this,'Mom asked me to clean my room.')">🔊 発音を聞く</button>
+        <div class="tip">✨ 日常でよく使う便利な文型！</div>
+      </div>
+    </div>
+  </div>
+
+</section>
+
+<!-- ===== READING ===== -->
+<section class="section" id="reading">
+  <div class="section-title"><span>📖</span> 読解問題</div>
+  <div class="tts-tip">🔊 <span>各段落のカードをタップすると音読してくれるよ！</span></div>
+
+  <div class="card" style="background:linear-gradient(135deg,#1a0a3d,#6A0DAD);color:white;margin-bottom:20px;">
+    <div style="font-size:13px;opacity:0.8;margin-bottom:4px;">📖 読み物</div>
+    <div style="font-size:15px;font-weight:800;">物語を読んで、下の5問に答えよう！</div>
+  </div>
+
+  <div class="story-box">
+
+    <div class="story-para" onclick="speakPara(this, 'Three Minions go to London. Their names are Kevin, Stuart, and Bob. They want to find a big villain to work for. Their boss is Scarlet Overkill. She wants them to steal the royal crown.')">
+      <div class="para-label">🔊 タップして音読</div>
+      Three Minions go to London. Their names are <span class="story-key">Kevin</span>, <span class="story-key">Stuart</span>, and <span class="story-key">Bob</span>. They want to find a big villain to work for. Their boss is <span class="story-key">Scarlet Overkill</span>. She wants them to steal the royal crown.
+    </div>
+
+    <div class="story-para" onclick="speakPara(this, 'At the Tower of London, Bob sees a sword in a stone. He pulls it out by accident! An old legend says: the person who pulls the sword becomes king. So now Bob is the King of England!')">
+      <div class="para-label">🔊 タップして音読</div>
+      At the Tower of London, Bob sees a <span class="story-key">sword in a stone</span>. He pulls it out by accident! An old legend says: the person who pulls the sword becomes king. So now Bob is the <span class="story-key">King of England</span>!
+    </div>
+
+    <div class="story-para" onclick="speakPara(this, 'Bob goes to Buckingham Palace in a big car. He sees the royal guards. They look very tall and scary. Bob is scared, so he asks them to wear Minion costumes. Then he hugs each one and says: Buddies!')">
+      <div class="para-label">🔊 タップして音読</div>
+      Bob goes to <span class="story-key">Buckingham Palace</span> in a big car. He sees the royal guards. They look very tall and scary. Bob is scared, so he asks them to wear <span class="story-key">Minion costumes</span>. Then he hugs each one and says: <em>"Buddies!"</em>
+    </div>
+
+    <div class="story-para" onclick="speakPara(this, 'King Bob goes to the balcony of the palace. Many people are waiting below. Bob gives a speech, but he speaks only in Minionese! Nobody understands, but everyone cheers when he shouts: KING BOB!')">
+      <div class="para-label">🔊 タップして音読</div>
+      King Bob goes to the <span class="story-key">balcony</span> of the palace. Many people are waiting below. Bob gives a speech, but he speaks only in <span class="story-key">Minionese</span>! Nobody understands, but everyone cheers when he shouts: <em>"KING BOB!"</em>
+    </div>
+
+    <div class="story-para" onclick="speakPara(this, 'Bob uses his power to make Scarlet Overkill the new queen. But Scarlet is very angry! She says: You stole my dream! She wanted to conquer England herself.')">
+      <div class="para-label">🔊 タップして音読</div>
+      Bob uses his power to make <span class="story-key">Scarlet Overkill</span> the new queen. But Scarlet is very angry! She says: <em>"You stole my dream!"</em> She wanted to conquer England herself.
+    </div>
+
+  </div>
+
+  <div class="section-title" style="font-size:20px;margin-top:10px;"><span>❓</span> 読解問題</div>
+  <div class="question-list">
+
+    <div class="question-item">
+      <div class="q">Q1. Where do the three Minions go?</div>
+      <div class="options">
+        <div class="option" onclick="checkAnswer(this,false,'A1')"><div class="option-letter">A</div><div>They go to Paris.</div></div>
+        <div class="option" onclick="checkAnswer(this,true,'A1')"><div class="option-letter">B</div><div>They go to London.</div></div>
+        <div class="option" onclick="checkAnswer(this,false,'A1')"><div class="option-letter">C</div><div>They go to Tokyo.</div></div>
+        <div class="option" onclick="checkAnswer(this,false,'A1')"><div class="option-letter">D</div><div>They go to New York.</div></div>
+      </div>
+      <div class="answer-feedback" id="A1">✅ 正解！3人のミニオンはロンドンへ行ったよ。</div>
+    </div>
+
+    <div class="question-item">
+      <div class="q">Q2. How does Bob become king?</div>
+      <div class="options">
+        <div class="option" onclick="checkAnswer(this,false,'A2')"><div class="option-letter">A</div><div>He wins a fight.</div></div>
+        <div class="option" onclick="checkAnswer(this,false,'A2')"><div class="option-letter">B</div><div>He is chosen by people.</div></div>
+        <div class="option" onclick="checkAnswer(this,true,'A2')"><div class="option-letter">C</div><div>He pulls a sword from a stone.</div></div>
+        <div class="option" onclick="checkAnswer(this,false,'A2')"><div class="option-letter">D</div><div>He steals the crown.</div></div>
+      </div>
+      <div class="answer-feedback" id="A2">✅ 正解！ボブは石から剣を引き抜いて王になったんだ！</div>
+    </div>
+
+    <div class="question-item">
+      <div class="q">Q3. What do the guards wear for Bob?</div>
+      <div class="options">
+        <div class="option" onclick="checkAnswer(this,false,'A3')"><div class="option-letter">A</div><div>Yellow hats.</div></div>
+        <div class="option" onclick="checkAnswer(this,false,'A3')"><div class="option-letter">B</div><div>Banana suits.</div></div>
+        <div class="option" onclick="checkAnswer(this,true,'A3')"><div class="option-letter">C</div><div>Minion costumes.</div></div>
+        <div class="option" onclick="checkAnswer(this,false,'A3')"><div class="option-letter">D</div><div>Royal uniforms.</div></div>
+      </div>
+      <div class="answer-feedback" id="A3">✅ 正解！ボブに頼まれた衛兵たちはミニオンの衣装を着たよ！</div>
+    </div>
+
+    <div class="question-item">
+      <div class="q">Q4. What does Bob shout on the balcony?</div>
+      <div class="options">
+        <div class="option" onclick="checkAnswer(this,false,'A4')"><div class="option-letter">A</div><div>"Hello, England!"</div></div>
+        <div class="option" onclick="checkAnswer(this,false,'A4')"><div class="option-letter">B</div><div>"I love bananas!"</div></div>
+        <div class="option" onclick="checkAnswer(this,true,'A4')"><div class="option-letter">C</div><div>"KING BOB!"</div></div>
+        <div class="option" onclick="checkAnswer(this,false,'A4')"><div class="option-letter">D</div><div>"Long live Scarlet!"</div></div>
+      </div>
+      <div class="answer-feedback" id="A4">✅ 正解！ボブは「KING BOB！」と叫んで群衆が大盛り上がり！</div>
+    </div>
+
+    <div class="question-item">
+      <div class="q">Q5. Why is Scarlet angry at the end?</div>
+      <div class="options">
+        <div class="option" onclick="checkAnswer(this,false,'A5')"><div class="option-letter">A</div><div>Because she lost her banana.</div></div>
+        <div class="option" onclick="checkAnswer(this,true,'A5')"><div class="option-letter">B</div><div>Because the Minions stole her dream.</div></div>
+        <div class="option" onclick="checkAnswer(this,false,'A5')"><div class="option-letter">C</div><div>Because Bob ate her cake.</div></div>
+        <div class="option" onclick="checkAnswer(this,false,'A5')"><div class="option-letter">D</div><div>Because the guards left.</div></div>
+      </div>
+      <div class="answer-feedback" id="A5">✅ 正解！スカーレットはイングランドを征服する夢を持っていたのに、ミニオンたちが先にやってしまったんだ！</div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ===== QUIZ ===== -->
+<section class="section" id="quiz">
+  <div class="section-title"><span>🎯</span> 総合クイズ</div>
+  <div class="tts-tip">🔊 <span>英語の選択肢をタップすると発音が聞けるよ！</span></div>
+
+  <div id="quiz-score">
+    <div>
+      <div class="label">現在のスコア</div>
+      <div class="number" id="score-num">0 / 5</div>
+    </div>
+    <div style="text-align:right;">
+      <div class="label">正解数</div>
+      <div class="number" id="correct-num">0</div>
+    </div>
+  </div>
+  <div style="margin-bottom:24px;">
+    <div class="score-display">
+      <span>回答の進捗</span><span id="progress-pct">0%</span>
+    </div>
+    <div class="score-bar"><div class="score-fill" id="score-fill" style="width:0%"></div></div>
+  </div>
+
+  <div class="question-list">
+
+    <div class="question-item">
+      <div class="q">Q1. 単語の意味：What does "crown" mean?</div>
+      <div class="options">
+        <div class="option" onclick="quizAnswer(this,false,'Q1')"><div class="option-letter">A</div><div>剣 / Sword 🔊</div></div>
+        <div class="option" onclick="quizAnswer(this,false,'Q1')"><div class="option-letter">B</div><div>城 / Castle 🔊</div></div>
+        <div class="option" onclick="quizAnswer(this,true,'Q1')"><div class="option-letter">C</div><div>王冠 / Crown 🔊</div></div>
+        <div class="option" onclick="quizAnswer(this,false,'Q1')"><div class="option-letter">D</div><div>衛兵 / Guard 🔊</div></div>
+      </div>
+      <div class="answer-feedback" id="Q1"></div>
+    </div>
+
+    <div class="question-item">
+      <div class="q">Q2. 文法穴埋め：Bob ___ to hug all the guards.</div>
+      <div class="options">
+        <div class="option" onclick="quizAnswer(this,false,'Q2')"><div class="option-letter">A</div><div>want</div></div>
+        <div class="option" onclick="quizAnswer(this,true,'Q2')"><div class="option-letter">B</div><div>wants</div></div>
+        <div class="option" onclick="quizAnswer(this,false,'Q2')"><div class="option-letter">C</div><div>wanting</div></div>
+        <div class="option" onclick="quizAnswer(this,false,'Q2')"><div class="option-letter">D</div><div>wanted to</div></div>
+      </div>
+      <div class="answer-feedback" id="Q2"></div>
+    </div>
+
+    <div class="question-item">
+      <div class="q">Q3. 正しい文はどれ？</div>
+      <div class="options">
+        <div class="option" onclick="quizAnswer(this,false,'Q3')"><div class="option-letter">A</div><div>Bob can pulled the sword.</div></div>
+        <div class="option" onclick="quizAnswer(this,true,'Q3')"><div class="option-letter">B</div><div>Bob can pull the sword.</div></div>
+        <div class="option" onclick="quizAnswer(this,false,'Q3')"><div class="option-letter">C</div><div>Bob cans pull the sword.</div></div>
+        <div class="option" onclick="quizAnswer(this,false,'Q3')"><div class="option-letter">D</div><div>Bob can to pull the sword.</div></div>
+      </div>
+      <div class="answer-feedback" id="Q3"></div>
+    </div>
+
+    <div class="question-item">
+      <div class="q">Q4. 翻訳：「ボブは衛兵に衣装を着るようお願いした」= ?</div>
+      <div class="options">
+        <div class="option" onclick="quizAnswer(this,false,'Q4')"><div class="option-letter">A</div><div>Bob wore the guard's costume.</div></div>
+        <div class="option" onclick="quizAnswer(this,true,'Q4')"><div class="option-letter">B</div><div>Bob asked the guards to wear costumes.</div></div>
+        <div class="option" onclick="quizAnswer(this,false,'Q4')"><div class="option-letter">C</div><div>Bob is going to wear costumes.</div></div>
+        <div class="option" onclick="quizAnswer(this,false,'Q4')"><div class="option-letter">D</div><div>Bob can wear the costumes.</div></div>
+      </div>
+      <div class="answer-feedback" id="Q4"></div>
+    </div>
+
+    <div class="question-item">
+      <div class="q">Q5. 単語の意味：What does "steal" mean?</div>
+      <div class="options">
+        <div class="option" onclick="quizAnswer(this,false,'Q5')"><div class="option-letter">A</div><div>買う / Buy 🔊</div></div>
+        <div class="option" onclick="quizAnswer(this,false,'Q5')"><div class="option-letter">B</div><div>見つける / Find 🔊</div></div>
+        <div class="option" onclick="quizAnswer(this,false,'Q5')"><div class="option-letter">C</div><div>あげる / Give 🔊</div></div>
+        <div class="option" onclick="quizAnswer(this,true,'Q5')"><div class="option-letter">D</div><div>盗む / Steal 🔊</div></div>
+      </div>
+      <div class="answer-feedback" id="Q5"></div>
+    </div>
+
+  </div>
+
+  <div id="result-banner" style="display:none;margin-top:24px;background:linear-gradient(135deg,#1a0a3d,#6A0DAD);color:white;border-radius:20px;padding:28px;text-align:center;">
+    <div style="font-size:48px;margin-bottom:8px;" id="result-emoji">🎉</div>
+    <div style="font-family:'Fredoka One',cursive;font-size:28px;color:var(--yellow);" id="result-title">すごい！</div>
+    <div style="font-size:15px;margin-top:8px;" id="result-msg">全問正解！</div>
+  </div>
+</section>
+
+<!-- ===== FUN FACTS ===== -->
+<section class="section" id="facts">
+  <div class="section-title"><span>🌟</span> 英語の豆知識</div>
+
+  <div class="fun-fact">
+    <div class="icon">⚔️</div>
+    <div class="content">
+      <div class="title">Sword in the Stone（石に刺さった剣）って何？</div>
+      <p>ボブが剣を引き抜く場面は有名な <strong class="speak" onclick="speak(this)" data-text="Sword in the Stone">Sword in the Stone</strong> の伝説から来てるよ！「石に刺さった剣を抜いた者が王になる」という昔話。ディズニーにも同じ名前のアニメがあるよ。ボブはこれを偶然（by accident）やってしまったんだ！</p>
+    </div>
+  </div>
+
+  <div class="fun-fact">
+    <div class="icon">👑</div>
+    <div class="content">
+      <div class="title">英語の敬称を覚えよう！</div>
+      <p>
+        <strong class="speak" onclick="speak(this)" data-text="Your Majesty">Your Majesty</strong> = 陛下（王・女王）<br>
+        <strong class="speak" onclick="speak(this)" data-text="Your Highness">Your Highness</strong> = 殿下（王子・王女）<br>
+        <strong class="speak" onclick="speak(this)" data-text="Sir">Sir</strong> = 〜様（男性への敬称）<br>
+        <strong class="speak" onclick="speak(this)" data-text="Ma'am">Ma'am</strong> = 〜様（女性への敬称）
+      </p>
+    </div>
+  </div>
+
+  <div class="fun-fact">
+    <div class="icon">🎤</div>
+    <div class="content">
+      <div class="title">Long live the king！の意味は？</div>
+      <p>映画の群衆が叫ぶ <strong class="speak" onclick="speak(this)" data-text="Long live the king">Long live the king!</strong> は「国王万歳！」という意味。<em>long live + 人</em> は「〜万歳・〜が長く生きますように」という願い。練習してみよう：<strong class="speak" onclick="speak(this)" data-text="Long live the Minions">Long live the Minions!</strong>（ミニオン万歳！）</p>
+    </div>
+  </div>
+
+  <div class="fun-fact">
+    <div class="icon">💬</div>
+    <div class="content">
+      <div class="title">映画から学べる便利な英語フレーズ！</div>
+      <p>
+        ✅ <strong class="speak" onclick="speak(this)" data-text="Long live the king">Long live the king!</strong> = 国王万歳！<br>
+        ✅ <strong class="speak" onclick="speak(this)" data-text="Just name it">Just name it!</strong> = 何でも言って！<br>
+        ✅ <strong class="speak" onclick="speak(this)" data-text="You stole my dream">You stole my dream!</strong> = 夢を盗んだ！<br>
+        ✅ <strong class="speak" onclick="speak(this)" data-text="By accident">By accident</strong> = 偶然に・うっかり<br>
+        ✅ <strong class="speak" onclick="speak(this)" data-text="Buddies">Buddies!</strong> = 仲間！友達！
+      </p>
+    </div>
+  </div>
+
+  <div class="fun-fact">
+    <div class="icon">🏰</div>
+    <div class="content">
+      <div class="title">palace と castle の違い！</div>
+      <p>どちらも「お城」に見えるけど、英語では使い分けがあるよ：<br>
+      <strong class="speak" onclick="speak(this)" data-text="palace">palace</strong>（宮殿）= 王族が住む豪華な邸宅（例：Buckingham Palace）<br>
+      <strong class="speak" onclick="speak(this)" data-text="castle">castle</strong>（城）= 防衛のために作られた城（例：Windsor Castle）<br>
+      映画でボブが住んだのは palace だよ！</p>
+    </div>
+  </div>
+
+  <div class="fun-fact">
+    <div class="icon">🍌</div>
+    <div class="content">
+      <div class="title">by accident vs on purpose</div>
+      <p>ボブが剣を抜いたのは <strong class="speak" onclick="speak(this)" data-text="by accident">by accident</strong>（偶然・うっかり）。その反対は <strong class="speak" onclick="speak(this)" data-text="on purpose">on purpose</strong>（わざと・故意に）。例：<em>"I broke the vase by accident."</em>（花瓶を偶然割ってしまった）vs <em>"He did it on purpose."</em>（彼はわざとやった）。日常でよく使うペアだよ！</p>
+    </div>
+  </div>
+
+</section>
+
+</main>
+<div id="tts-toast"></div>
+
+<script>
+// ===== TABS =====
+function showSection(id,btn) {
+  document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  btn.classList.add('active');
+}
+
+// ===== TTS =====
+let currentSpeakEl=null;
+const synth=window.speechSynthesis;
+
+function getEnglishVoice() {
+  const v=synth.getVoices();
+  return v.find(x=>x.lang==='en-US')||v.find(x=>x.lang==='en-GB')||v.find(x=>x.lang.startsWith('en'))||null;
+}
+
+function speakText(text,el) {
+  if(!synth){showToast('⚠️ 音声非対応');return;}
+  if(currentSpeakEl===el&&synth.speaking){synth.cancel();return;}
+  synth.cancel();
+  const clean=text.replace(/[^\x00-\x7F\s]/g,' ').replace(/\s+/g,' ').trim();
+  if(!clean)return;
+  const u=new SpeechSynthesisUtterance(clean);
+  u.lang='en-US';u.rate=0.82;u.pitch=1.0;
+  const v=getEnglishVoice();if(v)u.voice=v;
+  if(currentSpeakEl)currentSpeakEl.classList.remove('speaking');
+  currentSpeakEl=el;
+  if(el)el.classList.add('speaking');
+  u.onend=u.onerror=()=>{if(el)el.classList.remove('speaking');currentSpeakEl=null;};
+  synth.speak(u);
+  showToast('🔊 '+(clean.length>32?clean.substring(0,32)+'…':clean));
+}
+
+function speak(el){speakText(el.dataset.text||el.innerText||el.textContent,el);}
+function speakBtn(btn,text){speakText(text,btn);}
+function speakPara(el,text){speakText(text,el);}
+
+function showToast(msg){
+  const t=document.getElementById('tts-toast');
+  if(!t)return;
+  t.textContent=msg;t.classList.add('show');
+  clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove('show'),2200);
+}
+if(synth&&synth.onvoiceschanged!==undefined)synth.onvoiceschanged=()=>{};
+
+// ===== READING QUIZ =====
+function checkAnswer(el,correct,id){
+  const p=el.closest('.question-item');
+  if(p.querySelector('.option.correct,.option.wrong'))return;
+  el.classList.add(correct?'correct':'wrong');
+  const fb=document.getElementById(id);
+  if(fb){
+    fb.textContent=correct?'✅ 正解！Great job! 🎉':'❌ もう一度考えてみよう！Try again! 💪';
+    fb.className='answer-feedback show '+(correct?'correct':'wrong');
+  }
+}
+
+// ===== QUIZ =====
+let qCorrect=0,qAnswered=0;
+const TOTAL=5;
+const qRight={
+  Q1:'✅ 正解！crown = 王冠。King Bob の crown はとても大きかったね！',
+  Q2:'✅ 正解！Bob は三人称単数だから want → wants（sをつける）！',
+  Q3:'✅ 正解！can の後は動詞の原形。to も -ing も不要！',
+  Q4:'✅ 正解！ask + 人 + to + 動詞原形 の文型だよ！',
+  Q5:'✅ 正解！steal = 盗む。スカーレットは「夢を盗まれた」と怒っていたね！'
+};
+const qWrong={
+  Q1:'❌ もう一度！crown は「王冠」だよ。キング・ボブの頭の上にあるものだよ！',
+  Q2:'❌ 注意！Bob は三人称単数だから wants（sをつける）が正しいよ。',
+  Q3:'❌ 注意！can の後は動詞の原形そのまま。to も -ing も不要！',
+  Q4:'❌ もう一度！ask + 人 + to + 動詞原形 = 〜するようにお願いする。',
+  Q5:'❌ もう一度！steal = 盗む。"You stole my dream!" をもう一度読もう！'
+};
+
+function quizAnswer(el,correct,qid){
+  const p=el.closest('.question-item');
+  if(p.dataset.answered)return;
+  p.dataset.answered='1';
+  el.classList.add(correct?'correct':'wrong');
+  const fb=document.getElementById(qid);
+  if(fb){fb.textContent=correct?qRight[qid]:qWrong[qid];fb.className='answer-feedback show '+(correct?'correct':'wrong');}
+  if(correct)qCorrect++;
+  qAnswered++;
+  const pct=Math.round(qAnswered/TOTAL*100);
+  document.getElementById('score-num').textContent=qAnswered+' / '+TOTAL;
+  document.getElementById('correct-num').textContent=qCorrect;
+  document.getElementById('progress-pct').textContent=pct+'%';
+  document.getElementById('score-fill').style.width=pct+'%';
+  if(qAnswered===TOTAL)setTimeout(showResult,600);
+}
+
+function showResult(){
+  const b=document.getElementById('result-banner');
+  b.style.display='block';
+  const s=[
+    {min:5,e:'🏆',t:'満点！パーフェクト！',m:'キング・ボブ英語マスターだ！Long live you! 👑🍌'},
+    {min:4,e:'🌟',t:'すごい！',m:qCorrect+'/5 正解！引き続き頑張ろう！'},
+    {min:3,e:'😊',t:'いいね！',m:qCorrect+'/5 正解！もう一度復習しよう！'},
+    {min:0,e:'💪',t:'頑張れ！',m:qCorrect+'/5 正解。単語と文法をもう一度見直そう！'}
+  ];
+  const r=s.find(x=>qCorrect>=x.min);
+  document.getElementById('result-emoji').textContent=r.e;
+  document.getElementById('result-title').textContent=r.t;
+  document.getElementById('result-msg').textContent=r.m;
+  b.scrollIntoView({behavior:'smooth',block:'center'});
+}
+</script>
+</body>
+</html>
