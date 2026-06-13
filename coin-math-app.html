@@ -418,9 +418,29 @@
     .coin-counter { grid-template-columns: repeat(3, 1fr); }
     .app-title { font-size: 1.9rem; }
   }
+  .home-link {
+    position: fixed;
+    top: 12px;
+    left: 12px;
+    z-index: 1000;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 12px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.92);
+    color: var(--navy);
+    text-decoration: none;
+    font-size: 0.78rem;
+    font-weight: 800;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.18);
+    backdrop-filter: blur(8px);
+  }
+  .home-link:hover { background: #fff; }
 </style>
 </head>
 <body>
+<a class="home-link" href="tools.html">← 返回工具页</a>
 
 <!-- HEADER -->
 <div class="app-header">

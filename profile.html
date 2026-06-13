@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1.0" />
+    <title>个人空间 - 家庭服务平台</title>
+    <link rel="stylesheet" href="./shared.css" />
+    <style>
+        .page-hero {
+            background: linear-gradient(145deg, #163f3f 0%, #2d6e6e 58%, #5ab8c8 100%);
+            color: #fff;
+            padding: 2.4rem 1.25rem 2rem;
+            text-align: center;
+        }
+
+        .page-hero h1 {
+            font-family: var(--serif);
+            font-size: 2rem;
+            margin-bottom: .5rem;
+        }
+
+        .page-hero p {
+            max-width: 560px;
+            margin: 0 auto;
+            color: rgba(255, 255, 255, .82);
+            line-height: 1.7;
+            font-size: .92rem;
+        }
+
+        .page-main {
+            max-width: 720px;
+            margin: 0 auto;
+            padding: 1.4rem 1rem 2.5rem;
+        }
+
+        .profile-overview {
+            background: #fff;
+            border-radius: var(--r-lg);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            margin-bottom: 1rem;
+        }
+
+        .profile-card-head {
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            gap: .6rem;
+            padding: .75rem 1rem;
+            background: linear-gradient(90deg, #2d6e6e, #3a8fa0, #5ab8c8);
+        }
+
+        .profile-card-head .wm {
+            position: absolute;
+            right: 0;
+            top: 0;
+            opacity: .25;
+            pointer-events: none;
+        }
+
+        .profile-card-icon {
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, .25);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            position: relative;
+            z-index: 1;
+        }
+
+        .profile-card-head h2 {
+            font-family: var(--serif);
+            color: #fff;
+            font-size: 1.15rem;
+            letter-spacing: .06em;
+            position: relative;
+            z-index: 1;
+        }
+
+        .profile-card-body {
+            display: flex;
+            background: #e8f6f8;
+        }
+
+        .profile-card-illus {
+            width: 170px;
+            min-width: 170px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 1rem;
+            background: #cde8ee;
+        }
+
+        .profile-card-text {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            padding: 1.1rem;
+        }
+
+        .profile-card-text p {
+            color: #5a4a42;
+            line-height: 1.7;
+            font-size: .92rem;
+        }
+
+        .panel-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 1rem;
+        }
+
+        .panel {
+            background: #fff;
+            border-radius: 12px;
+            padding: 1rem;
+            box-shadow: var(--shadow);
+            border: 1px solid #d9e6ea;
+        }
+
+        .panel h2 {
+            font-size: 1rem;
+            color: #1f5858;
+            margin-bottom: .55rem;
+        }
+
+        .panel p {
+            color: #64747c;
+            line-height: 1.7;
+            font-size: .9rem;
+        }
+
+        @media (max-width: 560px) {
+            .profile-card-body {
+                flex-direction: column;
+            }
+
+            .profile-card-illus {
+                width: 100%;
+                min-width: 0;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <nav class="top-nav">
+        <a class="nav-logo" href="index.html">
+            <span>家庭服务平台</span>
+        </a>
+        <div class="nav-links">
+            <a class="nav-link" href="index.html">🏠 首页</a>
+            <a class="nav-link active" href="profile.html">👤 个人空间</a>
+            <a class="nav-link" href="resources.html">📚 资源分享</a>
+            <a class="nav-link" href="forum.html">💬 家庭交流</a>
+            <a class="nav-link" href="expert.html">🎓 专业支持</a>
+            <a class="nav-link" href="tools.html">🧰 实用工具</a>
+        </div>
+        <div class="nav-right"><a href="profile.html"><div class="nav-avatar">小</div></a></div>
+    </nav>
+
+    <header class="page-hero">
+        <h1>个人空间</h1>
+        <p>管理个人资料、查看发帖历史、收藏感兴趣的内容，打造专属成长档案。</p>
+    </header>
+
+    <main class="page-main">
+        <section class="profile-overview">
+            <div class="profile-card-head">
+                <svg class="wm" width="120" height="54" viewBox="0 0 120 54" fill="none">
+                    <ellipse cx="60" cy="27" rx="55" ry="22" stroke="white" stroke-width="1.2" />
+                    <ellipse cx="60" cy="27" rx="32" ry="22" stroke="white" stroke-width="1" />
+                    <line x1="5" y1="27" x2="115" y2="27" stroke="white" stroke-width="1" />
+                    <line x1="60" y1="5" x2="60" y2="49" stroke="white" stroke-width="1" />
+                </svg>
+                <div class="profile-card-icon"><svg width="17" height="17" viewBox="0 0 24 24" fill="none"
+                        stroke="white" stroke-width="2">
+                        <path stroke-linecap="round" stroke-linejoin="round"
+                            d="M5.121 17.804A4 4 0 019 16h6a4 4 0 013.879 1.804M15 10a3 3 0 11-6 0 3 3 0 016 0z" />
+                    </svg></div>
+                <h2>个人空间</h2>
+            </div>
+            <div class="profile-card-body">
+                <div class="profile-card-illus">
+                    <svg width="120" height="90" viewBox="0 0 120 90" fill="none">
+                        <rect x="4" y="8" width="72" height="72" rx="10" fill="#a8d8e4" />
+                        <circle cx="40" cy="32" r="14" fill="#7ec4d4" />
+                        <circle cx="40" cy="27" r="8" fill="#f0c8a0" />
+                        <path d="M26 44 Q40 36 54 44" fill="#f0c8a0" />
+                        <path d="M32 21 Q40 15 48 21 Q51 27 48 31 Q47 24 40 22 Q33 24 32 31 Q29 27 32 21Z"
+                            fill="#6b4226" />
+                        <rect x="8" y="50" width="60" height="5" rx="2.5" fill="#6ab4c4" />
+                        <rect x="8" y="58" width="44" height="4" rx="2" fill="#8accd8" />
+                        <rect x="74" y="10" width="42" height="20" rx="6" fill="#2d9db0" />
+                        <text x="95" y="23" text-anchor="middle" fill="white" font-size="7.5" font-weight="bold"
+                            font-family="sans-serif">posts</text>
+                        <rect x="74" y="34" width="42" height="28" rx="6" fill="#e4f2f8" />
+                        <rect x="78" y="38" width="14" height="12" rx="3" fill="#a8d0de" />
+                        <polygon points="74,66 86,58 92,66" fill="#88bccc" />
+                        <polygon points="104,36 106,42 112,42 107,46 109,52 104,48 99,52 101,46 96,42 102,42"
+                            fill="#f59e0b" />
+                    </svg>
+                </div>
+                <div class="profile-card-text">
+                    <p>管理个人资料、查看发帖历史、收藏感兴趣的内容，打造专属成长档案。</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="panel-grid">
+            <article class="panel">
+                <h2>资料管理</h2>
+                <p>维护基本信息、联系方式、就诊记录、学习记录与家庭备注。</p>
+            </article>
+            <article class="panel">
+                <h2>发帖历史</h2>
+                <p>集中查看自己在家庭交流区发布过的问题、求助、经验分享和回复。</p>
+            </article>
+            <article class="panel">
+                <h2>我的收藏</h2>
+                <p>保存感兴趣的资源、交流内容、工具和专业建议，方便之后继续查看。</p>
+            </article>
+        </section>
+    </main>
+</body>
+
+</html>

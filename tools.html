@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1.0" />
+    <title>实用工具 - 家庭服务平台</title>
+    <style>
+        :root {
+            --teal: #1f5858;
+            --ink: #24323a;
+            --muted: #64747c;
+            --line: #d9e6ea;
+            --bg: #f4f9f8;
+            --card: #fff;
+            --blue: #2d86c8;
+            --blue-dark: #1e5f99;
+            --blue-soft: #edf8fc;
+            --gold: #d99418;
+            --gold-dark: #996515;
+            --gold-soft: #fff6df;
+            --purple: #7c4dff;
+            --purple-dark: #4a2a8a;
+            --purple-soft: #f3efff;
+            --teal-tool: #1f9d86;
+            --teal-tool-dark: #166b60;
+            --teal-tool-soft: #e9f8f4;
+            --shadow: 0 4px 18px rgba(0, 0, 0, .1), 0 1px 4px rgba(0, 0, 0, .07);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            min-height: 100vh;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Microsoft YaHei", sans-serif;
+            background: linear-gradient(180deg, #f4f9f8 0%, #eaf3f1 100%);
+            color: var(--ink);
+        }
+
+        .top-nav {
+            background: var(--teal);
+            color: #fff;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem;
+            padding: .85rem 1rem;
+            position: sticky;
+            top: 0;
+            z-index: 10;
+            box-shadow: 0 2px 12px rgba(0, 0, 0, .18);
+        }
+
+        .nav-logo,
+        .nav-link {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        .nav-logo {
+            display: inline-flex;
+            align-items: center;
+            gap: .45rem;
+            font-weight: 700;
+            white-space: nowrap;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: .4rem;
+            overflow-x: auto;
+            scrollbar-width: none;
+        }
+
+        .nav-links::-webkit-scrollbar {
+            display: none;
+        }
+
+        .nav-link {
+            flex: 0 0 auto;
+            border-radius: 999px;
+            padding: .45rem .7rem;
+            font-size: .82rem;
+            color: rgba(255, 255, 255, .75);
+        }
+
+        .nav-link.active,
+        .nav-link:hover {
+            color: #fff;
+            background: rgba(255, 255, 255, .14);
+        }
+
+        .nav-avatar {
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            background: #5ac4a8;
+            display: grid;
+            place-items: center;
+            font-size: .85rem;
+            font-weight: 700;
+        }
+
+        .hero {
+            background: linear-gradient(145deg, #163f3f 0%, #1f5858 38%, #2d86c8 100%);
+            color: #fff;
+            padding: 2.4rem 1.25rem 2rem;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background-image: radial-gradient(circle, rgba(255, 255, 255, .08) 1px, transparent 1px);
+            background-size: 20px 20px;
+        }
+
+        .hero>* {
+            position: relative;
+        }
+
+        .hero .eyebrow {
+            font-size: .7rem;
+            letter-spacing: .14em;
+            text-transform: uppercase;
+            color: rgba(255, 255, 255, .62);
+            margin-bottom: .5rem;
+        }
+
+        .hero h1 {
+            font-family: Georgia, "Times New Roman", "Microsoft YaHei", serif;
+            font-size: 2rem;
+            letter-spacing: .04em;
+            margin-bottom: .55rem;
+        }
+
+        .hero p {
+            max-width: 520px;
+            margin: 0 auto;
+            color: rgba(255, 255, 255, .82);
+            line-height: 1.7;
+            font-size: .92rem;
+        }
+
+        .content {
+            width: min(760px, 100%);
+            margin: 0 auto;
+            padding: 1.4rem 1rem 2.5rem;
+        }
+
+        .tool-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 1rem;
+        }
+
+        .tool-card {
+            display: flex;
+            min-height: 190px;
+            flex-direction: column;
+            justify-content: space-between;
+            overflow: hidden;
+            border: 1px solid var(--line);
+            border-radius: 12px;
+            background: var(--card);
+            text-decoration: none;
+            color: inherit;
+            box-shadow: var(--shadow);
+            transition: transform .2s ease, box-shadow .2s ease;
+        }
+
+        .tool-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 14px 34px rgba(30, 95, 153, .18), 0 4px 12px rgba(0, 0, 0, .08);
+        }
+
+        .tool-card-head {
+            min-height: 82px;
+            padding: 1rem;
+            background: linear-gradient(90deg, var(--blue-dark), var(--blue), #4fb4dc);
+            color: #fff;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem;
+        }
+
+        .tool-card.gold .tool-card-head {
+            background: linear-gradient(90deg, var(--gold-dark), var(--gold), #f5c85f);
+        }
+
+        .tool-card.gold .tool-card-body {
+            background: var(--gold-soft);
+        }
+
+        .tool-card.gold .tool-action {
+            background: var(--gold);
+        }
+
+        .tool-card.purple .tool-card-head {
+            background: linear-gradient(90deg, var(--purple-dark), var(--purple), #a88bff);
+        }
+
+        .tool-card.purple .tool-card-body {
+            background: var(--purple-soft);
+        }
+
+        .tool-card.purple .tool-action {
+            background: var(--purple);
+        }
+
+        .tool-card.teal .tool-card-head {
+            background: linear-gradient(90deg, var(--teal-tool-dark), var(--teal-tool), #63cdb7);
+        }
+
+        .tool-card.teal .tool-card-body {
+            background: var(--teal-tool-soft);
+        }
+
+        .tool-card.teal .tool-action {
+            background: var(--teal-tool);
+        }
+
+        .tool-card h2 {
+            font-size: 1.05rem;
+            line-height: 1.35;
+        }
+
+        .tool-badge {
+            flex: 0 0 auto;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, .16);
+            padding: .35rem .55rem;
+            font-size: .75rem;
+            font-weight: 700;
+        }
+
+        .tool-card-body {
+            padding: 1rem;
+            background: var(--blue-soft);
+            flex: 1;
+        }
+
+        .tool-card-body p {
+            color: var(--muted);
+            line-height: 1.7;
+            font-size: .88rem;
+        }
+
+        .tool-action {
+            display: inline-flex;
+            align-items: center;
+            gap: .35rem;
+            margin-top: .9rem;
+            border-radius: 999px;
+            background: var(--blue);
+            color: #fff;
+            padding: .5rem .85rem;
+            font-size: .82rem;
+            font-weight: 700;
+        }
+
+        .empty-slot {
+            border: 1.5px dashed #bfd6de;
+            border-radius: 12px;
+            min-height: 190px;
+            display: grid;
+            place-items: center;
+            color: #7d929a;
+            background: rgba(255, 255, 255, .55);
+            text-align: center;
+            padding: 1rem;
+            font-size: .88rem;
+        }
+
+        footer {
+            background: var(--teal);
+            padding: 1.5rem 1.25rem;
+            text-align: center;
+            color: rgba(255, 255, 255, .65);
+            font-size: .75rem;
+        }
+
+        @media (max-width: 640px) {
+            .top-nav {
+                align-items: flex-start;
+                flex-direction: column;
+            }
+
+            .nav-links {
+                width: 100%;
+            }
+
+            .nav-avatar {
+                display: none;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <nav class="top-nav">
+        <a class="nav-logo" href="index.html">
+            <svg width="24" height="24" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+                <circle cx="14" cy="14" r="14" fill="rgba(255,255,255,0.18)" />
+                <path d="M8 18 Q14 10 20 18" stroke="#fff" stroke-width="2" stroke-linecap="round" fill="none" />
+                <circle cx="14" cy="10" r="2.5" fill="#fff" />
+            </svg>
+            <span>家庭服务平台</span>
+        </a>
+        <div class="nav-links">
+            <a class="nav-link" href="index.html">🏠 首页</a>
+            <a class="nav-link" href="profile.html">👤 个人空间</a>
+            <a class="nav-link" href="resources.html">📚 资源分享</a>
+            <a class="nav-link" href="forum.html">💬 家庭交流</a>
+            <a class="nav-link" href="expert.html">🎓 专业支持</a>
+            <a class="nav-link active" href="tools.html">🧰 实用工具</a>
+        </div>
+        <a href="profile.html" style="color:inherit;text-decoration:none;">
+            <div class="nav-avatar">小</div>
+        </a>
+    </nav>
+
+    <header class="hero">
+        <p class="eyebrow">Tools · 实用工具</p>
+        <h1>实用工具</h1>
+        <p>把常用学习工具集中放在这里，方便随时进入练习与辅助计算。</p>
+    </header>
+
+    <main class="content">
+        <div class="tool-grid">
+            <a class="tool-card" href="coin-math-app.html">
+                <div class="tool-card-head">
+                    <h2>金額の作り方<br>場合の数</h2>
+                    <span class="tool-badge">数学练习</span>
+                </div>
+                <div class="tool-card-body">
+                    <p>通过硬币组合来理解金额的作法与情况数量，适合互动式步骤练习。</p>
+                    <span class="tool-action">打开工具 →</span>
+                </div>
+            </a>
+
+            <a class="tool-card teal" href="triangle-math-app.html">
+                <div class="tool-card-head">
+                    <h2>三角形作り<br>場合の数</h2>
+                    <span class="tool-badge">数学练习</span>
+                </div>
+                <div class="tool-card-body">
+                    <p>通过三角形组合理解情况数量，适合按步骤观察、推理和练习。</p>
+                    <span class="tool-action">打开工具 →</span>
+                </div>
+            </a>
+
+            <a class="tool-card gold" href="king-bob-english-lesson-ja-v2%202.html">
+                <div class="tool-card-head">
+                    <h2>キング・ボブ<br>英語大冒険</h2>
+                    <span class="tool-badge">英语学习</span>
+                </div>
+                <div class="tool-card-body">
+                    <p>King Bob 主题英语互动课，帮助孩子在故事氛围里练习表达。</p>
+                    <span class="tool-action">打开工具 →</span>
+                </div>
+            </a>
+
+            <a class="tool-card gold" href="minions-english-lesson-ja-tts%202.html">
+                <div class="tool-card-head">
+                    <h2>ミニオンと<br>英語大冒険</h2>
+                    <span class="tool-badge">英语学习</span>
+                </div>
+                <div class="tool-card-body">
+                    <p>Minion 英语课程，包含语音朗读练习，适合跟读和听说训练。</p>
+                    <span class="tool-action">打开工具 →</span>
+                </div>
+            </a>
+
+            <a class="tool-card purple" href="purple-minion-english-lesson-ja.html">
+                <div class="tool-card-head">
+                    <h2>パープルミニオン<br>英語大暴れ</h2>
+                    <span class="tool-badge">英语学习</span>
+                </div>
+                <div class="tool-card-body">
+                    <p>Purple Minion 主题英语课，用更活泼的场景完成词汇和句型练习。</p>
+                    <span class="tool-action">打开工具 →</span>
+                </div>
+            </a>
+        </div>
+    </main>
+
+    <footer>© 2024 家庭服务平台 · All rights reserved.</footer>
+</body>
+
+</html>
